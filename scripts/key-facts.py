@@ -42,11 +42,11 @@ FACTS = {
     },
     "it-support-adelaide.html": {
         "title": "IT support in Adelaide: key facts",
-        "intro": "Essetech is an IT support business in Brooklyn Park, Adelaide, run by its founder, Jonathon Battifuoco. This is what the help costs and how it works.",
+        "intro": "Essetech is an IT support business in Brooklyn Park, Adelaide, South Australia, run by its founder, Jonathon Battifuoco. This is what the help costs and how it works.",
         "facts": [
             ("Hourly rate", "$150 an hour + GST", "In business hours. After hours is $225 an hour + GST."),
             ("Minimum and call-out", "$75 minimum for remote help", "That covers the first 30 minutes. Onsite visits in metro Adelaide add a $50 call-out fee."),
-            ("Contract", "None", "Pay as you go, or move to a managed IT plan from $99 per user per month."),
+            ("Contract", "None", "Pay as you go, or move to a <a href=\"/managed-it-services-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">managed IT plan</a> from $99 per user per month + GST, which includes 24/7 monitoring."),
             ("Response", "We aim to respond within 30 minutes", "Anything that stops your team working goes first."),
             ("Hours", "Monday to Friday, 8am to 6pm", "After-hours help is available for urgent problems."),
             ("Where", "Onsite across metro Adelaide", "Remote support for businesses anywhere in Australia."),
