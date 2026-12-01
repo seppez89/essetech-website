@@ -35,6 +35,11 @@ WHERE = "No. We work in person across the Adelaide metro area from our base in B
 # ---------------------------------------------------------------- sections
 
 def hero(badge, h1, lead, cta):
+    leads = lead if isinstance(lead, (list, tuple)) else [lead]
+    lead_html = "\n".join(
+        f'                <p class="{"mt-7" if i == 0 else "mt-6"} text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">{p}</p>'
+        for i, p in enumerate(leads)
+    )
     return f'''
     <!-- HERO -->
     <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
@@ -54,7 +59,7 @@ def hero(badge, h1, lead, cta):
                     <span class="text-sm text-white/80 font-medium">{badge}</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[1.05] tracking-tight">{h1}</h1>
-                <p class="mt-7 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">{lead}</p>
+{lead_html}
                 <div class="mt-10 flex flex-col sm:flex-row gap-4">
                     <a href="https://www.essetech.com.au/#contact" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">{cta} {ARROW}</a>
                     <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/5 transition-all duration-300">{PHONE} 0404 311 791</a>
@@ -202,7 +207,7 @@ def faq(h2, intro, items):
                         <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
                     </button>
                     <div class="faq-answer text-gray-600 text-sm leading-relaxed">
-                        {html.escape(a, quote=False)}
+                        {a if '<a ' in a else html.escape(a, quote=False)}
                     </div>
                 </div>''' for q, a in items)
     return f'''
@@ -267,6 +272,25 @@ def related(items):
             <ul class="mt-4 space-y-2 text-sm">
 {body}
             </ul>
+        </div>
+    </section>
+'''
+
+
+
+def prose(sid, h2, paragraphs, tint=False):
+    paras = "\n".join(
+        f'                <p class="mt-{"6" if i == 0 else "4"} text-gray-600 leading-relaxed">{p}</p>'
+        for i, p in enumerate(paragraphs)
+    )
+    bg = " bg-navy-50" if tint else ""
+    return f'''
+    <section id="{sid}" class="py-20 md:py-28{bg}">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">{h2}</h2>
+{paras}
+            </div>
         </div>
     </section>
 '''
@@ -375,26 +399,31 @@ PAGES.append({
 # ---- AI consultant ---------------------------------------------------------
 PAGES.append({
     "file": "ai-consultant-adelaide.html",
-    "crumb": "AI Consultant Adelaide",
-    "title": "AI Consultant Adelaide | Published Prices | Essetech",
-    "description": "AI consultant in Adelaide for small and medium businesses. We find the work worth automating, set it up securely and train your staff. From $750 + GST.",
+    "crumb": "AI Automation Consultant Adelaide",
+    "title": "AI Automation Consultant for Adelaide Small Businesses",
+    "description": "AI automation consultant for Adelaide small businesses. We find the work worth automating, set it up securely and train your staff. From $750 + GST.",
     "service": {
-        "name": "AI Consulting Adelaide",
-        "type": ["AI consulting", "AI automation", "AI readiness audit"],
-        "description": "AI consulting for Adelaide small and medium businesses: an AI readiness audit, secure Microsoft Copilot or Claude rollouts, AI call answering and enquiry follow-up, an AI use policy and staff training.",
+        "name": "AI Automation Consultant Adelaide",
+        "type": ["AI consulting", "AI automation", "AI readiness audit", "AI automation consultant", "AI agents"],
+        "description": "AI automation consultant for Adelaide small businesses: an AI readiness audit, secure Microsoft Copilot or Claude rollouts, custom AI agents, AI call answering and enquiry follow-up, an AI use policy and staff training.",
+        "areaServed": [{"@type": "City", "name": "Adelaide"}, {"@type": "State", "name": "South Australia"}, {"@type": "Country", "name": "Australia"}],
         "offer": {"minPrice": 750, "description": "Starting prices: 60-second enquiry replies from $750 + GST, AI call answering setup from $990 + GST, AI use policy and training from $1,100 + GST, Copilot or Claude rollout from $2,500 + GST."},
     },
     "body": lambda: "".join([
         hero("Based in Brooklyn Park, Adelaide",
-             'AI Consultant <span class="gradient-text">Adelaide</span>',
-             "Essetech is an AI consultant for Adelaide small and medium businesses. We work out where AI will save your team time or win you customers, set it up securely, and train your staff to use it.",
+             'AI automation consultant for Adelaide <span class="gradient-text">small businesses</span>',
+             ["Essetech is an AI automation consultant for Adelaide small businesses. We're based in Brooklyn Park, South Australia, and run by founder Jonathon Battifuoco. We work out where AI will save your team time or win you customers, set it up securely, and train your staff to use it. We are an IT and cybersecurity business first, and we publish our prices.",
+              "The work usually falls into two programs. Secure AI Enablement is a Microsoft Copilot or Claude rollout, with access rules, a written policy and training. The AI Growth System is a set of AI agents for missed calls, 60-second enquiry replies and old-lead follow-up."],
              "Book a Free AI Readiness Briefing"),
         cards("which-problem", 'Two different problems. Two different <span class="text-fire-500">programs.</span>',
               "Most businesses come to us with one of these. They are separate programs, and neither is a step up from the other.",
               [("You're losing time", 'Your staff spend their days in documents, email and spreadsheets, and some already paste company information into free AI tools. We roll out Microsoft Copilot or Claude properly, with access rules, a written policy and training. This is <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Secure AI Enablement</a>.'),
-               ("You're losing customers", 'Calls go unanswered, enquiries wait hours for a reply and old leads are never followed up. We set up AI that answers the phone, replies to new enquiries within 60 seconds and works through your old leads. This is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.')],
+               ("You're losing customers", 'Calls go unanswered, enquiries wait hours for a reply and old leads are never followed up. We set up AI agents that answer the phone, reply to new enquiries within 60 seconds and work through your old leads. This is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.')],
               cols=2),
-        steps("what-we-do", 'What we do as your AI <span class="text-fire-500">consultant</span>',
+        prose("custom-ai-agents", 'Custom AI agents, and the tools we <span class="text-fire-500">use</span>',
+              ['Most projects use <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Microsoft Copilot</a>, Anthropic\'s Claude or Google Gemini, chosen to fit the Microsoft 365 and other systems you already run. Where a job needs it, we build custom AI agents and automations on top.',
+               'If you need AI agents for missed calls, 60-second enquiry replies and old-lead follow-up, that is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.']),
+        steps("what-we-do", 'What we do as your AI automation <span class="text-fire-500">consultant</span>',
               "The same five steps apply whether you have six staff or sixty.",
               [("Find the work worth automating", "We look at how your team spends its week and pick the jobs where AI will save the most time or win the most work. In the AI Action Plan you get the five jobs AI should take on first, each costed in hours and dollars."),
                ("Make it safe", "Business accounts, access rules and a written AI use policy, so client and company data stays where it should."),
@@ -434,8 +463,8 @@ PAGES.append({
                ["Monthly running cost after setup (AI Growth System)", "From $199 a month + GST"]],
               'These match our full <a href="/pricing-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">IT and AI pricing for Adelaide</a>.'),
     ]),
-    "faq_title": 'AI Consultant Adelaide: <span class="text-fire-500">FAQs</span>',
-    "faq_intro": "Common questions about hiring an AI consultant for a small or medium business.",
+    "faq_title": 'AI automation consultant Adelaide: <span class="text-fire-500">FAQs</span>',
+    "faq_intro": "Common questions about hiring an AI automation consultant for a small business in Adelaide.",
     "faq": [
         ("What does an AI consultant do?", "An AI consultant works out which parts of your business AI can usefully take over, sets up the tools and trains your staff. At Essetech that means finding the jobs worth automating, making sure data and access are secure, rolling the tools out and keeping them running."),
         ("How much does an AI consultant cost in Adelaide?", "Essetech publishes starting prices. A Microsoft Copilot or Claude rollout starts from $2,500 + GST, an AI use policy with staff training from $1,100 + GST, AI call answering setup from $990 + GST and 60-second enquiry replies from $750 + GST. Every engagement starts with a free 30-minute AI readiness briefing, and we confirm a price before any work starts."),
@@ -443,10 +472,18 @@ PAGES.append({
         ("Is it safe to put business data into AI?", "It depends on the tool and how it is set up. Free public tools are the risk. We set up business-grade AI inside your own secured environment, with access controls and a written AI use policy, so staff know what can and can't go into it."),
         ("How quickly will we see something working?", "A Copilot or Claude rollout typically runs 4 to 6 weeks. The AI Growth System is typically live within 2 to 4 weeks of your audit."),
         ("Do you work with small businesses?", "Yes. We work with businesses from a handful of staff through to a few hundred, and scale the work to your size and systems."),
-        ("Do you only work in Adelaide?", WHERE),
+        ("Do you only work in Adelaide?", "No. We work in person across the Adelaide metro area from our base in Brooklyn Park, South Australia, and remotely with businesses anywhere in Australia."),
+        ("What does an AI automation consultant do for a small business in Adelaide?", "We look at how your team spends its week and find the work worth automating. You get that in the AI Action Plan: the five jobs AI should take on first, each costed in hours and dollars. Then we set the tools up securely, connect them to the systems you already use, and train your staff. For Adelaide small businesses that is usually a secure Microsoft Copilot or Claude rollout, or AI agents that answer the phone, reply to enquiries and follow up old leads."),
+        ("Do you build AI automations and AI agents, or only roll out Copilot and Claude?", "We do both. Secure AI Enablement is a Microsoft Copilot or Claude rollout, with access rules, a written policy and training. Where a job needs it, we also build custom AI agents and automations. The AI Growth System is our done-for-you AI agents for missed calls, 60-second enquiry replies and old-lead follow-up."),
+        ("What work do Adelaide small businesses usually automate first?", "The jobs we start with most often are missed calls, slow replies to new enquiries, and old leads that were never followed up. In offices we also start with Microsoft Copilot or Claude for documents, email and spreadsheets, once access rules are in place. For trades, that often means quotes, follow-ups and the office inbox."),
+        ("How is an IT and cybersecurity firm different from a prompt coach or an AI course?", "Essetech is an IT and cybersecurity business first. We set access and data rules before any AI goes live, and we look after the accounts, permissions and training afterwards. Most AI problems in a small business turn out to be access and data problems. We also publish our prices, and our ongoing AI services are month to month with no lock-in."),
+        ("Will you work with the Microsoft 365 / phone / systems we already use?", "Yes. We set up the tools and connect them to the systems you already use, including Microsoft 365 and your phone. We test with a small group first, then train your staff on real tasks using your own documents."),
+        ("Do you work with trades, construction businesses, and medical clinics in Adelaide / South Australia?", "Yes. We work with trades and construction businesses, and with GP, specialist and allied health clinics. We work in person across the Adelaide metro area from Brooklyn Park, South Australia, and remotely with businesses anywhere in Australia. For trades, that includes AI help with quotes, follow-ups and the office inbox. For clinics, it includes IT and AI help around the front desk and the practice. See <a href=\"/it-for-trades-adelaide.html\" class=\"font-semibold text-fire-500 hover:text-fire-600\">IT and AI for trades</a> and <a href=\"/it-for-medical-clinics-adelaide.html\" class=\"font-semibold text-fire-500 hover:text-fire-600\">IT and AI help for medical clinics</a>."),
     ],
     "cta": ("Find out where AI would help", "Start with a free 30-minute AI readiness briefing. Tell us how your team spends its week and we'll tell you where AI is worth it and where it isn't.", "Book a Free AI Readiness Briefing"),
-    "explore": pick("enablement", "growth", "copilot", "consulting", "cyber", "pricing"),
+    "explore": [SERVICES["enablement"],
+                ("/ai-growth-system-adelaide.html", "AI Growth System", "AI agents for missed calls, enquiries and follow-up"),
+                SERVICES["copilot"], SERVICES["consulting"], SERVICES["cyber"], SERVICES["pricing"]],
     "related": [("/blog/ai-for-accounting-firms.html", "AI for accounting firms: an example AI command centre"),
                 ("/ai-automation-consultant-australia.html", "AI automation consultant across Australia"),
                 ("/secure-ai-copilot-rollout-australia.html", "Secure Copilot and AI rollout across Australia"),
@@ -696,11 +733,11 @@ def head(page):
         {"@context": "https://schema.org", "@type": ["LocalBusiness", "ProfessionalService"], "@id": BASE + "/#business", "name": "Essetech"},
         {"@context": "https://schema.org", "@type": "Service", "name": service["name"], "url": url,
          "provider": {"@type": "LocalBusiness", "@id": BASE + "/#business", "name": "Essetech", "url": BASE + "/"},
-         "areaServed": [{"@type": "City", "name": "Adelaide"}, {"@type": "Country", "name": "Australia"}],
+         "areaServed": service.get("areaServed", [{"@type": "City", "name": "Adelaide"}, {"@type": "Country", "name": "Australia"}]),
          "description": service["description"], "serviceType": service["type"],
          "offers": {"@type": "Offer", "priceCurrency": "AUD", "availability": "https://schema.org/InStock", "priceSpecification": spec}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in page["faq"]]},
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in page["faq"]]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url}]},

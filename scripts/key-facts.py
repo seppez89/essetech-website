@@ -126,7 +126,7 @@ FACTS = {
     },
     "ai-growth-system-adelaide.html": {
         "title": "AI Growth System: key facts",
-        "intro": "The AI Growth System is Essetech's set of AI tools for local businesses that lose work to missed calls and slow replies. It answers the phone, replies to new enquiries and follows up old leads.",
+        "intro": "The AI Growth System is Essetech's set of done-for-you AI agents for Adelaide small businesses that lose work to missed calls and slow replies. It answers the phone, replies to new enquiries and follows up old leads.",
         "facts": [
             ("AI call answering", "Setup from $990 + GST", "Calls are answered day, night and weekends."),
             ("60-second replies", "Setup from $750 + GST", "New enquiries get a reply within a minute."),
@@ -135,7 +135,7 @@ FACTS = {
             ("Contract", "Month to month", "No lock-in. You can cancel any time."),
             ("Going live", "Typically 2 to 4 weeks", "Counted from your free AI audit."),
             ("First step", "A free AI audit", "We find where enquiries are being lost and price the fix before work starts."),
-            ("Where", "Adelaide and Australia-wide", "Set up and managed by Essetech in Brooklyn Park."),
+            ("Where", "Adelaide, South Australia, and Australia-wide", "Set up and managed by Essetech in Brooklyn Park."),
         ],
     },
     "web-design-adelaide.html": {
@@ -164,7 +164,7 @@ FACTS = {
     },
     "ai-consultant-adelaide.html": {
         "title": "AI consulting in Adelaide: key facts",
-        "intro": "Essetech is an AI consultant in Brooklyn Park, Adelaide, run by its founder, Jonathon Battifuoco. It is an IT and cybersecurity business first, and it publishes its prices.",
+        "intro": "Essetech is an AI automation consultant in Brooklyn Park, Adelaide, South Australia, run by its founder, Jonathon Battifuoco. It is an IT and cybersecurity business first, and it publishes its prices.",
         "facts": [
             ("First step", "A free 30-minute AI readiness briefing", "Every engagement starts here."),
             ("The AI Action Plan", "Fixed fee, credited to your rollout", "An AI readiness audit: the five jobs AI should take on first, costed. The fee comes off the rollout if you go ahead within 60 days."),
