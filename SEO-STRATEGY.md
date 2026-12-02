@@ -16,8 +16,8 @@
 ### 6 Dedicated Service Pages Created
 | Page | URL | Primary Keyword |
 |------|-----|----------------|
-| Managed IT | /managed-it-services-adelaide.html | managed IT services Adelaide |
-| IT Support | /it-support-adelaide.html | IT support Adelaide |
+| Managed IT | /adelaide-managed-it-services.html | managed IT services Adelaide |
+| IT Support | /adelaide-it-support.html | IT support Adelaide |
 | Cybersecurity | /cybersecurity-adelaide.html | cybersecurity Adelaide |
 | Cloud Solutions | /cloud-solutions-adelaide.html | cloud solutions Adelaide |
 | AI Implementation | /ai-implementation-adelaide.html | AI implementation Adelaide |
@@ -43,33 +43,33 @@ Each page includes:
 ### Tier 1: HIGH-INTENT BUYER KEYWORDS (Revenue Generators)
 | Keyword | Est. Monthly Search (AU) | Competition | Targeted Page |
 |---------|------------------------|-------------|---------------|
-| IT support Adelaide | 1,600 | High | it-support-adelaide.html |
-| managed IT services Adelaide | 880 | Medium | managed-it-services-adelaide.html |
+| IT support Adelaide | 1,600 | High | adelaide-it-support.html |
+| managed IT services Adelaide | 880 | Medium | adelaide-managed-it-services.html |
 | IT company Adelaide | 720 | High | index.html |
-| business IT support Adelaide | 480 | Medium | it-support-adelaide.html |
+| business IT support Adelaide | 480 | Medium | adelaide-it-support.html |
 | IT services Adelaide | 590 | High | index.html |
 | cybersecurity Adelaide | 390 | Low | cybersecurity-adelaide.html |
 | cloud solutions Adelaide | 260 | Low | cloud-solutions-adelaide.html |
 | web design Adelaide | 1,200 | High | web-design-adelaide.html |
 | IT consultant Adelaide | 320 | Medium | index.html |
-| managed service provider Adelaide | 210 | Low | managed-it-services-adelaide.html |
+| managed service provider Adelaide | 210 | Low | adelaide-managed-it-services.html |
 
 ### Tier 2: LONG-TAIL BUYER KEYWORDS (High Conversion)
 | Keyword | Target Page |
 |---------|-------------|
-| outsourced IT support Adelaide small business | managed-it-services-adelaide.html |
-| best managed IT provider Adelaide | managed-it-services-adelaide.html |
+| outsourced IT support Adelaide small business | adelaide-managed-it-services.html |
+| best managed IT provider Adelaide | adelaide-managed-it-services.html |
 | cybersecurity services small business Adelaide | cybersecurity-adelaide.html |
 | AI implementation for business Adelaide | ai-implementation-adelaide.html |
-| IT support for small business Adelaide | it-support-adelaide.html |
-| affordable IT support Adelaide | it-support-adelaide.html |
+| IT support for small business Adelaide | adelaide-it-support.html |
+| affordable IT support Adelaide | adelaide-it-support.html |
 | Microsoft 365 migration Adelaide | cloud-solutions-adelaide.html |
 | business website design Adelaide | web-design-adelaide.html |
 | AI automation for business Adelaide | ai-implementation-adelaide.html |
-| proactive IT support Adelaide | managed-it-services-adelaide.html |
+| proactive IT support Adelaide | adelaide-managed-it-services.html |
 | IT audit Adelaide | index.html |
-| remote IT support Adelaide | it-support-adelaide.html |
-| onsite IT support Adelaide | it-support-adelaide.html |
+| remote IT support Adelaide | adelaide-it-support.html |
+| onsite IT support Adelaide | adelaide-it-support.html |
 | data backup Adelaide | cybersecurity-adelaide.html |
 | disaster recovery Adelaide | cybersecurity-adelaide.html |
 
@@ -186,8 +186,8 @@ Each page includes:
 ### Hub-and-Spoke Model
 ```
 Homepage (hub)
-├── /managed-it-services-adelaide.html
-├── /it-support-adelaide.html
+├── /adelaide-managed-it-services.html
+├── /adelaide-it-support.html
 ├── /cybersecurity-adelaide.html
 ├── /cloud-solutions-adelaide.html
 ├── /ai-implementation-adelaide.html
