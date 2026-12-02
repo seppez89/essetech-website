@@ -52,7 +52,7 @@ HOURS = [{
 DESCRIPTION = (
     "Essetech is an IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, Adelaide, "
     "South Australia. It is run hands-on by founder Jonathon Battifuoco, publishes its prices and works with "
-    "small and medium businesses across the Adelaide metro area and remotely across Australia."
+    "businesses across the Adelaide metro area and remotely across Australia."
 )
 KNOWS = [
     "IT support", "Managed IT services", "Cybersecurity", "ACSC Essential Eight", "Microsoft 365",
