@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/it-support-adelaide.html",
+      "destination": "/adelaide-it-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/it-support-adelaide",
+      "destination": "/adelaide-it-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/managed-it-services-adelaide.html",
+      "destination": "/adelaide-managed-it-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/managed-it-services-adelaide",
+      "destination": "/adelaide-managed-it-services.html",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -114,16 +134,16 @@
     },
     {
       "source": "/remote-in",
-      "destination": "/it-support-adelaide.html",
+      "destination": "/adelaide-it-support.html",
       "permanent": true
     },
     {
       "source": "/remote-in/",
-      "destination": "/it-support-adelaide.html",
+      "destination": "/adelaide-it-support.html",
       "permanent": true
     },
     {
-      "source": "/:page(it-support-adelaide|managed-it-services-adelaide|cybersecurity-adelaide|cloud-solutions-adelaide|fractional-it-manager-adelaide|fractional-it-manager-australia|pricing-adelaide|secure-ai-enablement-adelaide|ai-growth-system-adelaide|web-design-adelaide|remote-it-support-australia|ai-automation-consultant-australia|secure-ai-copilot-rollout-australia|how-remote-delivery-works|it-for-trades-adelaide|it-for-medical-clinics-adelaide|it-for-not-for-profits-adelaide|ai-consultant-adelaide|microsoft-copilot-consultant-adelaide|microsoft-365-support-adelaide|essential-eight-adelaide|it-consulting-adelaide)",
+      "source": "/:page(adelaide-it-support|adelaide-managed-it-services|cybersecurity-adelaide|cloud-solutions-adelaide|fractional-it-manager-adelaide|fractional-it-manager-australia|pricing-adelaide|secure-ai-enablement-adelaide|ai-growth-system-adelaide|web-design-adelaide|remote-it-support-australia|ai-automation-consultant-australia|secure-ai-copilot-rollout-australia|how-remote-delivery-works|it-for-trades-adelaide|it-for-medical-clinics-adelaide|it-for-not-for-profits-adelaide|ai-consultant-adelaide|microsoft-copilot-consultant-adelaide|microsoft-365-support-adelaide|essential-eight-adelaide|it-consulting-adelaide)",
       "destination": "/:page.html",
       "permanent": true
     },
