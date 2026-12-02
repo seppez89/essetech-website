@@ -70,7 +70,7 @@ FACTS = {
     },
     "cybersecurity-adelaide.html": {
         "title": "Cybersecurity in Adelaide: key facts",
-        "intro": "Essetech secures small and medium businesses in Adelaide. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
+        "intro": "Essetech secures businesses in Adelaide. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
         "facts": [
             ("Inside a managed IT plan", "$139 per user per month + GST", "The Support + Security plan includes Microsoft 365 security and Essential Eight controls."),
             ("With cloud management", "$175 per user per month + GST", "The Fully Managed plan adds Microsoft 365, Azure or Google Workspace management."),
@@ -90,7 +90,7 @@ FACTS = {
             ("Larger migrations", "Quoted per project", "Based on users, data volume and the systems involved."),
             ("Ongoing management", "$175 per user per month + GST", "Cloud management is part of the Fully Managed IT plan."),
             ("First step", "A free cloud assessment", "We look at what you run now and recommend the platform that fits."),
-            ("Platforms", "Microsoft 365, Azure, AWS, Google Workspace", "Microsoft 365 suits most small businesses."),
+            ("Platforms", "Microsoft 365, Azure, AWS, Google Workspace", "Microsoft 365 suits most businesses."),
             ("During the move", "Old and new systems run side by side", "We test before switching so your team can keep working."),
             ("Security", "Set up as part of the move", "Multi-factor authentication, encryption, access controls and regular reviews."),
             ("Where", "Onsite across metro Adelaide", "Remote migrations for businesses anywhere in Australia."),
@@ -126,7 +126,7 @@ FACTS = {
     },
     "ai-growth-system-adelaide.html": {
         "title": "AI Growth System: key facts",
-        "intro": "The AI Growth System is Essetech's set of done-for-you AI agents for Adelaide small businesses that lose work to missed calls and slow replies. It answers the phone, replies to new enquiries and follows up old leads.",
+        "intro": "The AI Growth System is Essetech's set of done-for-you AI agents for Adelaide businesses that lose work to missed calls and slow replies. It answers the phone, replies to new enquiries and follows up old leads.",
         "facts": [
             ("AI call answering", "Setup from $990 + GST", "Calls are answered day, night and weekends."),
             ("60-second replies", "Setup from $750 + GST", "New enquiries get a reply within a minute."),
@@ -140,7 +140,7 @@ FACTS = {
     },
     "web-design-adelaide.html": {
         "title": "Web design in Adelaide: key facts",
-        "intro": "Essetech builds websites for Adelaide small businesses and looks after them on a monthly care plan.",
+        "intro": "Essetech builds websites for Adelaide businesses and looks after them on a monthly care plan.",
         "facts": [
             ("New website", "From $1,990 + GST", "Priced before work starts."),
             ("Care plan", "From $79 a month + GST", "Basic is $79 and Plus is $149. Covers hosting, updates, security monitoring, content changes and a monthly report."),
@@ -150,7 +150,7 @@ FACTS = {
     },
     "microsoft-copilot-consultant-adelaide.html": {
         "title": "Microsoft Copilot setup in Adelaide: key facts",
-        "intro": "Essetech sets up Microsoft Copilot for small and medium businesses in Adelaide. It is a Microsoft AI Cloud Partner and an IT and cybersecurity business, based in Brooklyn Park.",
+        "intro": "Essetech sets up Microsoft Copilot for businesses in Adelaide. It is a Microsoft AI Cloud Partner and an IT and cybersecurity business, based in Brooklyn Park.",
         "facts": [
             ("Rollout price", "From $2,500 + GST", "Scoped and priced before work starts."),
             ("Timeframe", "4 to 6 weeks", "From the readiness check to trained staff."),
@@ -178,7 +178,7 @@ FACTS = {
     },
     "essential-eight-adelaide.html": {
         "title": "Essential Eight in Adelaide: key facts",
-        "intro": "Essetech helps small and medium businesses in Adelaide meet the Essential Eight, the Australian Signals Directorate's eight baseline security controls.",
+        "intro": "Essetech helps businesses in Adelaide meet the Essential Eight, the Australian Signals Directorate's eight baseline security controls.",
         "facts": [
             ("First step", "A free security audit", "We check where you stand on each control and give you a plain-English plan."),
             ("Inside a managed IT plan", "$139 per user per month + GST", "The Support + Security plan includes Microsoft 365 security and Essential Eight controls."),
@@ -192,7 +192,7 @@ FACTS = {
     },
     "microsoft-365-support-adelaide.html": {
         "title": "Microsoft 365 support in Adelaide: key facts",
-        "intro": "Essetech supports Microsoft 365 for small businesses in Adelaide, by the hour or on a monthly plan. It is a Microsoft AI Cloud Partner based in Brooklyn Park.",
+        "intro": "Essetech supports Microsoft 365 for businesses in Adelaide, by the hour or on a monthly plan. It is a Microsoft AI Cloud Partner based in Brooklyn Park.",
         "facts": [
             ("Pay as you go", "$150 an hour + GST", "In business hours. Remote help has a $75 minimum."),
             ("On a plan", "From $99 per user per month + GST", "The managed IT Support plan, with a help desk for your staff."),
@@ -206,7 +206,7 @@ FACTS = {
     },
     "it-consulting-adelaide.html": {
         "title": "IT consulting in Adelaide: key facts",
-        "intro": "Essetech provides IT consulting to small and medium businesses in Adelaide. It is run by its founder, Jonathon Battifuoco, from Brooklyn Park.",
+        "intro": "Essetech provides IT consulting to businesses in Adelaide. It is run by its founder, Jonathon Battifuoco, from Brooklyn Park.",
         "facts": [
             ("One-off advice", "$150 an hour + GST", "In business hours, billed only for the time spent."),
             ("Ongoing IT leadership", "$2,200 a month + GST", "A fractional IT manager for 2 days a month. 4 days is $4,400."),
