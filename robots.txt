@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /x/
 
 Sitemap: https://www.essetech.com.au/sitemap.xml
