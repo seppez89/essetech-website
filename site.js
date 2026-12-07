@@ -43,6 +43,11 @@
       });
       var service = form.querySelector('[name="service"]');
       if (service && ['ai', 'support', 'managed', 'web', 'other'].indexOf(params.get('service')) !== -1) service.value = params.get('service');
+      if (params.get('topic') === 'remote') {
+        var remoteMessage = form.querySelector('[name="message"]');
+        if (remoteMessage) remoteMessage.placeholder = 'Tell us your locations, team size, current IT systems and what you need help with. For AI, describe the workflow you want to improve.';
+        var remoteTopic = document.createElement('input'); remoteTopic.type = 'hidden'; remoteTopic.name = 'enquiry_topic'; remoteTopic.value = 'Australia-wide remote IT and AI'; form.appendChild(remoteTopic);
+      }
       if (params.get('topic') === 'construction') {
         var message = form.querySelector('[name="message"]');
         if (message) message.placeholder = 'What does your business build? Tell us about the tender, RFI or variation admin you want help with, the systems you use and your timeframe.';
