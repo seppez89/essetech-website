@@ -420,6 +420,8 @@ PAGES.append({
               [("You're losing time", 'Your staff spend their days in documents, email and spreadsheets, and some already paste company information into free AI tools. We roll out Microsoft Copilot or Claude properly, with access rules, a written policy and training. This is <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Secure AI Enablement</a>.'),
                ("You're losing customers", 'Calls go unanswered, enquiries wait hours for a reply and old leads are never followed up. We set up AI agents that answer the phone, reply to new enquiries within 60 seconds and work through your old leads. This is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.')],
               cols=2),
+        prose("construction", 'AI for <span class="text-fire-500">construction teams</span>',
+              ['For builders, fit-out firms and specialist contractors, start with tender and scope review, then RFI and variation tracking. Our <a href="/ai-for-construction-adelaide.html" class="font-semibold text-fire-600 underline">construction AI service in Adelaide</a> starts with a process map, followed by a scoped pilot and monthly care.']),
         prose("custom-ai-agents", 'Custom AI agents, and the tools we <span class="text-fire-500">use</span>',
               ['Most projects use <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Microsoft Copilot</a>, Anthropic\'s Claude or Google Gemini, chosen to fit the Microsoft 365 and other systems you already run. Where a job needs it, we build custom AI agents and automations on top.',
                'If you need AI agents for missed calls, 60-second enquiry replies and old-lead follow-up, that is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.']),
@@ -717,6 +719,71 @@ PAGES.append({
 
 # ------------------------------------------------------------------- build
 
+
+# ---- Construction AI ------------------------------------------------------
+PAGES.append({
+    "file": "ai-for-construction-adelaide.html",
+    "crumb": "AI for Construction",
+    "title": "AI for Construction Companies Adelaide | Essetech",
+    "description": "AI for Adelaide builders and contractors: tender reviews, scope checks, RFI and variation tracking. Start with a process map and a written build quote.",
+    "contact_url": "/contact.html?service=ai&topic=construction#contactForm",
+    "service": {
+        "name": "AI automation for construction companies in Adelaide",
+        "type": ["Construction workflow automation", "Tender document review", "RFI and variation tracking"],
+        "description": "Process mapping and scoped AI automation for Adelaide builders, fit-out firms and specialist contractors. Tender and scope review first, followed by RFI and variation tracking and monthly care.",
+        "offer": {"description": "Process mapping is a paid, fixed-scope engagement. Each build and its monthly care are quoted separately before work starts."},
+    },
+    "body": lambda: "".join([
+        hero("Builders, fit-out firms and specialist contractors · Adelaide",
+             'AI for construction companies <span class="gradient-text">in Adelaide</span>',
+             ["Essetech helps Adelaide builders, fit-out firms and specialist contractors use AI around tenders, scope reviews, RFIs and variations. Start by mapping how a job moves from tender to closeout, then build the workflow that removes the most repeated admin.",
+              "The first conversation is free. The process map, each automation and its monthly care are scoped and priced before you commit. You deal directly with Jonathon Battifuoco, Essetech's founder, with IT security and Microsoft 365 access considered from the start."],
+             "Discuss Your Construction Workflow"),
+        split("fit", 'For contractors with <span class="text-fire-500">documents piling up</span>',
+              ["This is for owners, managing directors and operations teams whose estimators, project managers and office staff spend hours finding information, comparing documents and chasing updates.",
+               "Bring one repeated problem: tender addenda that need comparing, scope exclusions that get missed, RFIs spread across inboxes, or variations waiting on supporting documents. We map the current process before choosing a tool."],
+              "A useful first conversation covers",
+              ["What your team repeats on every tender or job",
+               "Where the information lives: Microsoft 365, shared folders, email or your project system",
+               "Who checks the output and approves the next step",
+               "How you would measure time saved or fewer missed follow-ups"]),
+        cards("workflows", 'Three workflows worth <span class="text-fire-500">looking at first</span>',
+              "These are examples of work we can scope, rather than a claim that every business needs all three.",
+              [("Tender and bid package review", "Compare a tender pack, addenda and scope documents. Draft a checklist of requirements, exclusions and questions, with references back to the source documents for your estimator to check."),
+               ("RFIs and submittals", "Bring questions, owners, due dates and responses into one view. Draft reminders and status summaries so the project team can see what is waiting and who needs to act."),
+               ("Variation tracking", "Collect the emails, instructions and supporting records behind a potential variation. Draft a summary for the project manager to review before it goes into your existing approval process.")]),
+        steps("delivery", 'Map it. Build one workflow. <span class="text-fire-500">Keep it useful.</span>',
+              "Choose the first build from the evidence in your own process.",
+              [("Free first conversation", "Tell us about the job, the people and the repeated admin. We check whether there is a practical fit before proposing paid work."),
+               ("Paid process map", "Walk through tender to closeout with the people doing the work. Agree the bottleneck, information sources, access rules and success measure. You receive a written scope and price before a build."),
+               ("One reviewed pilot", "Build and test one workflow on an agreed set of documents. Your team checks the source references and output before using it on a live job."),
+               ("Monthly care", "Agree ongoing care for the build: keeping connections working, handling changes and helping the team use it. The build and recurring cost are stated separately in the quote.")], tint=True),
+        prose("sample", 'See what a <span class="text-fire-500">scoped proposal</span> looks like',
+              ['Our <a href="/scope/automation-sample-x7k2/" class="font-semibold text-fire-600 underline">sample builder automation proposal</a> shows how a workflow can be broken into a process map, staged builds and ongoing care. It is a sample proposal, not a completed client project or a promise of results.',
+               'For a broader rollout of business AI, see <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-600 underline">secure AI enablement</a> or <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-600 underline">Microsoft Copilot setup</a>.']),
+        split("controls", 'Your team keeps <span class="text-fire-500">the decisions</span>',
+              ["AI drafts and organises information. Your estimator or project manager checks it against the drawings, specifications and contract before relying on it.",
+               "We agree who can access each source, what can go into the chosen AI service and which steps need a person's approval. Client accounts belong to you from the start."],
+              "Agree these before the pilot",
+              ["Approved source documents and who can read them",
+               "References back to the source wherever practical",
+               "Human approval before pricing, claims or external messages",
+               "A test set and a clear measure for whether the workflow helps"], tint=True),
+    ]),
+    "faq_title": 'Construction AI <span class="text-fire-500">questions</span>',
+    "faq_intro": "What to know before commissioning a construction automation.",
+    "faq": [
+        ("What construction businesses do you work with?", "Adelaide and South Australian builders, fit-out firms and specialist contractors with repeated tender or project administration. The fit depends on the workflow, the documents available and who will check the output."),
+        ("How much does construction AI automation cost?", "The first conversation is free. Process mapping is paid work with an agreed scope. Each build and its monthly care are quoted separately after the workflow and systems are understood. General Copilot rollout prices are not a quote for a custom construction automation."),
+        ("Can AI approve a tender or a variation?", "The proposed workflows draft checklists and summaries for your team to review. Your estimator or project manager remains responsible for commercial decisions, pricing, contract interpretation and approvals."),
+        ("Do we need to replace our project management software?", "We start by looking at your existing systems. Whether an automation can connect to them depends on their APIs, export options, permissions and licences. We confirm that during scoping before promising an integration."),
+        ("Can we start with one workflow?", "Yes. The process map helps choose one useful pilot, often tender package review or RFI and variation tracking. Further builds are a separate decision after the first one has been tested."),
+    ],
+    "cta": ("Bring one repeated admin problem", "Tell us what your estimators or project managers keep doing by hand, where the documents live and who needs to approve the result.", "Discuss Your Construction Workflow"),
+    "explore": pick("ai", "enablement", "m365", "managed", "pricing"),
+    "related": [("/it-for-trades-adelaide.html", "IT and AI support for trades"), ("/scope/automation-sample-x7k2/", "Sample builder automation proposal")],
+})
+
 def attr(text):
     return html.escape(text, quote=True)
 
@@ -725,7 +792,7 @@ def head(page):
     url = f"{BASE}/{page['file']}"
     service = page["service"]
     offer = service["offer"]
-    spec = {"@type": "UnitPriceSpecification", "priceCurrency": "AUD", "minPrice": offer["minPrice"],
+    spec = {"@type": "UnitPriceSpecification", "priceCurrency": "AUD", **({"minPrice": offer["minPrice"]} if "minPrice" in offer else {}),
             "valueAddedTaxIncluded": False, "description": offer["description"]}
     if offer.get("unit"):
         spec["unitText"] = offer["unit"]
@@ -742,6 +809,8 @@ def head(page):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url}]},
     ]
+    if "minPrice" not in offer:
+        blocks[1]["offers"] = {"@type": "Offer", "url": url, "description": offer["description"]}
     ld = "\n".join('    <script type="application/ld+json">%s</script>' % json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in blocks)
     title, desc = attr(page["title"]), attr(page["description"])
     return f'''<!DOCTYPE html>
@@ -788,6 +857,8 @@ def main():
                + faq(page["faq_title"], page["faq_intro"], page["faq"])
                + cta(cta_h2, cta_text, cta_button)
                + explore(page["explore"]) + related(page["related"]) + "\n" + tail)
+        if page.get("contact_url"):
+            out = out.replace("https://www.essetech.com.au/#contact", html.escape(page["contact_url"], quote=True))
         open(page["file"], "w", encoding="utf-8").write(out)
         words = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", body)))
         print("built %-46s title %d, description %d, about %d words in the body" % (page["file"], len(page["title"]), len(page["description"]), words))

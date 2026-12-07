@@ -19,3 +19,37 @@
     window.va('pageview', { route: path, path: path });
   });
 })();
+
+// Enquiry context uses the current session only. No email or phone enters analytics.
+(function () {
+  function init() {
+    var source = { landing: location.pathname, referrer: '' };
+    try {
+      if (document.referrer) {
+        var host = new URL(document.referrer).hostname;
+        if (host.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '')) source.referrer = host;
+      }
+      var saved = sessionStorage.getItem('essetech_enquiry_source');
+      if (saved) source = JSON.parse(saved);
+      else sessionStorage.setItem('essetech_enquiry_source', JSON.stringify(source));
+    } catch (_) {}
+    var params = new URLSearchParams(location.search);
+    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+      var context = { landing_page: source.landing, referring_site: source.referrer, enquiry_page: location.pathname };
+      Object.keys(context).forEach(function (name) {
+        var input = document.createElement('input');
+        input.type = 'hidden'; input.name = name; input.value = context[name] || '';
+        form.appendChild(input);
+      });
+      var service = form.querySelector('[name="service"]');
+      if (service && ['ai', 'support', 'managed', 'web', 'other'].indexOf(params.get('service')) !== -1) service.value = params.get('service');
+      if (params.get('topic') === 'construction') {
+        var message = form.querySelector('[name="message"]');
+        if (message) message.placeholder = 'What does your business build? Tell us about the tender, RFI or variation admin you want help with, the systems you use and your timeframe.';
+        var topic = document.createElement('input'); topic.type = 'hidden'; topic.name = 'enquiry_topic'; topic.value = 'Construction workflow automation'; form.appendChild(topic);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
