@@ -290,7 +290,7 @@
                     Calls ring out while everyone is busy. Enquiries wait for a reply. Quotes and reports get typed out again from scratch. We find the repetitive work worth automating, build it on tools that keep your data safe, and train your staff to use it. We scope, build and train your team remotely across Australia. You deal with founder Jonathon Battifuoco in Adelaide, with a written scope and price before a project starts.
                 </p>
                 <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                    <a href="/secure-ai-enablement-adelaide.html#briefing" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">
+                    <a href="/contact.html?service=ai&amp;topic=remote#contactForm" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">
                         Book a free AI briefing
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
@@ -298,6 +298,41 @@
             </div>
         </div>
     </section>
+
+<!-- AI FIT CHECK START -->
+<section id="ai-fit-check" class="ai-fit" aria-labelledby="ai-fit-title">
+  <div class="ai-fit-wrap">
+    <p class="ai-fit-eyebrow">Free AI project check · Adelaide and Australia-wide</p>
+    <h2 id="ai-fit-title">What should your first AI project look like?</h2>
+    <p class="ai-fit-intro">Answer six questions to get a practical starting point. You can see the result without giving us your email. This is a planning guide, not a security audit or a prediction of savings.</p>
+    <form id="aiFitCheck">
+      <div class="ai-fit-grid">
+        <div><label for="fitGoal">1. What would you like to improve?</label><select id="fitGoal" name="goal" required><option value="">Choose a workflow</option><option value="documents">Quotes, tenders or document drafting</option><option value="enquiries">Customer enquiries or follow-up</option><option value="reporting">Reports or repeated data entry</option><option value="rollout">A team rollout of Copilot or Claude</option><option value="not-sure">We need help choosing</option></select></div>
+        <div><label for="fitTeam">2. How many people are in your business?</label><select id="fitTeam" name="team" required><option value="">Choose a range</option><option value="1-9">1–9 people</option><option value="10-49">10–49 people</option><option value="50-199">50–199 people</option><option value="200+">200+ people</option></select></div>
+        <div><label for="fitProcess">3. Is the current process clear?</label><select id="fitProcess" name="process" required><option value="">Choose an answer</option><option value="defined">We can explain the steps and show examples</option><option value="unclear">The steps vary or are not documented yet</option></select></div>
+        <div><label for="fitData">4. Have AI tools and data access been reviewed?</label><select id="fitData" name="data" required><option value="">Choose an answer</option><option value="approved">Our IT team has reviewed the tools and permissions</option><option value="review">We know what data is involved; review is still needed</option><option value="unknown">We are not sure which data or permissions are involved</option></select></div>
+        <div><label for="fitOwner">5. Who will own the pilot and check its outputs?</label><select id="fitOwner" name="owner" required><option value="">Choose an answer</option><option value="yes">We have a person responsible</option><option value="no">We still need to agree this</option></select></div>
+        <div><label for="fitLocation">6. Where does your team work?</label><select id="fitLocation" name="location" required><option value="">Choose a location</option><option value="adelaide">Adelaide metro</option><option value="sa">Elsewhere in South Australia</option><option value="interstate">Interstate or across multiple states</option></select></div>
+      </div>
+      <button class="ai-fit-button" type="submit" hidden>Show my next step <span aria-hidden="true">→</span></button>
+      <noscript><p>Use these questions to prepare your brief, then <a href="/contact.html?service=ai#contactForm">discuss your AI project with Essetech</a>.</p></noscript>
+    </form>
+    <div id="aiFitResult" class="ai-fit-result" hidden tabindex="-1" aria-live="polite">
+      <p class="ai-fit-eyebrow">Your starting point</p>
+      <h3 id="aiFitRecommendation"></h3>
+      <p id="aiFitReason"></p>
+      <ul id="aiFitSteps"></ul>
+      <details><summary>View your project brief</summary><pre id="aiFitBrief"></pre></details>
+      <p class="ai-fit-privacy">Your answers stay in this browser tab. Choose “Include this brief” to add them to your enquiry. They are sent to us only when you submit the contact form.</p>
+      <div class="ai-fit-actions"><a id="aiFitEnquire" class="ai-fit-button" href="/contact.html?service=ai&amp;topic=assessment#contactForm">Include this brief in an enquiry <span aria-hidden="true">→</span></a><a href="/contact.html?service=ai#contactForm">Enquire without the brief</a></div>
+      <p id="aiFitStorageError" role="status"></p>
+    </div>
+    <p class="ai-fit-note">The first conversation is free. Discovery, a custom build and ongoing care are scoped and quoted before they start. <a href="/pricing-adelaide.html">See published service prices</a> or <a href="/ai-for-construction-adelaide.html">explore construction workflows</a>.</p>
+  </div>
+</section>
+<link rel="stylesheet" href="/ai-fit-check.css">
+<script src="/ai-fit-check.js" defer></script>
+<!-- AI FIT CHECK END -->
 
     <section id="what-to-automate-first" class="py-20 md:py-28 bg-navy-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -368,7 +403,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="reveal">
                 <h2 class="text-3xl md:text-4xl font-bold text-navy-900 leading-tight">Security and data <span class="text-fire-500">handling</span></h2>
-                <p class="mt-6 text-gray-600 leading-relaxed text-lg">We're an IT and cybersecurity company based in Adelaide, so we look after the security side as well as the automation. AI that touches client or customer data has to be set up carefully. We deploy enterprise-grade tools inside your own secured environment, with access controls and an AI use policy your staff sign. Our approach is aligned to Australian privacy law, and your data isn't used to train public models.</p>
+                <p class="mt-6 text-gray-600 leading-relaxed text-lg">We review the selected business AI tools, plan terms, access permissions and retention settings before connecting company information. Your team gets a written policy on what information may be entered and which outputs need a person's review. Data processing and storage depend on the provider and deployment agreed during scoping.</p>
                 <p class="mt-4 text-gray-600 leading-relaxed">We're vendor-agnostic. Most projects use Microsoft 365 Copilot, Anthropic Claude or Google Gemini, chosen to fit the systems you already pay for. For the full approach, see <a href="/secure-ai-copilot-rollout-australia.html" class="font-semibold text-fire-600 hover:text-fire-700">secure Copilot and AI rollout across Australia</a>.</p>
                 
             </div>
@@ -477,7 +512,7 @@
             <p class="mt-6 text-lg text-white/60 leading-relaxed">A free 30-minute call about where AI fits your business and what a sensible first step looks like. Tell us your industry and how many staff you have. We reply within one business day.</p>
             <p class="mt-4 text-white/60 leading-relaxed">Call <a href="tel:0404311791" class="font-semibold text-white hover:text-fire-400">0404 311 791</a> or email <a href="mailto:support@essetech.com.au" class="font-semibold text-white hover:text-fire-400">support@essetech.com.au</a>.</p>
             <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/secure-ai-enablement-adelaide.html#briefing" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">
+                <a href="/contact.html?service=ai&amp;topic=remote#contactForm" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">
                     Book a free AI briefing
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>

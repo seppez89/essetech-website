@@ -120,7 +120,7 @@ FACTS = {
             ("The AI Action Plan", "Fixed fee, credited to your rollout", "An AI readiness audit. The fee comes off the rollout if you go ahead within 60 days."),
             ("After rollout", "AI Managed Service, month to month", "No lock-in. Ongoing support for your staff is included."),
             ("Tools", "Microsoft Copilot, Claude, Gemini", "Chosen to fit the systems you already run."),
-            ("Your data", "Stays inside your secured environment", "Business AI plans are set up so your data is not used to train public models."),
+            ("Your data", "Approved tools and access rules", "We review the selected plan’s data-use and retention terms before connecting business information."),
             ("Where", "Adelaide, in person", "Remote rollouts for businesses anywhere in Australia."),
         ],
     },

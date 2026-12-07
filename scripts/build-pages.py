@@ -22,6 +22,7 @@ import html
 import json
 import re
 import sys
+from pathlib import Path
 
 BASE = "https://www.essetech.com.au"
 SHELL = "fractional-it-manager-adelaide.html"
@@ -278,6 +279,10 @@ def related(items):
 
 
 
+def ai_fit_check():
+    return Path("scripts/ai-fit-check.inc").read_text(encoding="utf-8")
+
+
 def prose(sid, h2, paragraphs, tint=False):
     paras = "\n".join(
         f'                <p class="mt-{"6" if i == 0 else "4"} text-gray-600 leading-relaxed">{p}</p>'
@@ -420,6 +425,7 @@ PAGES.append({
               [("You're losing time", 'Your staff spend their days in documents, email and spreadsheets, and some already paste company information into free AI tools. We roll out Microsoft Copilot or Claude properly, with access rules, a written policy and training. This is <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Secure AI Enablement</a>.'),
                ("You're losing customers", 'Calls go unanswered, enquiries wait hours for a reply and old leads are never followed up. We set up AI agents that answer the phone, reply to new enquiries within 60 seconds and work through your old leads. This is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.')],
               cols=2),
+        ai_fit_check(),
         prose("remote-australia", 'AI consulting <span class="text-fire-500">across Australia</span>',
               ['Based outside Adelaide, or have teams in several states? We scope, build and train remotely. See <a href="/ai-automation-consultant-australia.html" class="font-semibold text-fire-600 underline">AI automation consulting across Australia</a> and <a href="/secure-ai-copilot-rollout-australia.html" class="font-semibold text-fire-600 underline">remote Copilot and Claude rollouts</a>.']),
         prose("construction", 'AI for <span class="text-fire-500">construction teams</span>',
@@ -473,7 +479,7 @@ PAGES.append({
         ("What does an AI consultant do?", "An AI consultant works out which parts of your business AI can usefully take over, sets up the tools and trains your staff. At Essetech that means finding the jobs worth automating, making sure data and access are secure, rolling the tools out and keeping them running."),
         ("How much does an AI consultant cost in Adelaide?", "Essetech publishes starting prices. A Microsoft Copilot or Claude rollout starts from $2,500 + GST, an AI use policy with staff training from $1,100 + GST, AI call answering setup from $990 + GST and 60-second enquiry replies from $750 + GST. Every engagement starts with a free 30-minute AI readiness briefing, and we confirm a price before any work starts."),
         ("Which AI tools do you work with?", "Mostly Microsoft Copilot, Anthropic's Claude and Google Gemini, chosen to fit the systems you already run. Where a job needs it, we build custom AI agents and automations on top."),
-        ("Is it safe to put business data into AI?", "It depends on the tool and how it is set up. Free public tools are the risk. We set up business-grade AI inside your own secured environment, with access controls and a written AI use policy, so staff know what can and can't go into it."),
+        ("Is it safe to put business data into AI?", "It depends on the tool, plan, permissions and information involved. We review business AI accounts, data access and retention settings, and write an AI use policy so staff know what information they may enter and what outputs need review."),
         ("How quickly will we see something working?", "A Copilot or Claude rollout typically runs 4 to 6 weeks. The AI Growth System is typically live within 2 to 4 weeks of your audit."),
         ("What size businesses do you work with?", "We work with businesses from a handful of staff through to a few hundred, and scale the work to your size and systems."),
         ("Do you only work in Adelaide?", "No. We work in person across the Adelaide metro area from our base in Brooklyn Park, South Australia, and remotely with businesses anywhere in Australia."),
@@ -859,11 +865,22 @@ def main():
                + faq(page["faq_title"], page["faq_intro"], page["faq"])
                + cta(cta_h2, cta_text, cta_button)
                + explore(page["explore"]) + related(page["related"]) + "\n" + tail)
+        if page["file"] in ["ai-consultant-adelaide.html", "microsoft-copilot-consultant-adelaide.html"]:
+            out = out.replace("https://www.essetech.com.au/#contact", "/contact.html?service=ai#contactForm")
         if page.get("contact_url"):
             out = out.replace("https://www.essetech.com.au/#contact", html.escape(page["contact_url"], quote=True))
         open(page["file"], "w", encoding="utf-8").write(out)
         words = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", body)))
         print("built %-46s title %d, description %d, about %d words in the body" % (page["file"], len(page["title"]), len(page["description"]), words))
+
+    national = Path("ai-automation-consultant-australia.html")
+    content = national.read_text(encoding="utf-8")
+    component = ai_fit_check()
+    if "<!-- AI FIT CHECK START -->" in content:
+        content = re.sub(r"<!-- AI FIT CHECK START -->.*?<!-- AI FIT CHECK END -->", lambda _: component.strip(), content, flags=re.S)
+    else:
+        content = content.replace('    <section id="what-to-automate-first"', component + '\n    <section id="what-to-automate-first"', 1)
+    national.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":
