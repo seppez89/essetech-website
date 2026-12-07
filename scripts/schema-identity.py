@@ -51,13 +51,14 @@ HOURS = [{
 }]
 DESCRIPTION = (
     "Essetech is an IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, Adelaide, "
-    "South Australia. It is run hands-on by founder Jonathon Battifuoco, publishes its prices and works with "
-    "businesses across the Adelaide metro area and remotely across Australia."
+    "South Australia. It works as a business's monthly IT manager. It is run hands-on by founder Jonathon "
+    "Battifuoco, publishes its prices and works with businesses across the Adelaide metro area and remotely "
+    "across Australia."
 )
 KNOWS = [
     "IT support", "Managed IT services", "Cybersecurity", "ACSC Essential Eight", "Microsoft 365",
     "Microsoft Copilot", "Claude", "AI automation", "AI use policy", "Cloud migration",
-    "Fractional IT management", "Web design",
+    "Fractional IT management", "Monthly IT manager", "AI consulting", "Web design",
 ]
 
 
@@ -79,6 +80,8 @@ def org_slim():
         "openingHoursSpecification": HOURS,
         "founder": {"@id": PERSON_ID},
         "sameAs": SAME_AS,
+        "hasMap": SAME_AS[0],
+        "slogan": "Your monthly IT manager in Adelaide",
     }
 
 
