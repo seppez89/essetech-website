@@ -405,10 +405,11 @@ PAGES.append({
 PAGES.append({
     "file": "ai-consultant-adelaide.html",
     "crumb": "AI Automation Consultant Adelaide",
-    "title": "AI Automation Consultant for Adelaide Businesses",
+    "title": "AI Consultant Adelaide | AI Automation for Businesses | Essetech",
     "description": "AI automation consultant for Adelaide businesses. We find the work worth automating, set it up securely and train your staff. From $750 + GST.",
     "service": {
         "name": "AI Automation Consultant Adelaide",
+        "alternateName": ["AI Consultant Adelaide", "AI Automation Adelaide", "AI Automation Consultant Adelaide"],
         "type": ["AI consulting", "AI automation", "AI readiness audit", "AI automation consultant", "AI agents"],
         "description": "AI automation consultant for Adelaide businesses: an AI readiness audit, secure Microsoft Copilot or Claude rollouts, custom AI agents, AI call answering and enquiry follow-up, an AI use policy and staff training.",
         "areaServed": [{"@type": "City", "name": "Adelaide"}, {"@type": "State", "name": "South Australia"}, {"@type": "Country", "name": "Australia"}],
@@ -489,6 +490,7 @@ PAGES.append({
         ("How is an IT and cybersecurity firm different from a prompt coach or an AI course?", "Essetech is an IT and cybersecurity business first. We set access and data rules before any AI goes live, and we look after the accounts, permissions and training afterwards. Most AI problems in a business turn out to be access and data problems. We also publish our prices, and our ongoing AI services are month to month with no lock-in."),
         ("Will you work with the Microsoft 365 / phone / systems we already use?", "Yes. We set up the tools and connect them to the systems you already use, including Microsoft 365 and your phone. We test with a small group first, then train your staff on real tasks using your own documents."),
         ("Do you work with trades, construction businesses, and medical clinics in Adelaide / South Australia?", "Yes. We work with trades and construction businesses, and with GP, specialist and allied health clinics. We work in person across the Adelaide metro area from Brooklyn Park, South Australia, and remotely with businesses anywhere in Australia. For trades, that includes AI help with quotes, follow-ups and the office inbox. For clinics, it includes IT and AI help around the front desk and the practice. See <a href=\"/it-for-trades-adelaide.html\" class=\"font-semibold text-fire-500 hover:text-fire-600\">IT and AI for trades</a> and <a href=\"/it-for-medical-clinics-adelaide.html\" class=\"font-semibold text-fire-500 hover:text-fire-600\">IT and AI help for medical clinics</a>."),
+        ("Where is your AI consultant based?", "In Brooklyn Park, Adelaide. Jonathon, the founder, runs the AI work himself. We meet Adelaide businesses in person across the metro area and work remotely with businesses anywhere in Australia."),
     ],
     "cta": ("Find out where AI would help", "Start with a free 30-minute AI readiness briefing. Tell us how your team spends its week and we'll tell you where AI is worth it and where it isn't.", "Book a Free AI Readiness Briefing"),
     "explore": [SERVICES["enablement"],
@@ -810,6 +812,7 @@ def head(page):
          "provider": {"@type": "LocalBusiness", "@id": BASE + "/#business", "name": "Essetech", "url": BASE + "/"},
          "areaServed": service.get("areaServed", [{"@type": "City", "name": "Adelaide"}, {"@type": "Country", "name": "Australia"}]),
          "description": service["description"], "serviceType": service["type"],
+         **({"alternateName": service["alternateName"]} if "alternateName" in service else {}),
          "offers": {"@type": "Offer", "priceCurrency": "AUD", "availability": "https://schema.org/InStock", "priceSpecification": spec}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in page["faq"]]},
