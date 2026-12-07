@@ -43,6 +43,11 @@
       });
       var service = form.querySelector('[name="service"]');
       if (service && ['ai', 'support', 'managed', 'web', 'other'].indexOf(params.get('service')) !== -1) service.value = params.get('service');
+      if (params.get('topic') === 'transition') {
+        var transitionMessage = form.querySelector('[name="message"]');
+        if (transitionMessage) transitionMessage.placeholder = 'Tell us your staff and site count, core systems, current renewal or notice dates and what needs to improve. Please do not include passwords or confidential records.';
+        var transitionTopic = document.createElement('input'); transitionTopic.type = 'hidden'; transitionTopic.name = 'enquiry_topic'; transitionTopic.value = 'IT-provider transition'; form.appendChild(transitionTopic);
+      }
       if (params.get('topic') === 'remote') {
         var remoteMessage = form.querySelector('[name="message"]');
         if (remoteMessage) remoteMessage.placeholder = 'Tell us your locations, team size, current IT systems and what you need help with. For AI, describe the workflow you want to improve.';
