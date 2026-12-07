@@ -18,6 +18,7 @@ import subprocess
 import sys
 
 LINKS = [
+    ("/ai-for-construction-adelaide.html", "AI for Construction"),
     ("/ai-growth-system-adelaide.html", "AI Growth System"),
     ("/ai-consultant-adelaide.html", "AI Consultant"),
     ("/microsoft-copilot-consultant-adelaide.html", "Microsoft Copilot Setup"),
