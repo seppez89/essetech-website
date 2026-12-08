@@ -6,6 +6,16 @@
       "permanent": true
     },
     {
+      "source": "/cyber-security-prospect.html",
+      "destination": "/cybersecurity-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/cyber-security-prospect",
+      "destination": "/cybersecurity-adelaide.html",
+      "permanent": true
+    },
+    {
       "source": "/it-support-adelaide.html",
       "destination": "/adelaide-it-support.html",
       "permanent": true
@@ -261,7 +271,7 @@
       ]
     },
     {
-      "source": "/(email-signature|ai-services-new).html",
+      "source": "/(email-signature|emma-email-signature|ai-services-new).html",
       "headers": [
         {
           "key": "X-Robots-Tag",
