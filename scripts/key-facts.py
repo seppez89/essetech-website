@@ -28,7 +28,7 @@ FACTS = {
     "index.html": {
         "before": "<!-- ===== FAQ ===== -->",
         "title": "Essetech at a glance",
-        "intro": "Essetech Pty Ltd is an IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, Adelaide. It is run hands-on by its founder, Jonathon Battifuoco, and publishes its prices.",
+        "intro": "Essetech Pty Ltd is an Adelaide IT company in Brooklyn Park: IT support, managed IT, cybersecurity and secure AI. It is run hands-on by its founder, Jonathon Battifuoco, and publishes its prices.",
         "facts": [
             ("IT support", "$150 an hour + GST", "In business hours, with no contract. After hours is $225 an hour."),
             ("Managed IT", "$99 to $175 per user per month + GST", "Three plans. 24/7 monitoring is included in each."),
