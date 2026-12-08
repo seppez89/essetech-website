@@ -34,7 +34,7 @@
       else sessionStorage.setItem('essetech_enquiry_source', JSON.stringify(source));
     } catch (_) {}
     var params = new URLSearchParams(location.search);
-    document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+    document.querySelectorAll('form[action*="/api/enquiry"]').forEach(function (form) {
       var context = { landing_page: source.landing, referring_site: source.referrer, enquiry_page: location.pathname };
       Object.keys(context).forEach(function (name) {
         var input = document.createElement('input');
