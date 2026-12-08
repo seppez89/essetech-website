@@ -686,7 +686,7 @@ PAGES.append({
               "The first two steps cost you nothing.",
               [("We have a look", "We spend a free hour on what you run, what keeps breaking and what your team complains about most."),
                ("You get it in writing", "A short plain-English summary of what is putting you at risk, what to fix first and what it costs. It is yours to keep whether or not you hire us."),
-               ("We do the work, or manage it", "We can fix what we found, or manage your current IT provider while they do."),
+               ("We do the work, or manage it", 'We can fix what we found, or manage your current IT provider while they do. If you want us to take over the day-to-day, that is our <a href="/adelaide-managed-it-services.html" class="font-semibold text-fire-500 hover:text-fire-600">managed IT services in Adelaide</a>. For one-off fixes, there is <a href="/adelaide-it-support.html" class="font-semibold text-fire-500 hover:text-fire-600">IT support in Adelaide</a> by the hour.'),
                ("We report", "You get a note on what was done, so there is a record.")],
               tint=True),
         table("hourly-or-fractional", 'Hourly advice or a fractional IT <span class="text-fire-500">manager?</span>',
