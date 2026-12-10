@@ -145,7 +145,7 @@ FACTS = {
             ("New website", "From $1,990 + GST", "Priced before work starts."),
             ("Care plan", "From $79 a month + GST", "Basic is $79 and Plus is $149. Covers hosting, updates, security monitoring, content changes and a monthly report."),
             ("Contract", "No lock-in", "Cancel any time. Onboarding takes less than a week."),
-            ("Recent builds", "Beat The Fire and CD Electrical SA", "Both built for Adelaide businesses. You can open them further down this page."),
+            ("Recent builds", "Polites and Salt Air Services", "Two recent website designs. You can open them further down this page."),
         ],
     },
     "microsoft-copilot-consultant-adelaide.html": {

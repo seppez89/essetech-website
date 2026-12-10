@@ -93,7 +93,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Web Design and Website Care Plans Adelaide","url":"https://www.essetech.com.au/web-design-adelaide.html","provider":{"@type":"LocalBusiness","@id":"https://www.essetech.com.au/#business","name":"Essetech","url":"https://www.essetech.com.au/"},"areaServed":[{"@type":"City","name":"Adelaide"},{"@type":"Country","name":"Australia"}],"description":"Web design and website care plans in Adelaide. Hosting, maintenance and updates on a simple monthly plan, plus new website builds.","serviceType":["Web Design","Website Care Plans"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"Web Design","item":"https://www.essetech.com.au/web-design-adelaide.html"}]}</script>
 
-    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/tailwind.css?v=20261210">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -295,6 +295,75 @@
         @keyframes spin{to{transform:rotate(360deg)}}
         .showcase-meta{transition:all .3s ease}
         .showcase-meta:hover{transform:translateY(-2px)}
+
+        /* ===== HERO BEFORE / AFTER (SAASL) ===== */
+        .ba-wrap{position:relative;margin:0;perspective:1800px}
+        .ba-glow{position:absolute;inset:-40px;background:radial-gradient(ellipse at 62% 50%,rgba(255,190,70,.32),rgba(232,68,37,.24) 42%,transparent 70%);filter:blur(50px);z-index:0;animation:browserGlow 5s ease-in-out infinite;pointer-events:none}
+        .ba-device{position:relative;z-index:1;border-radius:18px;overflow:hidden;background:#111a33;box-shadow:0 50px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);transform:rotateY(-14deg) rotateX(7deg) scale(.94);transform-origin:60% 50%;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+        .ba-wrap.live .ba-device{transform:rotateY(-4deg) rotateX(2deg)}
+        .ba-wrap.live:hover .ba-device{transform:none}
+        .ba-stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff;container-type:size;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+        .ba-layer{position:absolute;inset:0;overflow:hidden}
+        .ba-layer img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;display:block;pointer-events:none}
+        .ba-after{clip-path:inset(0 0 0 var(--pos))}
+        .ba-wrap.live .ba-pan{animation:baPan 24s cubic-bezier(.45,0,.25,1) 1.4s infinite}
+        @keyframes baPan{0%,10%{transform:translateY(0)}46%,56%{transform:translateY(calc(-100% + 100cqh))}92%,100%{transform:translateY(0)}}
+        .ba-scan{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);transform:translateX(-110%);pointer-events:none;mix-blend-mode:soft-light}
+        .ba-wrap.live .ba-scan{animation:baSheen 6.5s ease-in-out 2.5s infinite}
+        @keyframes baSheen{0%{transform:translateX(-110%)}35%,100%{transform:translateX(110%)}}
+        .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:linear-gradient(180deg,#fff,#ffd27a 50%,#fff);box-shadow:0 0 16px rgba(255,205,100,.95),0 0 46px rgba(232,68,37,.7);pointer-events:none;z-index:3}
+        .ba-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#E84425;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.2)}
+        .ba-knob svg{width:22px;height:22px}
+        .ba-stage.hint .ba-knob{animation:ringPulse 2.2s infinite}
+        .ba-stage:has(.ba-range:focus-visible) .ba-knob{outline:3px solid #ffd27a;outline-offset:3px}
+        .ba-range{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;margin:0;pointer-events:none}
+        .ba-tag{position:absolute;bottom:12px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;transition:opacity .35s ease;pointer-events:none}
+        .ba-tag-before{left:12px;background:rgba(17,26,51,.88);color:#fff}
+        .ba-tag-after{right:12px;background:linear-gradient(135deg,#E84425,#f6a23d);color:#fff;box-shadow:0 6px 22px rgba(232,68,37,.55)}
+        .ba-chip{position:absolute;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(17,26,51,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 18px 40px -10px rgba(0,0,0,.55);opacity:0;transform:translateY(16px) scale(.86);pointer-events:none}
+        .ba-chip b{font-weight:400}
+        .ba-wrap.live .ba-chip{animation:chipIn .75s cubic-bezier(.22,1.5,.36,1) forwards,chipFloat 5.5s ease-in-out infinite}
+        .ba-chip-1{top:9%;right:-26px}.ba-wrap.live .ba-chip-1{animation-delay:.3s,1.1s}
+        .ba-chip-2{top:47%;right:-40px}.ba-wrap.live .ba-chip-2{animation-delay:.65s,1.5s}
+        .ba-chip-3{bottom:-18px;right:22%}.ba-wrap.live .ba-chip-3{animation-delay:1s,1.9s}
+        @keyframes chipIn{to{opacity:1;transform:none}}
+        @keyframes chipFloat{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(-9px)}}
+        @media(max-width:1023px){.ba-device{transform:none}.ba-wrap.live .ba-device{transform:none}.ba-chip-2{right:-10px}.ba-chip-1{right:-8px}}
+        @media(max-width:640px){.ba-chip{display:none}.ba-tag{font-size:9px;padding:5px 9px}.ba-knob{width:38px;height:38px;margin:-19px 0 0 -19px}}
+
+        /* Kinetic words (hero slogan + section headings) */
+        .kw{display:inline-block;will-change:transform}
+        .kinetic .kw{opacity:0;transform:translateY(.55em) rotateX(-55deg);filter:blur(10px);animation:kwIn 1s cubic-bezier(.22,1,.36,1) forwards;transform-origin:50% 100%}
+        @keyframes kwIn{to{opacity:1;transform:none;filter:none}}
+        .split-h .kw{opacity:0;transform:translateY(.7em);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease}
+        .split-h.visible .kw{opacity:1;transform:none}
+
+        /* Kinetic band */
+        .kinetic-band{position:relative;background:#0b1226;overflow:hidden;padding:26px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+        .kinetic-band::before,.kinetic-band::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+        .kinetic-band::before{left:0;background:linear-gradient(90deg,#0b1226,transparent)}
+        .kinetic-band::after{right:0;background:linear-gradient(-90deg,#0b1226,transparent)}
+        .kb-track{display:flex;width:max-content;align-items:center;gap:34px;animation:kbScroll 38s linear infinite}
+        .kb-track span{font-family:'Space Grotesk','Inter',sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,72px);line-height:1;text-transform:uppercase;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+        .kb-track span.o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+        .kb-track span.f{background:linear-gradient(135deg,#f4633f,#E84425 50%,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .kb-track i{font-style:normal;color:#E84425;font-size:clamp(22px,3vw,40px);display:inline-block;animation:spin 6s linear infinite}
+        @keyframes kbScroll{to{transform:translateX(-50%)}}
+
+        /* Showcase frames tilt up into place */
+        #showcase .browser-frame.reveal-scale{transform:perspective(1400px) rotateX(16deg) translateY(70px) scale(.94);transform-origin:50% 100%;transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.3s cubic-bezier(.22,1,.36,1)}
+
+        /* Care plan card: travelling glow border */
+        @property --pc-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+        .price-card::before{background:conic-gradient(from var(--pc-a),rgba(78,106,175,.3) 0deg,#E84425 60deg,#ffb35c 95deg,rgba(78,106,175,.3) 150deg,rgba(78,106,175,.3) 360deg)!important;padding:2px!important;animation:pcSpin 5s linear infinite}
+        @keyframes pcSpin{to{--pc-a:360deg}}
+
+        @media (prefers-reduced-motion:reduce){
+            .ba-device,.ba-wrap.live .ba-device{transform:none}
+            .ba-wrap.live .ba-pan,.ba-wrap.live .ba-scan,.kb-track,.kb-track i,.price-card::before{animation:none}
+            .ba-chip{opacity:1;transform:none}.ba-wrap.live .ba-chip{animation:none}
+            .kinetic .kw,.split-h .kw{opacity:1;transform:none;filter:none;animation:none;transition:none}
+        }
     </style>
     <script defer src="/site.js"></script>
 </head>
@@ -424,15 +493,16 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-40 w-full z-10">
-            <div class="max-w-3xl">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 md:pt-36 md:pb-24 w-full z-10">
+            <div class="grid lg:grid-cols-[1fr_1.12fr] gap-12 lg:gap-14 items-center">
+            <div>
                 <div class="anim-fade-up inline-flex items-center gap-2 glass-dark rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full pulse-dot"></span>
                     <span class="text-sm text-white/80 font-medium">Website care, built for ambitious businesses</span>
                 </div>
 
                 <h1 class="anim-fade-up d1 text-sm sm:text-base font-semibold uppercase tracking-wider text-fire-400 mb-4">Web Design and Website Care Plans Adelaide</h1>
-                <p class="slogan anim-fade-up d2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight">
+                <p class="slogan kinetic text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-white leading-[1.05] tracking-tight">
                     Your website, <br>looked after like <span class="gradient-text">it matters</span>.
                 </p>
 
@@ -449,6 +519,44 @@
                         Need a new website?
                     </a>
                 </div>
+            </div>
+
+            <!-- Before / after: SAASL -->
+            <figure class="ba-wrap anim-fade-up d3" aria-label="Before and after: the South Australian Amateur Soccer League website">
+                <div class="ba-glow"></div>
+                <div class="ba-device">
+                    <div class="browser-chrome flex items-center gap-3 px-4 py-2.5">
+                        <div class="flex gap-1.5 flex-shrink-0">
+                            <span class="traffic-light" style="background:#FF5F57;width:10px;height:10px"></span>
+                            <span class="traffic-light" style="background:#FEBC2E;width:10px;height:10px"></span>
+                            <span class="traffic-light" style="background:#28C840;width:10px;height:10px"></span>
+                        </div>
+                        <div class="flex-1 flex justify-center min-w-0">
+                            <div class="url-pill rounded-md px-3 py-1 flex items-center gap-2 text-[11px] text-white/70 font-medium max-w-xs w-full">
+                                <svg class="w-3 h-3 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span class="truncate">saasl.com.au</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ba-stage" id="baStage" style="--pos:100%">
+                        <div class="ba-layer ba-before">
+                            <img src="saasl-before.webp" width="1200" height="2583" alt="The old SAASL website: a crowded WordPress homepage" fetchpriority="high">
+                        </div>
+                        <div class="ba-layer ba-after" aria-hidden="false">
+                            <img src="saasl-after.webp" width="1200" height="4500" alt="The new SAASL website rebuilt by Essetech: bold type, club photos and a gold crest" class="ba-pan" fetchpriority="high">
+                            <div class="ba-scan"></div>
+                        </div>
+                        <span class="ba-tag ba-tag-before">Before</span>
+                        <span class="ba-tag ba-tag-after">After &middot; Essetech</span>
+                        <div class="ba-handle" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
+                        <input type="range" min="0" max="100" value="100" class="ba-range" id="baRange" aria-label="Drag to compare the old and new SAASL website">
+                    </div>
+                </div>
+                <div class="ba-chip ba-chip-1"><b>&#9889;</b> Fast, static build</div>
+                <div class="ba-chip ba-chip-2"><b>&#128241;</b> Made for phones</div>
+                <div class="ba-chip ba-chip-3"><b>&#9998;</b> Staff edit it themselves</div>
+                <figcaption class="mt-5 text-center text-sm text-white/55"><span class="text-white font-semibold">South Australian Amateur Soccer League</span> &middot; drag to see the rebuild</figcaption>
+            </figure>
             </div>
 
             <!-- Trust pills -->
@@ -482,6 +590,14 @@
             </div>
         </div>
     </section>
+
+    <!-- ===== KINETIC BAND ===== -->
+    <div class="kinetic-band" aria-hidden="true">
+        <div class="kb-track">
+            <span>Fast</span><i>&#10022;</i><span class="o">Secure</span><i>&#10022;</i><span class="f">Made for phones</span><i>&#10022;</i><span>Unlimited updates</span><i>&#10022;</i><span class="o">Found on Google</span><i>&#10022;</i><span class="f">Looked after</span><i>&#10022;</i>
+            <span>Fast</span><i>&#10022;</i><span class="o">Secure</span><i>&#10022;</i><span class="f">Made for phones</span><i>&#10022;</i><span>Unlimited updates</span><i>&#10022;</i><span class="o">Found on Google</span><i>&#10022;</i><span class="f">Looked after</span><i>&#10022;</i>
+        </div>
+    </div>
 
     <!-- KEY FACTS START (generated by scripts/key-facts.py, edit the facts there) -->
     <section class="py-10 md:py-14 bg-white" aria-labelledby="key-facts">
@@ -1317,6 +1433,83 @@
                 btn.addEventListener('touchend',()=>{setTimeout(()=>{btn.style.transform='scale(1) translateY(0)'},150)},{passive:true});
             }
         });
+
+        // ===== Kinetic words: wrap each word of a heading in a span, keeping inner markup =====
+        const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function splitWords(el,cb){
+            const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+            const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+            let i=0;
+            nodes.forEach(node=>{
+                const parts=node.textContent.split(/(\s+)/);
+                const frag=document.createDocumentFragment();
+                parts.forEach(part=>{
+                    if(!part)return;
+                    if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}
+                    const w=document.createElement('span');w.className='kw';w.textContent=part;
+                    if(node.parentElement.closest('.gradient-text'))w.classList.add('gradient-text');
+                    cb(w,i++);frag.appendChild(w);
+                });
+                node.parentNode.replaceChild(frag,node);
+            });
+        }
+        if(!RM){
+            document.querySelectorAll('.kinetic').forEach(el=>splitWords(el,(w,i)=>{w.style.animationDelay=(0.25+i*0.08)+'s'}));
+            document.querySelectorAll('section h2.reveal').forEach(el=>{el.classList.add('split-h');splitWords(el,(w,i)=>{w.style.transitionDelay=(0.12+i*0.05)+'s'})});
+        }
+
+        // ===== Hero before/after slider =====
+        (function(){
+            const stage=document.getElementById('baStage'), range=document.getElementById('baRange');
+            if(!stage||!range)return;
+            const wrap=stage.closest('.ba-wrap');
+            const tagB=stage.querySelector('.ba-tag-before'), tagA=stage.querySelector('.ba-tag-after');
+            let pos=100, touched=false, raf=null;
+            function set(p){
+                pos=Math.max(0,Math.min(100,p));
+                stage.style.setProperty('--pos',pos+'%');
+                range.value=Math.round(pos);
+                tagB.style.opacity=pos<14?0:1; tagA.style.opacity=pos>86?0:1;
+            }
+            function tween(to,ms,done){
+                cancelAnimationFrame(raf);
+                const from=pos,t0=performance.now();
+                const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+                (function step(now){
+                    if(touched)return;
+                    const t=Math.min(1,(now-t0)/ms);set(from+(to-from)*ease(t));
+                    if(t<1)raf=requestAnimationFrame(step);else if(done)done();
+                })(t0);
+            }
+            function stop(){if(!touched){touched=true;cancelAnimationFrame(raf);stage.classList.remove('hint');wrap.classList.add('live')}}
+            function fromEvent(e){const r=stage.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+            let dragging=false,sx=0,sy=0,decided=false;
+            stage.addEventListener('pointerdown',e=>{dragging=true;decided=e.pointerType==='mouse';sx=e.clientX;sy=e.clientY;if(decided){stop();fromEvent(e);stage.setPointerCapture(e.pointerId)}});
+            stage.addEventListener('pointermove',e=>{
+                if(!dragging)return;
+                if(!decided){
+                    const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);
+                    if(dx<6&&dy<6)return;
+                    if(dy>dx){dragging=false;return}
+                    decided=true;stop();try{stage.setPointerCapture(e.pointerId)}catch(_){}
+                }
+                fromEvent(e);
+            });
+            ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{if(dragging&&!decided&&e.type==='pointerup'){stop();fromEvent(e)}dragging=false}));
+            range.addEventListener('input',()=>{stop();set(+range.value)});
+            if(RM){set(50);wrap.classList.add('live');return}
+            set(100);
+            // Intro: wipe the new site across, overshoot, then settle in the middle
+            const start=()=>setTimeout(()=>{
+                if(touched)return;
+                wrap.classList.add('live');
+                tween(4,1700,()=>setTimeout(()=>tween(50,1100,()=>stage.classList.add('hint')),650));
+            },900);
+            const imgs=[...stage.querySelectorAll('img')];
+            const ready=Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+            const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ready.then(start)}},{threshold:.45});
+            io.observe(stage);
+        })();
 
         // Hide iframe loader once showcase iframe loads
         [['showcaseFrame','iframeLoading'],['showcaseFrame2','iframeLoading2']].forEach(([f,l])=>{
