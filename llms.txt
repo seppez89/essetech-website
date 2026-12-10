@@ -26,9 +26,12 @@
 - IT support for a small business in Adelaide? $150 an hour + GST in business hours ($225 after hours), no contract. Managed IT is $99 to $175 per user per month + GST. See the IT support and managed IT pages below.
 - IT support for a medical practice in Adelaide? Yes. Essetech looks after the PCs, network, logins, Microsoft 365, backups and security around practice software such as Best Practice, Zedmed and Genie. The software vendor keeps supporting their own product. See the medical practice page below.
 - AI automation for an Adelaide business? AI readiness audit, Microsoft Copilot or Claude rollout from $2,500 + GST, AI policy and staff training from $1,100 + GST, and AI call answering from $990 setup + $199 a month + GST.
+- AI agents for a small business in Adelaide? Yes. An AI agent does one job, such as answering the phone or replying to a new enquiry within 60 seconds, and hands over to a person when it matters. Setup from $750 + GST (enquiry replies) or $990 + GST (call answering), then from $199 a month + GST, month to month. See the AI agents page below.
+- How do I choose IT support in Adelaide? Pay by the hour ($150 an hour + GST), a managed IT plan per user ($99 to $175 per user per month + GST) or a fractional IT manager (from $2,200 a month + GST). Ask any provider what is in the fee, how fast they respond, who you deal with, whether they come on site, the contract length and how they handle security. See the guide below.
 
 ## IT services in Adelaide
 
+- [How to choose IT support in Adelaide](https://www.essetech.com.au/how-to-choose-it-support-adelaide.html): hourly, managed IT or a fractional IT manager, with prices and six questions to ask any provider
 - [IT support Adelaide](https://www.essetech.com.au/adelaide-it-support.html): pay-as-you-go remote and onsite help, $150 an hour + GST
 - [Managed IT services Adelaide](https://www.essetech.com.au/adelaide-managed-it-services.html): monthly per-user plans with 24/7 monitoring
 - [Monthly IT manager Adelaide (fractional IT manager)](https://www.essetech.com.au/fractional-it-manager-adelaide.html): an IT manager for a set number of days each month
@@ -43,6 +46,7 @@
 
 ## AI services in Adelaide
 
+- [AI agents for small business Adelaide](https://www.essetech.com.au/ai-agents-small-business-adelaide.html): what an AI agent does, what it costs, when not to use one
 - [AI consultant Adelaide](https://www.essetech.com.au/ai-consultant-adelaide.html): finds the work worth automating, sets it up securely, trains staff
 - [Secure AI enablement Adelaide](https://www.essetech.com.au/secure-ai-enablement-adelaide.html): Copilot or Claude rollout with access rules, a policy and training
 - [Microsoft Copilot consultant Adelaide](https://www.essetech.com.au/microsoft-copilot-consultant-adelaide.html)
