@@ -330,8 +330,8 @@ PAGES = []
 PAGES.append({
     "file": "microsoft-copilot-consultant-adelaide.html",
     "crumb": "Microsoft Copilot Setup Adelaide",
-    "title": "Microsoft Copilot Setup Adelaide | From $2,500 | Essetech",
-    "description": "Microsoft Copilot set up safely for Adelaide businesses: licences, a file permissions clean-up, an AI use policy and staff training. From $2,500 + GST.",
+    "title": "Microsoft Copilot for Business Adelaide | From $2,500 | Essetech",
+    "description": "Microsoft Copilot for business in Adelaide, set up safely: licences, a file permissions clean-up, an AI use policy and staff training. From $2,500 + GST.",
     "service": {
         "name": "Microsoft Copilot Setup and Training Adelaide",
         "type": ["Microsoft Copilot deployment", "AI training"],
@@ -661,8 +661,8 @@ PAGES.append({
 PAGES.append({
     "file": "it-consulting-adelaide.html",
     "crumb": "IT Consulting Adelaide",
-    "title": "IT Consulting Adelaide | Business IT Advice | Essetech",
-    "description": "IT consulting for Adelaide businesses: IT reviews, Microsoft 365 and cloud planning, security and vendor advice. $150 an hour + GST.",
+    "title": "IT Consulting Adelaide SA | IT Consultant, $150/h | Essetech",
+    "description": "IT consulting in Adelaide, SA: an IT consultant who reviews your IT, plans Microsoft 365 and cloud, and checks security and vendors. $150 an hour + GST.",
     "service": {
         "name": "IT Consulting Adelaide",
         "type": ["IT consulting", "IT review", "IT strategy"],
