@@ -310,16 +310,43 @@ details p{margin:0;padding:0 20px 20px;font-size:15.5px}
 .sum .alt{display:flex;gap:10px;margin-top:12px}
 .sum .alt a,.sum .alt button{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:10px;text-decoration:none}
 .err{color:#ffb4a3;font-size:14px;margin:12px 0 0;display:none}
-.done-box{display:none;text-align:center;padding:clamp(36px,6vw,72px) 24px}
-.done-box .tick{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 0 12px rgba(31,157,107,.12)}
-.done-box .tick svg{width:34px;height:34px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.accepted .sheet{display:none}.accepted .done-box{display:block}
-.copynote{margin:14px auto 0;font-size:15.5px;color:var(--ok);font-weight:600}
-.record{max-width:560px;margin:26px auto 0;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.record .l{display:flex;justify-content:space-between;gap:18px;padding:12px 18px;border-top:1px solid var(--line);font-size:15.5px}
-.record .l:first-child{border-top:0}.record .l b{color:var(--ink);text-align:right}
-.record .l.t{background:var(--soft);font-weight:600;color:var(--ink)}
-.done-box .go{margin-top:26px}
+.done-box{display:none;max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 50px 100px -60px rgba(17,26,51,.55)}
+.accepted .sheet,.accepted .head,.accepted .calmbar{display:none}.accepted .done-box{display:block}
+.dn-top{background:radial-gradient(120% 140% at 100% 0%,#26376a 0%,var(--navy) 55%);color:#fff;padding:clamp(28px,5vw,52px)}
+.dn-top .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 0 22px;box-shadow:0 0 0 10px rgba(31,157,107,.2)}
+.dn-top .tick svg{width:30px;height:30px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dn-top h2{color:#fff;margin:0;font-size:clamp(28px,4vw,42px);line-height:1.1}
+.dn-top p{color:#c9d2ea;font-size:clamp(17px,1.6vw,19px);line-height:1.55;margin:14px 0 0;max-width:54ch}
+.copynote{display:inline-block;margin-top:20px;background:rgba(31,157,107,.2);color:#9be8c7;border-radius:999px;padding:9px 18px;font-size:15.5px;font-weight:600}
+.copynote:empty{display:none}
+.dn-body{padding:clamp(22px,4vw,48px)}
+.dn-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dn-tile{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0}
+.dn-tile span{display:block}
+.dn-tile .tl{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dn-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,40px);line-height:1.15;color:var(--ink);margin-top:4px}
+.dn-tile .ts{font-size:16px;color:var(--body)}
+.dn-tile .tf{font-size:14.5px;color:var(--muted);margin-top:2px}
+.dn-h{font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fire);margin:36px 0 6px}
+.dn-rec .r{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.dn-rec .r:first-child{border-top:0}
+.dn-rec .r>div{min-width:0}
+.dn-rec .r b{display:block;font-size:17px;color:var(--ink)}
+.dn-rec .r small{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:2px}
+.dn-rec .r .p{flex:none;font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.dn-fine{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.dn-who{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:6px 22px}
+.dn-who .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.dn-who .r:first-child{border-top:0}
+.dn-who .r span{color:var(--muted);font-size:15px}
+.dn-who .r b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.dn-next{list-style:none;margin:8px 0 0;padding:0;counter-reset:n}
+.dn-next li{counter-increment:n;position:relative;padding:9px 0 9px 46px;font-size:17px;line-height:1.5;color:var(--body)}
+.dn-next li b{color:var(--ink)}
+.dn-next li::before{content:counter(n);position:absolute;left:0;top:7px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.dn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.dn-actions span{font-size:16px;color:var(--body)}.dn-actions a{color:var(--ink);font-weight:700;text-decoration:none}
+@media(max-width:560px){.dn-tiles{grid-template-columns:minmax(0,1fr)}.dn-who .r{grid-template-columns:minmax(0,1fr);gap:2px}.dn-actions .btn{width:100%}}
 .calmbar{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:15.5px;color:var(--ink);margin-bottom:24px}
 .calmbar svg{flex:none;width:22px;height:22px;stroke:var(--slate);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -372,8 +399,10 @@ footer a{color:#fff;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media print{
   body.signedcopy>*:not(#accept):not(#agreement){display:none!important}
-  body.signedcopy #accept .head,body.signedcopy #accept .done-box .tick{display:none!important}
-  body.signedcopy .done-box{padding:0;border:0}body.signedcopy section{padding:12px 0}
+  body.signedcopy #accept .done-box .tick,body.signedcopy .dn-actions,body.signedcopy .copynote{display:none!important}
+  body.signedcopy .done-box{border:0;box-shadow:none;max-width:none;overflow:visible;border-radius:0}body.signedcopy section{padding:12px 0}
+  body.signedcopy .dn-top{background:#fff!important;padding:0 4px 8px}body.signedcopy .dn-top h2{color:#111!important;font-size:22pt}body.signedcopy .dn-top p{color:#333!important}
+  body.signedcopy .dn-body{padding:8px 4px 0}body.signedcopy .dn-h{margin-top:20px}body.signedcopy .dn-tile b{font-size:22pt}
   body.signedcopy .doc{box-shadow:none;border:0;padding:0}
   .top,.hero .orb,.sum .btn,.sum .alt,.pick,.go,.compare input,.calmbar{display:none!important}
   body{font-size:12pt}.reveal{opacity:1!important;transform:none!important}
@@ -741,13 +770,28 @@ footer a{color:#fff;text-decoration:none}
       </aside>
     </div>
 
-    <div class="done-box card">
-      <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2 style="margin:0">Thank you. That's all signed off.</h2>
-      <p class="lead" style="margin:16px auto 0" id="doneText">Jonathon has your acceptance and will be in touch within one business day to confirm the next steps and send you a countersigned copy.</p>
-      <p class="copynote" id="copyNote"></p>
-      <div class="record" id="record"></div>
-      <div class="go"><button type="button" class="btn btn-fire" id="printCopy">Print or save your signed copy</button></div>
+    <div class="done-box">
+      <div class="dn-top">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="doneTitle">Thank you. That's all signed off.</h2>
+        <p id="doneText">Jonathon has your acceptance and will be in touch within one business day to confirm the next steps and send you a countersigned copy.</p>
+        <span class="copynote" id="copyNote"></span>
+      </div>
+      <div class="dn-body">
+        <div class="dn-tiles" id="doneTiles"></div>
+        <h3 class="dn-h">What you chose</h3>
+        <div class="dn-rec" id="record"></div>
+        <p class="dn-fine">All prices exclude GST.</p>
+        <h3 class="dn-h">Signed off by</h3>
+        <div class="dn-who" id="doneWho"></div>
+        <h3 class="dn-h">What happens next</h3>
+        <ol class="dn-next">
+          <li><b>Jonathon confirms by email</b> within one business day.</li>
+          <li>You receive a countersigned copy for your records.</li>
+          <li>We agree a start date and book the first job at a time that suits you.</li>
+        </ol>
+        <div class="dn-actions"><button type="button" class="btn btn-fire" id="printCopy">Print or save your signed copy</button><span>Questions? Call Jonathon on <a href="tel:+61404311791">0404 311 791</a></span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -942,15 +986,29 @@ footer a{color:#fff;text-decoration:none}
     var signedAs=body.name+', '+body.position;
     var local=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
     btn.disabled=true;btn.textContent='Sending…';
-    function ok(preview,copy){document.getElementById('accept').classList.add('accepted');
+    function ok(preview,copy){var A=document.getElementById('accept');A.classList.add('accepted');
+      function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+      function inc(n){return '$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+' including GST'}
+      function tile(a,b,c,d){var x=el('div','dn-tile');x.appendChild(el('span','tl',a));x.appendChild(el('b','',b));x.appendChild(el('span','ts',c));x.appendChild(el('span','tf',d));return x}
+      document.getElementById('doneTitle').textContent='Thank you, '+body.name.split(' ')[0]+". That's all signed off.";
       if(preview)document.getElementById('doneText').textContent='Preview mode: nothing was sent. On the live page this emails the signed acceptance to Jonathon and a copy to you.';
-      document.getElementById('copyNote').textContent=preview?'':(copy?'A copy has been emailed to '+body.email+'.':"We couldn't email your copy just now, so please print or save one below. Jonathon will send one too.");
-      var R=[].slice.call(document.querySelectorAll('#sumLines .l')).map(function(l){return '<div class="l"><span>'+l.children[0].textContent+'</span><b>'+l.children[1].textContent+'</b></div>'});
-      R.push('<div class="l t"><span>Each month</span><b>'+(s.monthly?'$'+fmt(s.monthly)+' + GST':'Pay only when you call')+'</b></div>');
-      R.push('<div class="l t"><span>One-off</span><b>$'+fmt(s.once)+' + GST</b></div>');
-      R.push('<div class="l"><span>Signed online by</span><b></b></div>');R.push('<div class="l"><span>For</span><b></b></div>');R.push('<div class="l"><span>Date</span><b>'+today+'</b></div>');
-      var rec=document.getElementById('record');rec.innerHTML=R.join('');var bs=rec.querySelectorAll('.l b');bs[bs.length-3].textContent=signedAs;bs[bs.length-2].textContent=body.organisation;
-      document.getElementById('docSigLine').textContent='Signed online by '+signedAs+', '+today;document.getElementById('accept').scrollIntoView()}
+      document.getElementById('copyNote').textContent=preview?'':(copy?'A copy has been emailed to '+body.email:"We couldn't email your copy just now. Please print or save one below. Jonathon will send one too.");
+      var T=document.getElementById('doneTiles');T.textContent='';
+      T.appendChild(s.monthly?tile('Each month','$'+fmt(s.monthly),'+ GST a month',inc(s.monthly)):tile('Each month','$0','No monthly fee','$'+Q.adhocRate+' an hour + GST, only when you call'));
+      T.appendChild(s.once?tile('One-off','$'+fmt(s.once),'+ GST, once only',inc(s.once)):tile('One-off','$0','Nothing to pay up front','No one-off jobs chosen'));
+      var managed=s.support==='managed',L=[];
+      L.push(managed?['Managed IT for '+Q.users+' people','$'+Q.managedPerUser+" a person each month. No lock-in, 30 days' notice to end.",'$'+fmt(Q.managedMonthly)+' a month']:['Ad hoc support','No monthly fee. You pay only when you call.','$'+Q.adhocRate+' an hour']);
+      if(s.pc){L.push([s.pcItem.name,'16GB memory, 512GB SSD, Windows 11 Pro, 3-year on-site warranty','$'+fmt(s.pcItem.price)]);L.push(['PC setup and file move','Fixed price for the work.','$'+fmt(Q.pcSetup)])}
+      if(s.licence)L.push(['Move to not-for-profit licences','Goes ahead if Microsoft confirms the Foundation is eligible.',managed?'Included':'$'+fmt(Q.licenceMove)]);
+      var WT={'Website care':'Website care plan','Upgrade':'Website upgrade','Full transformation':'Full website transformation'};
+      s.web.forEach(function(w){L.push([WT[w]||w,'A quote only. No commitment.','Quote to follow'])});
+      L.push(['On-site visits','Only if ever needed. $'+Q.adhocRate+' an hour, $'+Q.onsiteMin+' minimum visit.','As needed']);
+      var R=document.getElementById('record');R.textContent='';
+      L.forEach(function(l){var r=el('div','r'),d=el('div');d.appendChild(el('b','',l[0]));d.appendChild(el('small','',l[1]));r.appendChild(d);r.appendChild(el('span','p',l[2]));R.appendChild(r)});
+      var W=document.getElementById('doneWho');W.textContent='';
+      [['Name',body.name],['Position',body.position],['Organisation',body.organisation+(body.abn?' (ABN '+body.abn+')':'')],['Email',body.email],['Signed online',today+', '+new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})],['Accepted',managed?'This quote and the Managed IT Services Agreement, version '+Q.version:'This quote and the ad hoc rates on this page']]
+        .forEach(function(k){var r=el('div','r');r.appendChild(el('span','',k[0]));r.appendChild(el('b','',k[1]));W.appendChild(r)});
+      document.getElementById('docSigLine').textContent='Signed online by '+signedAs+', '+today;A.scrollIntoView()}
     if(local){return setTimeout(function(){ok(true,false)},700)}
     fetch('/api/quote-accept',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw 0;ok(false,j.copy)})})
