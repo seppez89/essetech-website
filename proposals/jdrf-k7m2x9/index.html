@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!/\/$/.test(location.pathname)&&!/\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>IT proposal for the James &amp; Diana Ramsay Foundation | Essetech</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap">
+<style>
+:root{--navy:#111a33;--navy2:#1e2b50;--slate:#4E6AAF;--fire:#E84425;--fire2:#f4633f;--ink:#111a33;--body:#4b5570;--muted:#6b7591;--line:#e3e8f3;--soft:#f6f8fd;--paper:#fff;--ok:#1f9d6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--body);background:#fff;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;text-wrap:balance;margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+section{padding:clamp(72px,9vw,120px) 0;position:relative}
+section[id]{scroll-margin-top:72px}
+.soft{background:linear-gradient(180deg,var(--soft),#fff)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fire)}
+.kicker::before{content:'';width:28px;height:2px;background:var(--fire)}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.06;margin-top:14px}
+.lead{font-size:clamp(17px,1.5vw,19.5px);max-width:720px;margin:20px 0 0}
+.head{max-width:820px;margin-bottom:clamp(36px,5vw,56px)}
+.gst{font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hero-grid>*,.part>*,.duo>*,.quiet>*,.tour>*,.sheet>*,.why>*,.offer>*,.three>*,.extras>*,.wopts>*,.month>*,.ai>*,.pcs>*{min-width:0}
+
+/* nav */
+.top{position:sticky;top:0;z-index:40;background:rgba(17,26,51,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img:first-child{height:34px;width:auto}.brand img:last-child{height:17px;width:auto}
+.top nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.top nav a{color:rgba(255,255,255,.62);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+.top nav a:hover,.top nav a.on{color:#fff;border-color:var(--fire)}
+.top .go{background:var(--fire);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:clamp(64px,8vw,112px) 0 clamp(72px,9vw,124px)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.orb.a{width:520px;height:520px;background:#E84425;left:-160px;top:-180px;opacity:.32}
+.orb.b{width:620px;height:620px;background:#4E6AAF;right:-200px;bottom:-280px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero .kicker{color:#ff9478}.hero .kicker::before{background:#ff9478}
+.hero h1{color:#fff;font-size:clamp(40px,5.6vw,76px);line-height:1.02;margin-top:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#ff9478,#E84425 60%,#ffb199);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:rgba(255,255,255,.78)}
+.who{display:flex;align-items:center;gap:14px;margin-top:36px}
+.who img{width:58px;height:58px;border-radius:50%;border:2px solid var(--fire)}
+.who b{display:block;color:#fff;font-size:16px}.who span{font-size:14px;color:rgba(255,255,255,.6)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px;backdrop-filter:blur(10px);box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.glass h3{color:#fff;font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-family:Inter,sans-serif;font-weight:700;opacity:.7}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.glance div{background:rgba(255,255,255,.07);border-radius:16px;padding:18px 12px;text-align:center}
+.glance b{display:block;font:700 40px/1 'Space Grotesk',sans-serif;color:#fff}
+.glance span{font-size:13px;color:rgba(255,255,255,.65)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:500;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px}
+.calm{margin-top:20px;font-size:14.5px;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+
+/* asked */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ask{border:1px solid var(--line);border-radius:22px;padding:28px;background:#fff;transition:transform .3s,box-shadow .3s}
+.ask:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(17,26,51,.45)}
+.ask .n{font:700 14px/1 'Space Grotesk',sans-serif;color:var(--fire);letter-spacing:.1em}
+.ask q{display:block;quotes:none;font-size:15px;color:var(--muted);margin:14px 0 14px;padding-left:14px;border-left:3px solid var(--line);font-style:italic}
+.ask h3{font-size:21px;line-height:1.2}
+.ask p{margin:10px 0 0;font-size:16px}
+.ask a{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--fire);text-decoration:none}
+
+/* part cards */
+.part{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:start}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:34px;color:#26304d}
+.ticks li::before{content:'';position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--fire) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.price{border-radius:24px;background:#fff;border:1px solid var(--line);padding:30px;box-shadow:0 40px 80px -50px rgba(17,26,51,.5);position:sticky;top:88px}
+.price .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.price .row:last-of-type{border:0}
+.price .row span{font-size:15.5px;color:var(--body)}
+.price .row b{font:700 22px/1.1 'Space Grotesk',sans-serif;color:var(--ink);white-space:nowrap;text-align:right}
+.price .row b small{display:block;font:500 12.5px/1.4 Inter,sans-serif;color:var(--muted)}
+.note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+.flag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ok);background:#e8f6f0;border-radius:999px;padding:5px 11px;margin-top:12px}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;counter-reset:s}
+.steps4 div{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;font-size:15px;position:relative}
+.steps4 div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px 'Space Grotesk',sans-serif;margin-bottom:12px}
+.steps4 b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* support */
+.support{background:var(--navy);color:rgba(255,255,255,.76);overflow:hidden}
+.support h2{color:#fff}.support .lead{color:rgba(255,255,255,.76)}
+.support .kicker{color:#ff9478}.support .kicker::before{background:#ff9478}
+.pull{font:600 clamp(22px,2.6vw,32px)/1.3 'Space Grotesk',sans-serif;color:#fff;max-width:900px;margin:0 0 clamp(40px,5vw,64px);letter-spacing:-.01em}
+.pull em{font-style:normal;color:#ff9478}
+.duo{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;align-items:stretch}
+.opt{border-radius:28px;padding:34px;position:relative;display:flex;flex-direction:column}
+.opt h3{font-size:28px}
+.opt .tagline{font-size:16px;margin:6px 0 22px}
+.opt .big{font:700 clamp(44px,5vw,62px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+.opt .big small{font:500 15px/1.4 Inter,sans-serif;letter-spacing:0;display:block;margin-top:8px}
+.opt ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:11px;font-size:15.5px}
+.opt li{position:relative;padding-left:30px}
+.adhoc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.adhoc h3,.adhoc .big{color:#fff}
+.adhoc li::before{content:'';position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.adhoc .yours{margin-top:24px;padding:18px;border-radius:16px;background:rgba(255,255,255,.05);font-size:14.5px}
+.adhoc .yours b{color:#fff;display:block;margin-bottom:4px}
+.managed{background:#fff;color:var(--body);box-shadow:0 0 0 1px rgba(232,68,37,.5),0 0 90px -10px rgba(232,68,37,.55),0 50px 100px -50px rgba(0,0,0,.8)}
+.managed::before{content:'';position:absolute;inset:-2px;border-radius:30px;padding:2px;background:conic-gradient(from var(--a,0deg),#E84425,#ffb199,#4E6AAF,#E84425);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.rec{position:absolute;top:-15px;left:34px;background:var(--fire);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(232,68,37,.7)}
+.managed .big{color:var(--ink)}.managed .big small{color:var(--muted)}
+.managed ul{grid-template-columns:1fr 1fr;gap:11px 22px}
+.managed li{color:#26304d}
+.managed li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--fire) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.managed .bonus{margin-top:24px;padding:16px 18px;border-radius:16px;background:#fff4f0;border:1px solid #ffd9cf;font-size:15px;color:#7a2a17}
+.managed .bonus b{color:#b5321a}
+.pick{margin-top:auto;padding-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fire{background:linear-gradient(135deg,#f4633f,#E84425);color:#fff;box-shadow:0 18px 36px -14px rgba(232,68,37,.75)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-quiet{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.full{width:100%}
+
+/* quiet work */
+.quiet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,104px)}
+.quiet h3{color:#fff;font-size:clamp(26px,3vw,38px);line-height:1.1}
+.quiet p{margin:16px 0 0}
+.panel{background:#0b1226;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:22px;box-shadow:0 50px 100px -50px #000}
+.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.55);padding:0 6px 14px}
+.panel-top b{color:#fff;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:'';width:8px;height:8px;border-radius:50%;background:#35d399;box-shadow:0 0 0 0 rgba(53,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(53,211,153,0)}}
+.chk{display:flex;align-items:center;gap:14px;padding:14px 14px;border-radius:14px;background:rgba(255,255,255,.04);margin-top:8px;font-size:15px;color:rgba(255,255,255,.5);transition:background .5s,color .5s}
+.chk i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:all .45s}
+.chk i svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s .1s}
+.chk span{margin-left:auto;font-size:13px;opacity:0;transition:opacity .5s}
+.chk.done{background:rgba(53,211,153,.09);color:#fff}
+.chk.done i{background:#22b37f;border-color:#22b37f}
+.chk.done i svg{stroke-dashoffset:0}
+.chk.done span{opacity:.7}
+.panel small{display:block;text-align:center;margin-top:14px;font-size:12px;color:rgba(255,255,255,.35)}
+
+/* who looks after */
+.table{margin-top:clamp(64px,8vw,104px)}
+.table h3{color:#fff;font-size:clamp(24px,2.8vw,34px);margin-bottom:26px}
+.tgrid{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.trow{display:grid;grid-template-columns:1.3fr 1fr 1fr;font-size:15.5px}
+.trow>div{padding:15px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.trow:last-child>div{border-bottom:0}
+.trow>div:first-child{color:#fff;font-weight:500}
+.trow>div:nth-child(2){color:rgba(255,255,255,.55)}
+.trow>div:nth-child(3){background:rgba(232,68,37,.12);color:#fff;font-weight:600}
+.trow.th>div{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.6)}
+.trow.th>div:nth-child(3){color:#ff9478}
+.yes::before{content:'✓';color:#35d399;margin-right:8px;font-weight:700}
+
+/* extras */
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ex{border-radius:20px;border:1px solid var(--line);background:#fff;padding:24px}
+.ex h3{font-size:18.5px;line-height:1.25}
+.ex p{margin:8px 0 0;font-size:15.5px}
+.ex .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;margin-bottom:12px}
+.tag.both{background:#eef2fb;color:var(--slate)}.tag.mon{background:#fff0eb;color:var(--fire)}
+
+
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(28px,4vw,44px)}
+.pc{border-radius:22px;border:1px solid var(--line);background:#fff;padding:28px;display:flex;flex-direction:column;box-shadow:0 30px 70px -55px rgba(17,26,51,.55)}
+.pc .tag{align-self:flex-start;display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;margin-bottom:14px}
+.pc h3{font-size:22px;line-height:1.2}
+.pc p{margin:8px 0 0;font-size:15.5px}
+.pc dl{margin:18px 0 0;display:grid;gap:0}
+.pc dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.pc dt{color:var(--muted)}.pc dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
+.pcprice{font:700 34px/1 'Space Grotesk',sans-serif;color:var(--ink);letter-spacing:-.02em;margin:22px 0 18px;padding-top:20px;border-top:1px solid var(--line)}
+.pcprice small{font:500 13.5px/1.4 Inter,sans-serif;color:var(--muted);letter-spacing:0;display:block;margin-top:6px}
+.pc .btn{margin-top:auto}
+.minnote{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#fff4ef;border:1px solid #ffd9cc;font-size:15px;color:#5b2a1c}
+.minnote b{color:#111a33}
+.helpline{margin-top:28px;display:flex;gap:14px;align-items:center;border-radius:18px;padding:18px 22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.86);font-size:16px}
+.helpline svg{flex:none;width:24px;height:24px;stroke:#ffb199;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.helpline a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+/* first month */
+.month{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;margin-top:8px}
+.month::before{content:'';position:absolute;left:0;right:0;top:17px;height:3px;border-radius:3px;background:var(--line)}
+.month::after{content:'';position:absolute;left:0;top:17px;height:3px;border-radius:3px;width:0;background:linear-gradient(90deg,#f4633f,#E84425);transition:width 3.2s cubic-bezier(.3,.6,.2,1) .3s}
+.month.in::after{width:100%}
+.wk{position:relative;padding-top:54px;opacity:.25;transition:opacity .7s}
+.month.in .wk{opacity:1}
+.month.in .wk:nth-child(2){transition-delay:.9s}.month.in .wk:nth-child(3){transition-delay:1.7s}.month.in .wk:nth-child(4){transition-delay:2.5s}
+.wk::before{content:'';position:absolute;top:6px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--fire);box-shadow:0 0 0 6px rgba(232,68,37,.12)}
+.wk small{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fire)}
+.wk h3{font-size:21px;margin:6px 0 8px}
+.wk p{margin:0;font-size:15.5px}
+/* offer */
+.offer{margin-top:28px;border-radius:26px;background:linear-gradient(135deg,#111a33,#1e2b50);color:rgba(255,255,255,.8);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;overflow:hidden;box-shadow:0 50px 100px -50px rgba(17,26,51,.8)}
+.offer::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:#E84425;filter:blur(110px);opacity:.35;right:-120px;top:-160px}
+.offer>*{position:relative}
+.offer h3{color:#fff;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.offer .free{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#111a33;background:#ffb199;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.offer p{margin:14px 0 0}
+.offer ul{list-style:none;margin:0;padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:10px;font-size:15.5px;color:#fff}
+.offer li::before{content:'✓';color:#35d399;font-weight:700;margin-right:10px}
+/* ai */
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.aic{border-radius:20px;padding:22px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.aic::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#4E6AAF,#E84425);transform:scaleX(0);transform-origin:left;transition:transform .9s .2s}
+.aic.in::after{transform:scaleX(1)}
+.aic h3{font-size:18px;line-height:1.25}
+.aic p{font-size:15px;margin:8px 0 0}
+.aic .from{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+/* why + faq */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.whylist{display:grid;gap:18px;margin-top:28px}
+.whylist>div{display:flex;gap:16px;align-items:flex-start}
+.whylist i{flex:none;width:42px;height:42px;border-radius:12px;background:#fff0eb;display:grid;place-items:center}
+.whylist svg{width:21px;height:21px;stroke:var(--fire);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.whylist b{display:block;color:var(--ink);font-size:17px}
+.whylist span{font-size:15.5px}
+details{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:600;color:var(--ink);position:relative;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:20px;top:50%;translate:0 -50%;font:500 24px/1 'Space Grotesk',sans-serif;color:var(--fire);transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{margin:0;padding:0 20px 20px;font-size:15.5px}
+
+/* website */
+.compare{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 50px 100px -50px rgba(17,26,51,.6);border:1px solid var(--line);aspect-ratio:16/10;background:#fff;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(17,26,51,.15),0 0 24px rgba(0,0,0,.3);z-index:2;pointer-events:none}
+.handle svg{position:absolute;top:50%;left:50%;width:50px;height:50px;padding:12px;translate:-50% -50%;border-radius:50%;background:var(--fire);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 10px 26px -6px rgba(232,68,37,.7)}
+.ctag{position:absolute;bottom:16px;z-index:2;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(17,26,51,.8);color:#fff;backdrop-filter:blur(8px)}
+.ctag.l{left:16px}.ctag.r{right:16px;background:var(--fire)}
+.tour{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.phones{display:flex;gap:22px;justify-content:center}
+.phones figure{margin:0;width:46%;max-width:230px;text-align:center}
+.phones img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px;border:6px solid #0d142a;box-shadow:0 30px 60px -30px rgba(17,26,51,.6)}
+.phones figcaption{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 50px 100px -50px rgba(17,26,51,.6);background:#fff}
+.bbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#eef1f7}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#cfd6e6}
+.bbar span{margin-left:10px;font-size:12px;color:var(--muted);background:#fff;border-radius:999px;padding:4px 14px;flex:1;max-width:320px}
+.scroller{position:relative;aspect-ratio:16/10.5;overflow:hidden}
+.scroller img{position:absolute;left:0;top:0;width:100%;animation:pan 30s ease-in-out infinite alternate}
+.scroller:hover img{animation-play-state:paused}
+@keyframes pan{0%,6%{top:0;transform:translateY(0)}94%,100%{top:100%;transform:translateY(-100%)}}
+.wopts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(48px,6vw,80px)}
+.wopt{border:1px solid var(--line);border-radius:22px;padding:26px;background:#fff;display:flex;flex-direction:column}
+.wopt.star{border-color:#ffc9bb;box-shadow:0 40px 80px -50px rgba(232,68,37,.6)}
+.wopt h3{font-size:21px}
+.wopt .p{font:700 30px/1.1 'Space Grotesk',sans-serif;color:var(--ink);margin:12px 0 4px}
+.wopt .p small{font:500 13.5px Inter,sans-serif;color:var(--muted)}
+.wopt p{font-size:15.5px;margin:8px 0 0}
+.wopt ul{padding:0;margin:14px 0 0;list-style:none;font-size:15px;display:grid;gap:7px}
+.wopt li::before{content:'·';color:var(--fire);font-weight:900;margin-right:8px}
+.fair{margin-top:26px;font-size:15.5px;color:var(--muted);max-width:760px}
+
+/* accept */
+.accept{background:var(--soft)}
+.sheet{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .hint{font-size:15px;color:var(--muted);margin:0 0 18px}
+.choice{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.choice:hover{border-color:#c9d2e6}
+.sub{margin:12px 0 6px;padding:14px 14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}.sub .choice{background:#fff}.sublabel{margin:0 0 2px 4px;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fire)}.sub.off{opacity:.4;pointer-events:none}
+.choice input{margin:4px 0 0;width:19px;height:19px;accent-color:var(--fire);flex:none}
+.choice b{display:block;color:var(--ink);font-size:16.5px}
+.choice span{font-size:14.5px;color:var(--muted)}
+.choice em{margin-left:auto;font-style:normal;font:700 16px 'Space Grotesk',sans-serif;color:var(--ink);white-space:nowrap;padding-left:10px;text-align:right}
+.choice:has(input:checked){border-color:var(--fire);background:#fff8f5;box-shadow:0 0 0 3px rgba(232,68,37,.1)}
+.group{margin-top:26px}
+.group>label.t{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fields label{font-size:13.5px;font-weight:600;color:var(--ink);display:block}
+.fields input,.fields textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;outline:0;transition:border-color .2s,box-shadow .2s}
+.fields input:focus,.fields textarea:focus{border-color:var(--slate);box-shadow:0 0 0 3px rgba(78,106,175,.15)}
+.fields .wide{grid-column:1/-1}
+.sig{grid-column:1/-1;border:1.5px dashed #c9d2e6;border-radius:14px;padding:14px 18px;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+.sig output{font:600 38px/1 Caveat,cursive;color:var(--navy);min-height:40px}
+.sig small{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:12.5px;color:var(--muted)}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px;color:var(--ink)}
+.agree input{width:19px;height:19px;margin-top:3px;accent-color:var(--fire);flex:none}
+.agree a{color:var(--fire);font-weight:600}
+.sum{position:sticky;top:88px;background:var(--navy);color:rgba(255,255,255,.78);border-radius:24px;padding:28px;box-shadow:0 50px 100px -50px rgba(17,26,51,.8)}
+.sum h3{color:#fff;font-size:19px}
+.sum .l{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.sum .l b{color:#fff;font-weight:600;white-space:nowrap}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.sum .tot span{font-size:14px}
+.sum .tot b{font:700 30px/1 'Space Grotesk',sans-serif;color:#fff}
+.sum .tot b small{font:500 12.5px Inter,sans-serif;color:rgba(255,255,255,.55);display:block;text-align:right;margin-top:5px}
+.sum .btn{margin-top:22px}
+.sum .fine{font-size:13px;color:rgba(255,255,255,.5);margin:14px 0 0;text-align:center}
+.sum .alt{display:flex;gap:10px;margin-top:12px}
+.sum .alt a,.sum .alt button{flex:1;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:10px;text-decoration:none}
+.err{color:#ffb4a3;font-size:14px;margin:12px 0 0;display:none}
+.done-box{display:none;text-align:center;padding:clamp(36px,6vw,72px) 24px}
+.done-box .tick{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 0 12px rgba(31,157,107,.12)}
+.done-box .tick svg{width:34px;height:34px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.accepted .sheet{display:none}.accepted .done-box{display:block}
+.copynote{margin:14px auto 0;font-size:15.5px;color:var(--ok);font-weight:600}
+.record{max-width:560px;margin:26px auto 0;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.record .l{display:flex;justify-content:space-between;gap:18px;padding:12px 18px;border-top:1px solid var(--line);font-size:15.5px}
+.record .l:first-child{border-top:0}.record .l b{color:var(--ink);text-align:right}
+.record .l.t{background:var(--soft);font-weight:600;color:var(--ink)}
+.done-box .go{margin-top:26px}
+.calmbar{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:15.5px;color:var(--ink);margin-bottom:24px}
+.calmbar svg{flex:none;width:22px;height:22px;stroke:var(--slate);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* agreement */
+.agreement{max-width:860px;margin:0 auto}
+.doc{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,56px);background:#fff;box-shadow:0 50px 100px -60px rgba(17,26,51,.5)}
+.doc header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.doc header img{height:54px;width:auto}
+.doc header div{text-align:right;font-size:13.5px;color:var(--muted)}
+.doc h2{font-size:clamp(26px,3vw,36px)}
+.doc h3{font-size:19px;margin:34px 0 8px;display:flex;gap:12px;align-items:baseline}
+.doc h3 span{font-size:14px;color:var(--fire)}
+.doc p,.doc li{font-size:15.5px;color:#333d57}
+.doc p{margin:8px 0}
+.doc ul{margin:8px 0;padding-left:20px}
+.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+.doc td,.doc th{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top;color:#333d57}
+.doc th{background:var(--soft);color:var(--ink);font-weight:600}
+.doc .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 4px}
+.doc .summary div{background:var(--soft);border-radius:14px;padding:14px}
+.doc .summary small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.doc .summary b{font:700 19px/1.2 'Space Grotesk',sans-serif;color:var(--ink)}
+.signrow{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.signrow div{border-top:1px solid var(--ink);padding-top:8px;font-size:14px;color:var(--muted);min-height:74px}
+.signrow output{display:block;font:600 30px/1.1 Caveat,cursive;color:var(--navy);min-height:34px}
+
+footer{background:var(--navy);color:rgba(255,255,255,.55);font-size:14px;padding:38px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;text-decoration:none}
+
+@media(max-width:960px){
+  .top nav{display:none}
+  .hero-grid,.part,.duo,.quiet,.tour,.sheet{grid-template-columns:minmax(0,1fr)}
+  .three,.extras,.wopts,.month,.offer,.why,.pcs{grid-template-columns:minmax(0,1fr)}
+  .ai{grid-template-columns:1fr 1fr}
+  .month::before,.month::after{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.month.in::after{width:3px;height:100%}.month::after{height:0;transition:height 3.2s}
+  .wk{padding:0 0 8px 48px}.wk::before{top:0}
+  .steps4{grid-template-columns:1fr 1fr}
+  .managed ul{grid-template-columns:1fr}
+  .price,.sum{position:static}
+  .trow{grid-template-columns:1.1fr .9fr 1fr;font-size:14px}.trow>div{padding:12px}
+  .compare{aspect-ratio:4/3}
+  .doc .summary{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:1fr}
+  .wrap{width:calc(100% - 36px)}
+  .doc header{flex-direction:column}.doc header div{text-align:left}
+}
+@media(max-width:520px){.ai{grid-template-columns:1fr}.steps4,.signrow{grid-template-columns:1fr}.choice em{font-size:14px}.opt{padding:26px 22px}.rec{left:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{
+  body.signedcopy>*:not(#accept):not(#agreement){display:none!important}
+  body.signedcopy #accept .head,body.signedcopy #accept .done-box .tick{display:none!important}
+  body.signedcopy .done-box{padding:0;border:0}body.signedcopy section{padding:12px 0}
+  body.signedcopy .doc{box-shadow:none;border:0;padding:0}
+  .top,.hero .orb,.sum .btn,.sum .alt,.pick,.go,.compare input,.calmbar{display:none!important}
+  body{font-size:12pt}.reveal{opacity:1!important;transform:none!important}
+  section{padding:28px 0;break-inside:avoid-page}
+  .support,.hero,.sum,footer{background:#fff!important;color:#222!important}
+  .support h2,.support h3,.hero h1,.pull,.adhoc h3,.adhoc .big,.sum h3,.sum b,.trow>div{color:#111!important;-webkit-text-fill-color:#111}
+  .hero h1 em,.pull em{-webkit-text-fill-color:#E84425;color:#E84425}
+  .hero p.lead,.support .lead,.opt,.quiet p,.sum .l,.who span,.who b{color:#333!important}
+  .panel,.glass{display:none}
+  .agreement{break-before:page}
+}
+</style>
+<script defer src="/site.js"></script>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Essetech"><img src="img/book-mark.webp" alt=""><img src="img/book-wordmark.webp" alt="Essetech"></a>
+    <nav id="nav"><a href="#priorities">Your priorities</a><a href="#pc">New PC</a><a href="#licences">Licences</a><a href="#support">Support</a><a href="#first-month">First month</a><a href="#website">Website</a><a href="#why">Why us</a><a href="#agreement">Agreement</a></nav>
+    <a class="go" href="#accept">Review and accept</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <span class="orb a"></span><span class="orb b"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Prepared for Amy Gill · 15 December 2026</span>
+      <h1>IT that looks after itself, so the Foundation can <em>get on with giving.</em></h1>
+      <p class="lead">Three things you asked for, two ways to work with us, and one idea for your website. Take your time with it. Nothing here needs deciding today.</p>
+      <div class="who"><img src="/jonathon-circle.png" alt="Jonathon Battifuoco" width="58" height="58"><div><b>Jonathon Battifuoco</b><span>Essetech · IT &amp; Automation Consultant · 0404 311 791</span></div></div>
+    </div>
+    <div class="glass">
+      <h3>What we'd be looking after</h3>
+      <div class="glance"><div><b data-n="3">3</b><span>people</span></div><div><b data-n="6">6</b><span>computers</span></div><div><b data-n="1">1</b><span>office</span></div></div>
+      <div class="chips"><span>Microsoft 365</span><span>Dropbox</span><span>UniFi network</span><span>Brother printer</span><span>Polycom phones</span><span>iiNet internet</span></div>
+      <p class="calm">James and Diana Ramsay Foundation<br>Suite 912, Level 9, 147 Pirie Street, Adelaide</p>
+    </div>
+  </div>
+</header>
+
+<section id="priorities">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Your priorities</span><h2>What you asked for, and how we'd handle it.</h2></div>
+    <div class="three">
+      <div class="ask reveal"><span class="n">01</span><q>Update 1 PC that doesn't support Windows 11, and get all PCs on the same OS and accounts.</q><h3>A new PC, matched to the other two.</h3><p>Supplied, set up, and everything moved across. Then all six computers brought to the same standard.</p><a href="#pc">See the detail →</a></div>
+      <div class="ask reveal" style="transition-delay:.1s"><span class="n">02</span><q>Migrate to Microsoft not-for-profit licences.</q><h3>We check what you qualify for and handle the move.</h3><p>One fixed price. Your email and files stay exactly where they are.</p><a href="#licences">See the detail →</a></div>
+      <div class="ask reveal" style="transition-delay:.2s"><span class="n">03</span><q>General IT support, ad hoc or monthly depending on the options.</q><h3>Two clear options, side by side.</h3><p>Pay as you go, or have everything looked after for one monthly price. No lock-in on either.</p><a href="#support">Compare them →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="pc" class="soft">
+  <div class="wrap part">
+    <div class="reveal">
+      <span class="kicker">Part 1 · The new PC</span>
+      <h2>Replace the 2017 HP, without the disruption.</h2>
+      <p class="lead">The old HP Mini can't run Windows 11, so it's a replacement rather than an upgrade. We'd match it to your two 2026 HP Pro Minis so all three desktops are the same.</p>
+      <ul class="ticks">
+        <li>New compact HP desktop with Windows 11 Pro, matched to your other two</li>
+        <li>Signed in with the right Microsoft 365 work account</li>
+        <li>Office, Dropbox, the Brother printer and scanner, all set up</li>
+        <li>Files, settings and browser bookmarks moved across from the old PC</li>
+        <li>Old PC securely wiped, then recycled or kept as a spare (your call)</li>
+      </ul>
+    </div>
+    <div class="price reveal">
+      <div class="row"><span>The PC itself</span><b>from $<span data-v="pcA">1,910</span> <span class="gst">+ GST</span><small>two options below</small></b></div>
+      <div class="row"><span>Setup and file move</span><b>$<span data-v="pcSetup">650</span> <span class="gst">+ GST</span><small>fixed price</small></b></div>
+      <p class="note">Nothing is ordered until you've picked an option and approved it.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pcs">
+      <div class="pc reveal">
+        <span class="tag both">Option A · Everyday</span>
+        <h3>Intel Core i5 · 16GB · 512GB SSD</h3>
+        <p>Comfortably handles email, Office, Teams, Dropbox and Grant Toolbox.</p>
+        <dl><div><dt>Processor</dt><dd>Intel Core i5</dd></div><div><dt>Memory</dt><dd>16GB</dd></div><div><dt>Storage</dt><dd>512GB SSD</dd></div><div><dt>Windows</dt><dd>Windows 11 Pro</dd></div><div><dt>Warranty</dt><dd>3 years, on-site</dd></div></dl>
+        <div class="pcprice">$<span data-v="pcA">1,910</span> <small>+ GST, supplied and delivered</small></div>
+        <a class="btn btn-quiet full" href="#accept" data-pc="a">Choose option A</a>
+      </div>
+      <div class="pc reveal" style="transition-delay:.1s">
+        <span class="tag mon">Option B · Performance</span>
+        <h3>Intel Core i7 · 16GB · 512GB SSD</h3>
+        <p>A faster processor for heavier work, with more headroom for the years ahead.</p>
+        <dl><div><dt>Processor</dt><dd>Intel Core i7</dd></div><div><dt>Memory</dt><dd>16GB</dd></div><div><dt>Storage</dt><dd>512GB SSD</dd></div><div><dt>Windows</dt><dd>Windows 11 Pro</dd></div><div><dt>Warranty</dt><dd>3 years, on-site</dd></div></dl>
+        <div class="pcprice">$<span data-v="pcB">2,115</span> <small>+ GST, supplied and delivered</small></div>
+        <a class="btn btn-quiet full" href="#accept" data-pc="b">Choose option B</a>
+      </div>
+    </div>
+    <p class="note reveal" style="margin-top:20px">Both are the small HP business desktop that sits behind or beside the screen, and both come with a keyboard and mouse. We'll check it against your two existing HP Pro Minis before ordering, so all three desktops match.</p>
+  </div>
+</section>
+
+<section id="licences">
+  <div class="wrap part">
+    <div class="reveal">
+      <span class="kicker">Part 2 · Not-for-profit licences</span>
+      <h2>Stop paying the standard business rate, if you don't have to.</h2>
+      <p class="lead">Microsoft offers eligible not-for-profits the same Microsoft 365 at a lower price. We check what the Foundation qualifies for, lodge the application, and move the licences across from Telstra at the right time so you never pay twice.</p>
+      <div class="steps4">
+        <div><b>Check</b>We confirm what the Foundation is eligible for.</div>
+        <div><b>Apply</b>We guide the application to Microsoft.</div>
+        <div><b>Move</b>Licences switch at your Telstra renewal.</div>
+        <div><b>Confirm</b>We check everyone's email and apps.</div>
+      </div>
+    </div>
+    <div class="price reveal">
+      <div class="row"><span>Licence move, start to finish</span><b>$<span data-v="licenceMove">300</span> <span class="gst">+ GST</span><small>fixed price</small></b></div>
+      <div class="row"><span>The licences themselves</span><b>NFP rate<small>confirmed once Microsoft approves</small></b></div>
+      <span class="flag">Included free with Managed IT</span>
+      <p class="note">Nothing changes until Microsoft has confirmed eligibility and you've seen the exact licence cost.</p>
+    </div>
+  </div>
+</section>
+
+<section id="support" class="support">
+  <span class="orb a" style="left:auto;right:-200px;top:20%"></span>
+  <div class="wrap" style="position:relative">
+    <div class="head reveal"><span class="kicker">Part 3 · Ongoing support</span><h2>Most of good IT is the part you never see.</h2>
+      <p class="lead">You told us you only call for help a couple of times a year. That's a good sign. But the calls were never the real work. The real work is the quiet part: updates, backups and security checks that need doing whether or not anything is wrong.</p></div>
+    <p class="pull reveal">With ad hoc, that quiet work stays on your to-do list. <em>With Managed IT, it's on ours.</em></p>
+
+    <div class="duo">
+      <div class="opt adhoc reveal">
+        <h3>Ad hoc support</h3>
+        <p class="tagline">Help when you call. How it works for you today.</p>
+        <div class="big">$<span data-v="adhocRate">150</span><small>an hour + GST, remote support, only when you need it</small></div>
+        <ul>
+          <li>Remote support in business hours, $75 minimum</li>
+          <li>On-site visits: $150 an hour, $<span data-v="onsiteMin">350</span> minimum visit</li>
+          <li>After hours: $225 an hour</li>
+          <li>No monthly fee, no lock-in</li>
+        </ul>
+        <div class="yours"><b>What stays with you</b>Updates, security checks, backups, licences and renewals aren't watched between calls. A fair fit if all you want is someone to ring when something breaks.</div>
+        <div class="pick"><a class="btn btn-line full" href="#accept" data-pick="adhoc">Choose ad hoc</a></div>
+      </div>
+
+      <div class="opt managed reveal" style="transition-delay:.12s">
+        <span class="rec">Recommended for the Foundation</span>
+        <h3>Managed IT</h3>
+        <p class="tagline">Everything looked after, every month. One price.</p>
+        <div class="big">$<span data-v="managedMonthly">447</span><small>a month + GST for all three of you ($<span data-v="managedPerUser">149</span> each, about $4.90 a day per person)</small></div>
+        <p class="minnote"><b>No monthly minimum.</b> Many IT providers set a minimum monthly fee for small offices, often $1,000 or more, whatever your size. With us you pay for three people: $<span data-v="managedMonthly">447</span>.</p>
+        <ul>
+          <li>All six computers kept updated and healthy</li>
+          <li>Security managed on every device and account</li>
+          <li>Dropbox and Microsoft 365 backed up, and the backups checked</li>
+          <li>Multi-factor sign-in and email protection set up properly</li>
+          <li>Licences kept right: the right number, for the right people</li>
+          <li>Your UniFi network kept updated and watched</li>
+          <li>New starters and leavers handled for you</li>
+          <li>We deal with iiNet, Telstra and Microsoft so you don't</li>
+          <li>Renewals tracked: domain, licences and warranties</li>
+          <li>A health check every quarter, in plain English</li>
+          <li>Every device, login and licence documented. It's yours</li>
+          <li>A simple IT plan and budget each year for the board</li>
+          <li>Unlimited remote support in business hours: email us and our techs respond</li>
+          <li>On-site when needed: $150 an hour, $<span data-v="onsiteMin">350</span> minimum visit</li>
+        </ul>
+        <div class="bonus"><b>Included when you start:</b> no setup fee, the not-for-profit licence move ($<span data-v="licenceMove">300</span>) at no charge, and all six computers brought to one standard in the first month. No lock-in: stop any time with 30 days' notice.</div>
+        <div class="pick"><a class="btn btn-fire full" href="#accept" data-pick="managed">Choose Managed IT</a></div>
+      </div>
+    </div>
+
+    <div class="helpline reveal"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span><b style="color:#fff">Getting help is simple, either way.</b> Email <a href="mailto:support@essetech.com.au">support@essetech.com.au</a> or <a href="mailto:jonathon@essetech.com.au">jonathon@essetech.com.au</a> and our techs will respond.</span></div>
+
+    <div class="quiet">
+      <div class="reveal">
+        <h3>Three people look after a foundation that has awarded $25M in grants. None of you should have to be the IT department.</h3>
+        <p>Right now, if a laptop misses its updates, a backup quietly stops, or a licence lapses, someone on your team has to notice. With Managed IT, noticing is our job. You get a short note each quarter saying it's all in order, and a person to call when you need one.</p>
+        <p>Dropbox keeps your files in sync, but sync isn't a backup: if something is deleted or overwritten and nobody notices in time, it can be gone for good. A separate backup of 18 years of Foundation records is the part people most often wish they'd had.</p>
+      </div>
+      <div class="panel reveal" id="panel" aria-label="Illustration of the monthly checks">
+        <div class="panel-top"><b>Ramsay Foundation · monthly care</b><span class="live">All in order</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Windows and app updates<span>6 of 6 computers</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Security checks<span>all clear</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Dropbox backup<span>checked</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Microsoft 365 backup<span>checked</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Licences<span>3 of 3 correct</span></div>
+        <div class="chk"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Office network<span>up to date</span></div>
+        <small>Illustration of the checks we run for you each month</small>
+      </div>
+    </div>
+
+    <div class="table reveal">
+      <h3>Who looks after what?</h3>
+      <div class="tgrid">
+        <div class="trow th"><div></div><div>Ad hoc</div><div>Managed IT</div></div>
+        <div class="trow"><div>Windows and app updates</div><div>You</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Security on every computer</div><div>You</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Backing up Dropbox and Microsoft 365</div><div>You</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Checking the backups actually work</div><div>You</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Licences and renewal dates</div><div>You</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>The office network</div><div>You, or $150 an hour</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Staff starting or leaving</div><div>$150 an hour</div><div class="yes">Included</div></div>
+        <div class="trow"><div>Chasing iiNet, Telstra or Microsoft</div><div>You, or $150 an hour</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Help when something goes wrong</div><div>$150 an hour</div><div class="yes">Included, remote</div></div>
+        <div class="trow"><div>On-site visits</div><div>$150 an hour, $350 minimum</div><div>$150 an hour, $350 minimum</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="first-month">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">If you choose Managed IT</span><h2>What your first month looks like.</h2><p class="lead">No big-bang changeover. We work around your Tuesdays and Wednesdays, and most of it happens without anyone leaving their desk.</p></div>
+    <div class="month" id="month">
+      <div class="wk"><small>Week 1</small><h3>Take stock</h3><p>Every computer, login and licence written down. Admin access secured. Backups switched on.</p></div>
+      <div class="wk"><small>Week 2</small><h3>The new PC</h3><p>Delivered, set up and everything moved across from the 2017 HP.</p></div>
+      <div class="wk"><small>Week 3</small><h3>One standard</h3><p>All six computers on the same Windows, sign-ins and apps. Multi-factor sign-in on for everyone.</p></div>
+      <div class="wk"><small>Week 4</small><h3>Licences and handbook</h3><p>Not-for-profit application lodged. Your IT handbook delivered, with your first health check.</p></div>
+    </div>
+    <p class="note reveal" style="margin-top:26px">A typical first month. The licence switch itself is timed to your Telstra renewal and Microsoft's approval. We also handle the handover from your current provider, so there's no awkward conversation for you to have.</p>
+  </div>
+</section>
+
+<section id="extras" class="soft">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">The extras</span><h2>Small things that add up, at no extra cost.</h2><p class="lead">Some of these you get whichever way you go. The rest come with Managed IT.</p></div>
+    <div class="extras">
+      <div class="ex reveal"><span class="tag both">Either option</span><h3>Subscription check</h3><p>Send us the list of what you pay for each month. We'll flag anything doubled up or unused.</p></div>
+      <div class="ex reveal"><span class="tag both">Either option</span><h3>Domain and renewal check</h3><p>We confirm who holds jdrfoundation.com.au and when it renews, so email never stops by surprise.</p></div>
+      <div class="ex reveal"><span class="tag both">Either option</span><h3>Old PC wiped properly</h3><p>The 2017 HP is securely erased before it is recycled or kept as a spare, so no Foundation data leaves with it.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>No setup fee</h3><p>We take stock of everything, set up the monitoring and backups, and charge nothing to get started.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Licence move included</h3><p>The $<span data-v="licenceMove">300</span> not-for-profit licence move is done at no charge.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Six computers, one standard</h3><p>Same Windows, same sign-ins, same apps on all three desktops and three laptops, done in month one.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Your IT handbook</h3><p>Every device, login, licence and supplier written down in one place. It belongs to the Foundation.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Board-ready reporting</h3><p>A short health check each quarter and a one-page IT plan and budget each year.</p></div>
+      <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>No monthly minimum</h3><p>Many IT providers set a monthly minimum for small offices, often $1,000 or more. You pay for your three people and nothing else.</p></div>
+    </div>
+</div>
+</section>
+
+<section id="website" class="soft">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">One more idea · Optional</span><h2>Your website, with the impact it deserves.</h2><p class="lead">Your current site is tidy and it works. We think the Foundation's story could land harder. Using only your own photos and words, here's what a step up could look like. Drag the handle to compare.</p></div>
+
+    <div class="compare reveal" id="compare" style="--pos:50%">
+      <img src="img/new-desktop.webp" alt="Concept: a full-screen photo homepage with the headline 'A legacy of generosity, at work across South Australia'" width="1800" height="1125">
+      <div class="before"><img src="img/old-desktop.webp" alt="The current Foundation homepage" width="1800" height="1125"></div>
+      <span class="ctag l">Today</span><span class="ctag r">Concept</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the current homepage with the concept">
+      <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+
+    <div class="tour">
+      <div class="phones reveal">
+        <figure><img src="img/old-mobile.webp" alt="The current site on a phone" width="600" height="1022" loading="lazy"><figcaption>Today, on a phone</figcaption></figure>
+        <figure><img src="img/new-mobile.webp" alt="The concept on a phone" width="600" height="1022" loading="lazy"><figcaption>Concept, on a phone</figcaption></figure>
+      </div>
+      <div class="reveal">
+        <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>jdrfoundation.com.au · concept</span></div><div class="scroller"><img src="img/new-full.webp" alt="The full concept homepage, scrolling" width="1440" height="4012" loading="lazy"></div></div>
+        <p style="margin:22px 0 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn btn-navy" href="concept/" target="_blank" rel="noopener">Open the live concept</a><span style="font-size:14.5px;color:var(--muted)">It moves. Best seen full screen.</span></p>
+      </div>
+    </div>
+
+    <div class="wopts">
+      <div class="wopt reveal"><h3>Website care</h3><div class="p">From $<span data-v="careBasic">99</span> <small>a month + GST</small></div><p>We look after the site you already have.</p><ul><li>Hosting, updates and security</li><li>Backups and monitoring</li><li>Content changes done for you</li><li>A short monthly report</li></ul></div>
+      <div class="wopt reveal" style="transition-delay:.1s"><h3>Upgrade</h3><div class="p">Fixed quote <small>after a short review</small></div><p>Keep the site you have and lift the parts people see first.</p><ul><li>New homepage in the concept style</li><li>Faster, lighter pages</li><li>Your existing pages and news kept</li><li>Then a care plan to keep it fresh</li></ul></div>
+      <div class="wopt star reveal" style="transition-delay:.2s"><h3>Full transformation</h3><div class="p">From $<span data-v="siteFrom">1,990</span> <small>+ GST, fixed before we start</small></div><p>The whole site rebuilt in the concept style.</p><ul><li>Every page redesigned, phone first</li><li>Grant Showcase that tells the stories</li><li>You can update news and grants yourselves</li><li>Care plan from $<span data-v="careBasic">99</span> a month</li></ul></div>
+    </div>
+    <p class="fair reveal">If you're happy with Threeam, staying put is a perfectly good answer. If you tell us what the website costs you now, we'll show you an honest comparison either way.</p>
+  </div>
+</section>
+
+
+<section id="ai">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Looking ahead · Optional</span><h2>A three-person team, with a few extra pairs of hands.</h2><p class="lead">Essetech also helps Adelaide organisations put AI to work safely. Once your IT is in order, these are the kinds of jobs it can take off a small team's plate. No pressure, and nothing to buy today.</p></div>
+    <div class="ai">
+      <div class="aic reveal"><span class="from">Grant rounds</span><h3>First-pass summaries of applications</h3><p>A one-page summary of each application, so your time goes on judgement, not reading.</p></div>
+      <div class="aic reveal" style="transition-delay:.08s"><span class="from">Board</span><h3>Board papers, drafted</h3><p>Turn your notes and figures into a first draft of the paper, in the Foundation's own style.</p></div>
+      <div class="aic reveal" style="transition-delay:.16s"><span class="from">Meetings</span><h3>Notes and actions, done</h3><p>Teams meetings summarised with the actions listed, minutes after you hang up.</p></div>
+      <div class="aic reveal" style="transition-delay:.24s"><span class="from">Reporting</span><h3>Partner reports, summarised</h3><p>Pull the key outcomes out of acquittal and progress reports for your own impact reporting.</p></div>
+    </div>
+    <p class="fair reveal">With Managed IT, a 30-minute AI session for the team is included: we show you what's possible with the Microsoft 365 you already have, and how to keep Foundation information private while you use it.</p>
+  </div>
+</section>
+
+<section id="why" class="soft">
+  <div class="wrap why">
+    <div class="reveal">
+      <span class="kicker">Why Essetech</span>
+      <h2>People you know by name, not a ticket queue.</h2>
+      <div class="whylist">
+        <div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></i><div><b>Jonathon leads your account</b><span>One main contact who knows your setup, backed by our techs for day-to-day support.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Local to Adelaide</b><span>Based in Brooklyn Park, a short drive from Pirie Street.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>Plain English</b><span>No jargon, no upselling. If you don't need it, we'll say so.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.300 8-8 9-4.700-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Not-for-profit licences are familiar ground</b><span>We've set up Microsoft's not-for-profit licences for other organisations.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.500-2"/></svg></i><div><b>Nothing locks you in</b><span>Month to month. Your data, logins and records always stay yours.</span></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Fair questions</span>
+      <div style="margin-top:22px">
+        <details open><summary>We only call for help twice a year. Is monthly worth it?</summary><p>If calls were all you needed, no, and ad hoc would cost you less. Managed IT is for the work that happens between calls: updates, security, backups and renewals. You're paying to never have to think about those.</p></details>
+        <details><summary>How do we ask for help?</summary><p>Email support@essetech.com.au or jonathon@essetech.com.au and our techs will respond. If it's stopping someone from working, say so and it goes to the front.</p></details>
+        <details><summary>What if we want to stop?</summary><p>Send an email. The agreement runs month to month with 30 days' notice, no exit fee, and we hand everything back in good order.</p></details>
+        <details><summary>Who owns our data and logins?</summary><p>The Foundation, always. You keep your own administrator access the whole time, and the IT handbook we write belongs to you.</p></details>
+        <details><summary>What happens with our current IT provider?</summary><p>We handle the handover for you: collecting the admin logins and anything they hold, politely and in writing.</p></details>
+        <details><summary>Do we have to change Dropbox or Grant Toolbox?</summary><p>No. Both stay exactly as they are. We simply add a separate backup of Dropbox so there's a second copy.</p></details>
+        <details><summary>Can we start with ad hoc and move to monthly later?</summary><p>Yes, at any time. The same goes the other way.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="accept" class="accept" style="background:#fff">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">When you're ready</span><h2>Choose what suits, and sign off online.</h2></div>
+    <div class="calmbar reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>No need to decide today.</b> This page stays here. Talk it over, come back when you're ready, and call Jonathon on 0404 311 791 with any question.</span></div>
+
+    <div class="sheet">
+      <form class="card" id="form" novalidate>
+        <h3>1. Ongoing support</h3>
+        <p class="hint">Pick one. You can change between them later.</p>
+        <label class="choice"><input type="radio" name="support" value="managed" checked><div><b>Managed IT</b><span>Everything looked after, unlimited remote support, no lock-in</span></div><em>$<span data-v="managedMonthly">447</span>/mo</em></label>
+        <label class="choice"><input type="radio" name="support" value="adhoc"><div><b>Ad hoc support</b><span>Pay only when you call</span></div><em>$150/hr</em></label>
+
+        <div class="group"><h3>2. One-off jobs</h3>
+          <label class="choice"><input type="checkbox" name="pc" checked><div><b>New PC: setup and file move</b><span>Fixed price for the work. The PC itself is chosen below</span></div><em>$<span data-v="pcSetup">650</span></em></label>
+          <div class="sub" id="pcPick">
+            <p class="sublabel">Choose your new PC</p>
+            <label class="choice"><input type="radio" name="pcmodel" value="a" checked><div><b>Option A · Intel Core i5</b><span>16GB memory, 512GB SSD, 3-year on-site warranty</span></div><em>$<span data-v="pcA">1,910</span></em></label>
+            <label class="choice"><input type="radio" name="pcmodel" value="b"><div><b>Option B · Intel Core i7</b><span>Faster processor, 16GB memory, 512GB SSD, 3-year on-site warranty</span></div><em>$<span data-v="pcB">2,115</span></em></label>
+          </div>
+          <label class="choice"><input type="checkbox" name="licence" checked><div><b>Move to not-for-profit licences</b><span id="licNote">Included at no charge with Managed IT</span></div><em id="licPrice">Included</em></label>
+        </div>
+
+        <div class="group"><h3>3. Website <span style="font:500 14px Inter;color:var(--muted)">(optional, no commitment)</span></h3>
+          <p class="hint">Tick anything you'd like a firm quote for.</p>
+          <label class="choice"><input type="checkbox" name="web" value="Website care"><div><b>Website care</b><span>We look after your current site</span></div><em>from $99/mo</em></label>
+          <label class="choice"><input type="checkbox" name="web" value="Upgrade"><div><b>Upgrade</b><span>New homepage, same site</span></div><em>quote</em></label>
+          <label class="choice"><input type="checkbox" name="web" value="Full transformation"><div><b>Full transformation</b><span>The whole site in the concept style</span></div><em>from $1,990</em></label>
+        </div>
+
+        <div class="group"><h3>4. Sign off</h3>
+          <div class="fields">
+            <label>Full name<input name="name" autocomplete="name" required></label>
+            <label>Position<input name="position" autocomplete="organization-title" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>ABN <span style="font-weight:400;color:var(--muted)">(optional)</span><input name="abn" inputmode="numeric"></label>
+            <label class="wide">Organisation (legal name)<input name="organisation" value="James and Diana Ramsay Foundation" required></label>
+            <label class="wide">Anything you'd like to add <span style="font-weight:400;color:var(--muted)">(optional)</span><textarea name="message" rows="2"></textarea></label>
+            <div class="sig"><output id="sigOut"></output><small>Signature (typed) · <span id="sigDate"></span></small></div>
+          </div>
+          <label class="agree"><input type="checkbox" name="agree" required><span id="agreeText">I'm authorised to accept this on behalf of the organisation above. I accept this quote and the <a href="#agreement">Managed IT Services Agreement</a> (version 1.1).</span></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        </div>
+      </form>
+
+      <aside class="sum">
+        <h3>Your selection</h3>
+        <div id="sumLines" style="margin-top:10px"></div>
+        <div class="tot"><span>Each month</span><b id="sumMonthly">$447<small>+ GST</small></b></div>
+        <div class="tot"><span>One-off</span><b id="sumOnce">$2,560<small>+ GST</small></b></div>
+        <button class="btn btn-fire full" id="send" type="button">Accept and sign</button>
+        <p class="err" id="err"></p>
+        <div class="alt"><button type="button" onclick="window.print()">Print or save a copy</button><a href="mailto:jonathon@essetech.com.au?subject=Question%20about%20our%20IT%20proposal">Ask a question</a></div>
+        <p class="fine">All prices exclude GST. Valid for 30 days from 15 December 2026.</p>
+      </aside>
+    </div>
+
+    <div class="done-box card">
+      <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 style="margin:0">Thank you. That's all signed off.</h2>
+      <p class="lead" style="margin:16px auto 0" id="doneText">Jonathon has your acceptance and will be in touch within one business day to confirm the next steps and send you a countersigned copy.</p>
+      <p class="copynote" id="copyNote"></p>
+      <div class="record" id="record"></div>
+      <div class="go"><button type="button" class="btn btn-fire" id="printCopy">Print or save your signed copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="agreement">
+  <div class="wrap agreement">
+    <div class="doc reveal">
+      <header>
+        <img src="/essetech-logo.png" alt="Essetech" style="height:84px">
+        <div>Version 1.1 · 15 December 2026<br>Governed by the laws of South Australia</div>
+      </header>
+      <p class="kicker" style="margin-top:22px">Applies only if you choose Managed IT</p>
+      <h2>Managed IT Services Agreement</h2>
+      <div class="summary">
+        <div><small>Monthly fee</small><b>$<span data-v="managedMonthly">447</span> + GST</b></div>
+        <div><small>Covers</small><b>3 people</b></div>
+        <div><small>Lock-in</small><b>None</b></div>
+        <div><small>Notice to end</small><b>30 days</b></div>
+      </div>
+
+      <h3><span>01</span>Who this is between</h3>
+      <p><b>Essetech:</b> Essetech Pty Ltd (ACN 697 426 163, ABN 33 697 426 163), Brooklyn Park SA 5032. Contact: Jonathon Battifuoco, jonathon@essetech.com.au, 0404 311 791.</p>
+      <p><b>The Foundation:</b> the organisation named in the online sign-off (<span id="docOrg">James and Diana Ramsay Foundation</span>), Suite 912, Level 9, 147 Pirie Street, Adelaide SA 5000.</p>
+
+      <h3><span>02</span>When it starts and how it ends</h3>
+      <ul>
+        <li>This agreement starts on the first day of the month after the Foundation accepts it, or another date both sides agree by email.</li>
+        <li>It runs month to month. There is no minimum term.</li>
+        <li>Either side can end it at any time with 30 days' written notice. An email is enough.</li>
+        <li>If it ends, the Foundation pays the monthly fee up to the end of the notice period and nothing more. There is no exit fee.</li>
+      </ul>
+
+      <h3><span>03</span>What Essetech does each month</h3>
+      <p>For the Foundation's three staff and its computers (currently three desktops and three laptops), Essetech will:</p>
+      <ul>
+        <li><b>Support.</b> Provide unlimited remote support during business hours with no hourly charge. The Foundation asks for help by emailing support@essetech.com.au or jonathon@essetech.com.au, and Essetech's technicians respond. This includes setting up or removing a staff member, password resets and licence changes.</li>
+        <li><b>Computers.</b> Keep Windows and applications up to date, and monitor the health of each computer.</li>
+        <li><b>Security.</b> Manage security protection on each computer, and set up and maintain multi-factor sign-in and email security in Microsoft 365.</li>
+        <li><b>Backups.</b> Back up the Foundation's Dropbox files and Microsoft 365 data (email and OneDrive) to a separate location, and check regularly that the backups are working.</li>
+        <li><b>Licences.</b> Keep Microsoft 365 licences correct and renewed on time.</li>
+        <li><b>Network.</b> Keep the office UniFi network updated and monitored.</li>
+        <li><b>Suppliers.</b> Deal with the Foundation's IT suppliers (such as iiNet, Telstra and Microsoft) on its behalf when there is a fault or a change.</li>
+        <li><b>Renewals.</b> Keep a calendar of renewal dates for the domain name, licences and warranties, and give notice before each falls due.</li>
+        <li><b>Records.</b> Keep an up-to-date record of the Foundation's devices, accounts, licences and suppliers. This record belongs to the Foundation.</li>
+        <li><b>Reporting.</b> Provide a short health check each quarter and a one-page IT plan and budget each year.</li>
+      </ul>
+      <p><b>Included at the start, at no charge:</b> setup of the services above, the move to Microsoft not-for-profit licences (if Microsoft confirms the Foundation is eligible), and bringing all six computers to the same standard of Windows, sign-in and applications.</p>
+
+      <h3><span>04</span>Fees</h3>
+      <table>
+        <tr><th>Item</th><th>Price (ex GST)</th></tr>
+        <tr><td>Managed IT for 3 people</td><td>$<span data-v="managedMonthly">447</span> a month ($<span data-v="managedPerUser">149</span> a person)</td></tr>
+        <tr><td>Each extra person</td><td>$<span data-v="managedPerUser">149</span> a month, from the month they start</td></tr>
+        <tr><td>On-site visits, business hours</td><td>$150 an hour, with a minimum charge of $350 a visit (the same as Essetech's ad hoc rate)</td></tr>
+        <tr><td>After-hours work, at the Foundation's request</td><td>$225 an hour</td></tr>
+        <tr><td>Projects (new systems, office moves, larger changes)</td><td>$150 an hour, quoted and approved first</td></tr>
+        <tr><td>Computers and other hardware</td><td>Quoted and approved first</td></tr>
+        <tr><td>Microsoft licences</td><td>At Microsoft's price for the Foundation, quoted and approved first</td></tr>
+      </table>
+      <ul>
+        <li>Essetech invoices monthly in advance. Payment is due within 14 days.</li>
+        <li>Nothing outside the monthly fee is done or ordered without the Foundation's approval first.</li>
+        <li>Essetech will give at least 60 days' written notice of any change to the monthly fee.</li>
+      </ul>
+
+      <h3><span>05</span>What is not included</h3>
+      <ul>
+        <li>The Foundation's website (managed by its web provider) and Grant Toolbox. These stay as they are unless the Foundation asks otherwise.</li>
+        <li>The Foundation's own subscriptions, such as Dropbox, internet and phone services. Essetech backs up Dropbox but does not change the plan.</li>
+        <li>Personal devices, including personal mobile phones, other than helping staff set up work email and sign-in on them.</li>
+        <li>Outages or faults in services run by others, such as Microsoft, Dropbox or the internet provider. Essetech will chase them on the Foundation's behalf.</li>
+      </ul>
+
+      <h3><span>06</span>The Foundation's data and access</h3>
+      <ul>
+        <li>All data, accounts, files, licences and the domain name belong to the Foundation.</li>
+        <li>The Foundation keeps its own administrator access to its systems at all times.</li>
+        <li>If this agreement ends, Essetech will hand over every login, record and backup it holds, and help with an orderly changeover to whoever comes next.</li>
+        <li>Each side keeps the other's confidential information private. Essetech handles personal information in line with the Privacy Act 1988 (Cth).</li>
+      </ul>
+
+      <h3><span>07</span>Working together</h3>
+      <ul>
+        <li>Support hours are 9am to 5pm, Monday to Friday, excluding South Australian public holidays.</li>
+        <li>Essetech will respond within a reasonable time and put first anything that stops someone from working.</li>
+        <li>The Foundation will give Essetech the access it needs and let it know about staff changes.</li>
+        <li>If Essetech's own work causes a problem, Essetech fixes it at no charge.</li>
+      </ul>
+
+      <h3><span>08</span>Liability</h3>
+      <ul>
+        <li>Essetech will take reasonable care and skill. Even so, no provider can guarantee that a cyber attack, hardware failure or loss of data will never happen.</li>
+        <li>To the extent the law allows, each side's total liability under this agreement is limited to the fees paid in the 12 months before the claim, and neither side is liable for indirect or consequential loss.</li>
+        <li>Nothing in this agreement limits rights that cannot be excluded under the Australian Consumer Law.</li>
+      </ul>
+
+      <h3><span>09</span>General</h3>
+      <ul>
+        <li>Any change to this agreement must be agreed in writing. An email is enough.</li>
+        <li>If there is a disagreement, both sides will talk first and try mediation before any legal step.</li>
+        <li>This agreement is governed by the laws of South Australia.</li>
+        <li>The Foundation accepts this agreement by signing off online. Essetech confirms acceptance by email with a countersigned copy.</li>
+      </ul>
+
+      <h3><span>10</span>Signatures</h3>
+      <div class="signrow">
+        <div><output>Jonathon Battifuoco</output>Jonathon Battifuoco, for Essetech Pty Ltd</div>
+        <div><output id="docSig"></output><span id="docSigLine">For the Foundation: signed online</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Essetech Pty Ltd · ACN 697 426 163 · Brooklyn Park SA 5032</span><span><a href="tel:0404311791">0404 311 791</a> · <a href="mailto:jonathon@essetech.com.au">jonathon@essetech.com.au</a></span></div></footer>
+
+<script>
+(function(){
+  /* ---- Prices: change them here and the whole page follows ---- */
+  var Q={managedPerUser:149,users:3,adhocRate:150,onsiteMin:350,pcSetup:650,licenceMove:300,pcs:{a:{name:'New PC, Intel Core i5',price:1910},b:{name:'New PC, Intel Core i7',price:2115}},careBasic:99,siteFrom:1990,version:'1.1'};
+  Q.managedMonthly=Q.managedPerUser*Q.users;Q.pcA=Q.pcs.a.price;Q.pcB=Q.pcs.b.price;
+  var fmt=function(n){return n.toLocaleString('en-AU')};
+  document.querySelectorAll('[data-v]').forEach(function(e){var v=Q[e.dataset.v];if(v!=null)e.textContent=fmt(v)});
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, IO='IntersectionObserver' in window;
+  /* reveal */
+  var rv=document.querySelectorAll('.reveal');
+  if(!IO){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+
+  /* first-month timeline draws itself in */
+  var mo=document.getElementById('month');if(mo){if(!IO||reduce)mo.classList.add('in');else{var mio=new IntersectionObserver(function(es){if(es[0].isIntersecting){mio.disconnect();mo.classList.add('in')}},{threshold:.15});mio.observe(mo)}}
+
+  /* nav highlight */
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  if(IO){var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)no.observe(s)})}
+
+  /* monthly-care panel: ticks itself off when it comes into view, then repeats gently */
+  var panel=document.getElementById('panel'), rows=[].slice.call(panel.querySelectorAll('.chk'));
+  function run(){rows.forEach(function(r){r.classList.remove('done')});rows.forEach(function(r,i){setTimeout(function(){r.classList.add('done')},500+i*650)});}
+  if(reduce||!IO){rows.forEach(function(r){r.classList.add('done')})}
+  else{var po=new IntersectionObserver(function(es){if(es[0].isIntersecting){po.disconnect();run();setInterval(run,11000)}},{threshold:.4});po.observe(panel)}
+
+  /* before / after slider: one gentle sweep on first view, stops when touched */
+  var box=document.getElementById('compare'),range=box.querySelector('input'),moved=false;
+  function setPos(v){box.style.setProperty('--pos',v+'%');range.value=v}
+  range.addEventListener('input',function(){moved=true;setPos(range.value)});
+  if(!reduce&&IO){var co=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;co.disconnect();
+    var t0=null,keys=[[0,50],[1000,88],[2300,12],[3400,50]];
+    function step(t){if(moved)return;if(!t0)t0=t;var e=t-t0;for(var i=1;i<keys.length;i++){if(e<=keys[i][0]){var a=keys[i-1],b=keys[i],k=(e-a[0])/(b[0]-a[0]);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setPos(Math.round((a[1]+(b[1]-a[1])*k)*10)/10);return requestAnimationFrame(step)}}setPos(50)}
+    setTimeout(function(){requestAnimationFrame(step)},450)},{threshold:.5});co.observe(box)}
+
+  /* selection + summary */
+  var form=document.getElementById('form'),f=form.elements;
+  function state(){var s={support:f.support.value,pc:f.pc.checked,pcmodel:f.pcmodel.value||'a',licence:f.licence.checked,web:[].slice.call(form.querySelectorAll('[name=web]:checked')).map(function(x){return x.value})};
+    s.monthly=s.support==='managed'?Q.managedMonthly:0;
+    s.pcItem=Q.pcs[s.pcmodel]||Q.pcs.a;s.once=(s.pc?Q.pcSetup+s.pcItem.price:0)+(s.licence&&s.support!=='managed'?Q.licenceMove:0);return s}
+  function render(){var s=state(),L=[];
+    L.push([s.support==='managed'?'Managed IT, 3 people':'Ad hoc support',s.support==='managed'?'$'+fmt(Q.managedMonthly)+'/mo':'$'+Q.adhocRate+'/hr']);
+    if(s.pc){L.push([s.pcItem.name,'$'+fmt(s.pcItem.price)]);L.push(['Setup and file move','$'+fmt(Q.pcSetup)])}
+    document.getElementById('pcPick').classList.toggle('off',!s.pc);
+    if(s.licence)L.push(['Not-for-profit licence move',s.support==='managed'?'Included':'$'+fmt(Q.licenceMove)]);
+    s.web.forEach(function(w){L.push(['Website: '+w.toLowerCase(),'Quote please'])});
+    document.getElementById('sumLines').innerHTML=L.map(function(l){return '<div class="l"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('');
+    document.getElementById('sumMonthly').innerHTML=s.monthly?'$'+fmt(s.monthly)+'<small>+ GST ($'+(s.monthly*1.1).toFixed(2)+' inc GST)</small>':'$0<small>pay only when you call</small>';
+    document.getElementById('sumOnce').innerHTML='$'+fmt(s.once)+'<small>+ GST ($'+(s.once*1.1).toFixed(2)+' inc GST)</small>';
+    document.getElementById('licPrice').textContent=s.support==='managed'?'Included':'$'+fmt(Q.licenceMove);
+    document.getElementById('licNote').textContent=s.support==='managed'?'Included at no charge with Managed IT':'Fixed price. Free if you choose Managed IT';
+    document.getElementById('agreeText').innerHTML="I'm authorised to accept this on behalf of the organisation above. I accept this quote"+(s.support==='managed'?' and the <a href="#agreement">Managed IT Services Agreement</a> (version '+Q.version+').':' and the ad hoc rates shown on this page.');
+    var nm=f.name.value.trim();document.getElementById('sigOut').textContent=nm;document.getElementById('docSig').textContent=nm;
+    document.getElementById('docOrg').textContent=f.organisation.value.trim()||'James and Diana Ramsay Foundation';
+    try{localStorage.setItem('jdrf-quote',JSON.stringify({v:Q.version,support:s.support,pc:s.pc,pcmodel:s.pcmodel,licence:s.licence,web:s.web}))}catch(e){}
+  }
+  try{var sv=JSON.parse(localStorage.getItem('jdrf-quote')||'null');if(sv&&sv.v===Q.version){f.support.value=sv.support;f.pc.checked=sv.pc;f.pcmodel.value=sv.pcmodel||'a';f.licence.checked=sv.licence;form.querySelectorAll('[name=web]').forEach(function(x){x.checked=sv.web.indexOf(x.value)>-1})}}catch(e){}
+  var today=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('sigDate').textContent=today;
+  form.addEventListener('input',render);form.addEventListener('change',render);render();
+  document.getElementById('printCopy').addEventListener('click',function(){document.body.classList.add('signedcopy');window.print();setTimeout(function(){document.body.classList.remove('signedcopy')},500)});
+  document.querySelectorAll('[data-pc]').forEach(function(a){a.addEventListener('click',function(){f.pc.checked=true;f.pcmodel.value=a.dataset.pc;render()})});
+  document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){f.support.value=a.dataset.pick;render()})});
+
+  /* accept */
+  var btn=document.getElementById('send'),err=document.getElementById('err');
+  function fail(m){err.textContent=m;err.style.display='block'}
+  btn.addEventListener('click',function(){
+    err.style.display='none';var s=state();
+    var need=['name','position','email','organisation'];for(var i=0;i<need.length;i++){if(!f[need[i]].value.trim()){f[need[i]].focus();return fail('Please fill in your '+(need[i]==='organisation'?'organisation name':need[i])+'.')}}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){f.email.focus();return fail('Please check the email address.')}
+    if(!f.agree.checked){return fail('Please tick the box to confirm you accept.')}
+    var body={proposal:'jdrf-k7m2x9',version:Q.version,_honey:f._honey.value,name:f.name.value.trim(),position:f.position.value.trim(),email:f.email.value.trim(),organisation:f.organisation.value.trim(),abn:f.abn.value.trim(),message:f.message.value.trim(),
+      agree:f.agree.checked,support:s.support,pc:s.pc,pcmodel:s.pcmodel,licence:s.licence,web:s.web};
+    var signedAs=body.name+', '+body.position;
+    var local=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+    btn.disabled=true;btn.textContent='Sending…';
+    function ok(preview,copy){document.getElementById('accept').classList.add('accepted');
+      if(preview)document.getElementById('doneText').textContent='Preview mode: nothing was sent. On the live page this emails the signed acceptance to Jonathon and a copy to you.';
+      document.getElementById('copyNote').textContent=preview?'':(copy?'A copy has been emailed to '+body.email+'.':"We couldn't email your copy just now, so please print or save one below. Jonathon will send one too.");
+      var R=[].slice.call(document.querySelectorAll('#sumLines .l')).map(function(l){return '<div class="l"><span>'+l.children[0].textContent+'</span><b>'+l.children[1].textContent+'</b></div>'});
+      R.push('<div class="l t"><span>Each month</span><b>'+(s.monthly?'$'+fmt(s.monthly)+' + GST':'Pay only when you call')+'</b></div>');
+      R.push('<div class="l t"><span>One-off</span><b>$'+fmt(s.once)+' + GST</b></div>');
+      R.push('<div class="l"><span>Signed online by</span><b></b></div>');R.push('<div class="l"><span>For</span><b></b></div>');R.push('<div class="l"><span>Date</span><b>'+today+'</b></div>');
+      var rec=document.getElementById('record');rec.innerHTML=R.join('');var bs=rec.querySelectorAll('.l b');bs[bs.length-3].textContent=signedAs;bs[bs.length-2].textContent=body.organisation;
+      document.getElementById('docSigLine').textContent='Signed online by '+signedAs+', '+today;document.getElementById('accept').scrollIntoView()}
+    if(local){return setTimeout(function(){ok(true,false)},700)}
+    fetch('/api/quote-accept',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw 0;ok(false,j.copy)})})
+      .catch(function(){btn.disabled=false;btn.textContent='Accept and sign';fail("Sorry, that didn't send. Please try again, or email jonathon@essetech.com.au.")});
+  });
+})();
+</script>
+</body>
+</html>

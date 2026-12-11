@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!/\/$/.test(location.pathname)&&!/\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="robots" content="noindex, nofollow">
+<title>Website concept for the James &amp; Diana Ramsay Foundation | Essetech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#2f3634;--char:#3e4543;--blue:#acd5e8;--blue-d:#7fb9d3;--cream:#f8f5ef;--line:#e6e0d4;--muted:#69716e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+
+/* notice */
+.notice{background:var(--char);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.notice b{color:var(--blue);font-weight:600;margin-right:8px}
+.notice a{text-decoration:underline;text-underline-offset:3px;margin-left:8px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;min-height:min(862px,100svh);color:#fff;overflow:hidden;display:flex;flex-direction:column;background:#141a19}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;animation:kb 21s linear infinite}
+.slide.on{opacity:1}
+.slide:nth-child(2){animation-delay:-7s}.slide:nth-child(3){animation-delay:-14s}
+@keyframes kb{0%{transform:scale(1.04)}50%{transform:scale(1.13) translate(-1.2%,-1%)}100%{transform:scale(1.04)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,19,.55) 0%,rgba(15,20,19,.12) 32%,rgba(15,20,19,.5) 68%,rgba(15,20,19,.92) 100%),linear-gradient(90deg,rgba(15,20,19,.62),transparent 62%)}
+.nav{position:relative;z-index:3;margin-top:22px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-radius:999px;padding:10px 12px 10px 26px;box-shadow:0 18px 50px -18px rgba(0,0,0,.55)}
+.nav-in img{height:54px;width:auto}
+.nav-links{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--char)}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue-d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 28px;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--char);color:#fff}
+.btn-blue{background:var(--blue);color:#1f2a2c;box-shadow:0 14px 34px -12px rgba(172,213,232,.75)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0 170px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:'';width:38px;height:1.5px;background:var(--blue)}
+h1{font-size:clamp(44px,6.2vw,90px);line-height:.98;margin:22px 0 0;max-width:13ch}
+h1 span{display:inline-block;opacity:0;transform:translateY(34px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+h1 em{font-style:italic;color:var(--blue);font-weight:400}
+@keyframes rise{to{opacity:1;transform:none}}
+.lede{max-width:560px;font-size:clamp(16px,1.4vw,19px);line-height:1.7;color:rgba(255,255,255,.86);margin:22px 0 0;opacity:0;animation:rise .9s .75s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;opacity:0;animation:rise .9s .95s forwards}
+.themes-tab{position:absolute;z-index:3;right:max(24px,calc((100% - 1240px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.themes-tab span{display:flex;align-items:center;justify-content:flex-end;gap:12px;transition:color .6s}
+.themes-tab span::after{content:'';width:26px;height:2px;background:currentColor;transition:width .6s}
+.themes-tab span.on{color:#fff}.themes-tab span.on::after{width:64px;background:var(--blue)}
+
+/* impact */
+.impact{position:relative;z-index:4;margin-top:-118px}
+.impact-in{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(248,245,239,.96);backdrop-filter:blur(14px);border-radius:26px;box-shadow:0 40px 90px -40px rgba(20,26,25,.55);overflow:hidden}
+.impact-in div{padding:34px 30px;border-right:1px solid var(--line)}
+.impact-in div:last-child{border:0}
+.impact-in b{display:block;font:500 clamp(38px,4.4vw,64px)/1 Fraunces,serif;letter-spacing:-.03em;color:var(--char)}
+.impact-in b i{font-style:normal;color:var(--blue-d)}
+.impact-in span{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--muted)}
+
+section{padding:clamp(72px,9vw,128px) 0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-d)}
+h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;margin:14px 0 0}
+.sub{max-width:640px;font-size:17px;line-height:1.75;color:var(--muted);margin-top:20px}
+
+/* themes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;color:#fff;display:flex;align-items:flex-end;box-shadow:0 30px 60px -36px rgba(20,26,25,.6)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,20,19,.9))}
+.card div{position:relative;z-index:2;padding:30px}
+.card small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.card h3{font:500 34px/1.05 Fraunces,serif;margin:10px 0 10px;letter-spacing:-.02em}
+.card p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.84)}
+
+/* grants */
+.grants{background:#fff}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+.collage{position:relative;padding:0 0 12% 14%}
+.collage img{border-radius:22px;box-shadow:0 34px 70px -36px rgba(20,26,25,.55)}
+.collage img:first-child{aspect-ratio:4/3;object-fit:cover;width:100%}
+.collage img:last-child{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1;object-fit:cover;border:8px solid #fff}
+.steps{display:grid;gap:14px;margin:32px 0 34px;padding:0;list-style:none}
+.steps li{display:flex;gap:16px;align-items:flex-start;font-size:16px;line-height:1.6;color:var(--char)}
+.steps li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:500 16px Fraunces,serif}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.post{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.post:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(20,26,25,.45)}
+.post img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.post div{padding:24px 24px 28px}
+.post time{font-size:13px;color:var(--muted);font-weight:500}
+.post h3{font:500 23px/1.2 Fraunces,serif;margin:8px 0 14px;letter-spacing:-.01em}
+.post a{font-size:14px;font-weight:600;border-bottom:2px solid var(--blue);padding-bottom:2px}
+
+/* footer */
+footer{background:var(--char);color:rgba(255,255,255,.78);padding:72px 0 34px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.foot h4{font:500 30px/1.15 Fraunces,serif;color:#fff;margin:0 0 18px}
+.sub-form{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:6px;max-width:440px}
+.sub-form input{flex:1;background:none;border:0;color:#fff;padding:0 20px;font:inherit;font-size:15px;outline:0;min-width:0}
+.sub-form input::placeholder{color:rgba(255,255,255,.55)}
+.ack{font-size:13.5px;line-height:1.75}
+.ack b{display:block;color:#fff;letter-spacing:.14em;font-size:12px;margin-bottom:8px}
+.legal{margin-top:54px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;font-size:13px;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.concept-tag{position:fixed;left:16px;bottom:16px;z-index:50;background:#111a33;color:#fff;font:600 12px/1 Poppins,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.concept-tag b{color:#ff7a5c}
+.shot .concept-tag{display:none}
+.shot h1 span,.shot .lede,.shot .cta{animation:none;opacity:1;transform:none}
+.shot .reveal{opacity:1;transform:none}
+.shot .slide{animation:none;transform:scale(1.06)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-in{padding:8px 8px 8px 18px}.nav-in img{height:44px}
+  .themes-tab{display:none}
+  .hero-body{padding:46px 0 250px}
+  .impact{margin-top:-210px}
+  .impact-in{grid-template-columns:1fr 1fr}
+  .impact-in div{padding:24px 20px;border-bottom:1px solid var(--line)}
+  .impact-in div:nth-child(2){border-right:0}.impact-in div:nth-child(n+3){border-bottom:0}
+  .cards,.news,.split,.foot{grid-template-columns:1fr}
+  .card{aspect-ratio:4/3}
+  .wrap{width:calc(100% - 36px)}
+  .notice{font-size:12px}
+  .eyebrow{font-size:11px;letter-spacing:.1em;gap:8px}.eyebrow::before{width:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span,.lede,.cta,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="notice"><b>Scam alert</b>A reminder for grant-seeking organisations<a href="#news">Read more</a></div>
+
+<header class="hero">
+  <div class="slide on" style="background-image:url(img/illuminate.jpg)"></div>
+  <div class="slide" style="background-image:url(img/neuro.jpg)"></div>
+  <div class="slide" style="background-image:url(img/batyr.jpg);background-position:center 30%"></div>
+
+  <div class="nav wrap">
+    <div class="nav-in">
+      <a href="#"><img src="img/jdrf-logo.png" alt="James &amp; Diana Ramsay Foundation"></a>
+      <nav class="nav-links"><a href="#themes">About</a><a href="#grants">Grant Funding</a><a href="#grants">Grant Showcase</a><a href="#news">News &amp; Publications</a></nav>
+      <a class="btn btn-dark" href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="hero-body wrap">
+    <span class="eyebrow">Established 2008 by Diana Ramsay AO</span>
+    <h1 class="serif"><span style="animation-delay:.1s">A legacy of</span> <span style="animation-delay:.25s"><em>generosity,</em></span> <span style="animation-delay:.4s">at work across</span> <span style="animation-delay:.55s">South Australia.</span></h1>
+    <p class="lede">We honour the legacy of James and Diana Ramsay by fostering excellence in the arts, health innovations and programs for young people.</p>
+    <div class="cta"><a class="btn btn-blue" href="#grants">Explore grant funding</a><a class="btn btn-ghost" href="#grants">See the grant showcase</a></div>
+  </div>
+
+  <div class="themes-tab" aria-hidden="true"><span class="on">Arts</span><span>Health</span><span>Young People</span></div>
+</header>
+
+<div class="impact wrap">
+  <div class="impact-in">
+    <div><b><i>$</i><span data-n="25" style="display:inline;margin:0;font:inherit;color:inherit">25</span>M</b><span>Grants awarded</span></div>
+    <div><b><span data-n="250" style="display:inline;margin:0;font:inherit;color:inherit">250</span><i>+</i></b><span>Projects supported</span></div>
+    <div><b><span data-n="38" style="display:inline;margin:0;font:inherit;color:inherit">38</span></b><span>Current partner organisations</span></div>
+    <div><b>2008</b><span>Giving since</span></div>
+  </div>
+</div>
+
+<section id="themes">
+  <div class="wrap">
+    <p class="kicker reveal">Our three key themes</p>
+    <h2 class="serif reveal">Where the Foundation's giving goes.</h2>
+    <div class="cards">
+      <a class="card reveal" href="#"><img src="img/artprize.jpg" alt=""><div><small>Theme one</small><h3>Arts</h3><p>We champion a robust arts sector, increase accessibility to the arts, and create career pathways for artists.</p></div></a>
+      <a class="card reveal" href="#" style="transition-delay:.12s"><img src="img/wardill.jpg" alt=""><div><small>Theme two</small><h3>Health</h3><p>We promote the exploration and advancement of health innovations.</p></div></a>
+      <a class="card reveal" href="#" style="transition-delay:.24s"><img src="img/literacy.jpg" alt=""><div><small>Theme three</small><h3>Young People</h3><p>We support programs that promote well-being, resilience, and the opportunity for young people to thrive.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="grants" id="grants">
+  <div class="wrap split">
+    <div class="collage reveal"><img src="img/popeye.jpg" alt=""><img src="img/booklaunch.jpg" alt=""></div>
+    <div class="reveal">
+      <p class="kicker">Grant funding</p>
+      <h2 class="serif">Long-term partnerships, built on trust.</h2>
+      <p class="sub">The Foundation takes a strategic, trust-based approach to grantmaking, building long-term partnerships to create meaningful change and strengthen community organisations and services in South Australia.</p>
+      <ul class="steps">
+        <li><b>1</b><span>See how our grant funding works and what we look for.</span></li>
+        <li><b>2</b><span>Explore the Grant Showcase to see the partners and projects we back.</span></li>
+        <li><b>3</b><span>Get in touch with the Foundation team.</span></li>
+      </ul>
+      <a class="btn btn-dark" href="#">Grant funding</a>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <p class="kicker reveal">Latest news</p>
+    <h2 class="serif reveal">News &amp; publications.</h2>
+    <div class="news">
+      <article class="post reveal"><img src="img/helpmann.jpg" alt=""><div><time>December 1, 2026</time><h3>2026 Helpmann Fellows Announced</h3><a href="#">Read more</a></div></article>
+      <article class="post reveal" style="transition-delay:.12s"><img src="img/ausart.jpg" alt=""><div><time>October 22, 2026</time><h3>Make Art Happen: Supporting AusArt Day</h3><a href="#">Read more</a></div></article>
+      <article class="post reveal" style="transition-delay:.24s"><img src="img/scam.jpg" alt=""><div><time>October 6, 2026</time><h3>Scam Alert: a reminder for grant-seeking organisations</h3><a href="#">Read more</a></div></article>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Foundation news, a few times a year.</h4>
+        <form class="sub-form" onsubmit="return false"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn btn-blue" type="button">Subscribe</button></form>
+      </div>
+      <div class="ack"><b>ACKNOWLEDGEMENT OF COUNTRY</b>We acknowledge the Traditional Owners of the land where we work and live. We pay our respects to Elders past, present and emerging. We celebrate the stories, culture and traditions of Aboriginal and Torres Strait Islander Elders of all communities who also work and live on this land.</div>
+    </div>
+    <div class="legal"><span>© 2026 James &amp; Diana Ramsay Foundation</span><span>Follow us on LinkedIn</span></div>
+  </div>
+</footer>
+
+<div class="concept-tag"><b>Concept</b> · design idea by Essetech, not the live site</div>
+
+<script>
+(function(){
+  var shot=/[?&]shot=1/.test(location.search); if(shot) document.documentElement.classList.add('shot');
+  var slides=[].slice.call(document.querySelectorAll('.slide')), tabs=[].slice.call(document.querySelectorAll('.themes-tab span')), i=0;
+  var start=+((location.search.match(/[?&]slide=(\d)/)||[])[1]||0);
+  function show(n){i=n%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k===i)});tabs.forEach(function(s,k){s.classList.toggle('on',k===i)});}
+  show(start);
+  if(!shot&&!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function(){show(i+1)},5200);
+  if(!('IntersectionObserver' in window)||shot){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+  var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;co.unobserve(en.target);var el=en.target,n=+el.dataset.n,t0=null;(function tick(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1500);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(performance.now())})},{threshold:.6});
+  document.querySelectorAll('[data-n]').forEach(function(e){co.observe(e)});
+})();
+</script>
+</body>
+</html>
