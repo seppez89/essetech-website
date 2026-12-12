@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Tender reader demo for Harrold &amp; Kite · essetech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A working demo of an AI tender reader, prepared by essetech for Harrold & Kite. Runs on a made-up tender pack.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script defer src="/site.js"></script>
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#fff; --cell:#f2f4f8; --line:#dbe1ec;
+  --ink:#111a33; --ink-2:#47516c; --ink-3:#68728f;
+  --accent:#E84425; --accent-ink:#c3361b; --accent-soft:rgba(232,68,37,.08); --accent-line:rgba(232,68,37,.42);
+  --blue:#4E6AAF; --blue-ink:#3d5796; --blue-soft:rgba(78,106,175,.10); --blue-line:rgba(78,106,175,.40);
+  --good:#0b7a4d; --good-soft:rgba(11,122,77,.08); --good-line:rgba(11,122,77,.35);
+  --amber:#9a6400; --amber-soft:rgba(154,100,0,.09); --amber-line:rgba(154,100,0,.35);
+  --shadow:0 1px 2px rgba(17,26,51,.05),0 10px 28px rgba(17,26,51,.07);
+  --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 520px at 92% -6%,rgba(232,68,37,.09),transparent 62%),radial-gradient(760px 560px at -14% 12%,rgba(78,106,175,.11),transparent 60%),var(--bg);background-repeat:no-repeat}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,60px)}
+h2{font-size:clamp(26px,3.3vw,40px)}
+h3{font-size:18px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+a{color:var(--blue-ink)}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.muted{color:var(--ink-2)}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img.mark{height:34px;width:auto}
+.logo img.word{height:20px;width:auto}
+.tag{font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.tag b{color:var(--ink)}
+
+/* hero */
+.hero{padding:44px 0 34px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:19px;color:var(--ink-2);margin-top:20px;max-width:640px}
+.note{margin-top:22px;font-size:14px;color:var(--ink-2);background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:12px 14px;max-width:640px}
+.note b{color:var(--amber)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.facts dl{margin:0;display:grid;gap:14px}
+.facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.facts dd{margin:2px 0 0;font-weight:600}
+
+/* demo shell */
+.demo{margin:20px 0 70px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f5f7fb)}
+.demo-head .t{font-family:var(--display);font-weight:700;font-size:17px}
+.demo-head .s{font-size:13px;color:var(--ink-3)}
+.btn{appearance:none;border:0;cursor:pointer;font:700 15px/1 var(--body);border-radius:12px;padding:13px 18px;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(232,68,37,.28);transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(232,68,37,.32)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 12px;font-size:13px;border-radius:10px}
+.demo-body{display:grid;grid-template-columns:330px 1fr;min-height:620px}
+.pack{border-right:1px solid var(--line);padding:18px;background:var(--cell)}
+.pack h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-family:var(--body);font-weight:700;margin-bottom:12px}
+.doc{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 64px 10px 12px;margin-bottom:8px;position:relative;overflow:hidden}
+.doc .ic{width:34px;height:40px;border-radius:6px;background:var(--blue-soft);border:1px solid var(--blue-line);display:grid;place-items:center;font:700 10px var(--mono);color:var(--blue-ink)}
+.doc .nm{font-size:14px;font-weight:600;line-height:1.3}
+.doc .mt{font-size:12px;color:var(--ink-3)}
+.doc .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .5s linear}
+.doc.done .bar{background:var(--good);width:100%}
+.doc .st{position:absolute;right:10px;top:10px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.doc.done .st{color:var(--good)}
+.doc.reading{border-color:var(--accent-line)}
+.doc.reading .st{color:var(--accent-ink)}
+.log{margin-top:14px;font:12px/1.55 var(--mono);color:var(--ink-2);background:#0f1730;color:#b9c4e4;border-radius:12px;padding:12px;height:170px;overflow:hidden;position:relative}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .k{color:#ff9a7a}
+.log .g{color:#6fe0a8}
+
+.out{padding:18px 22px 24px;min-width:0}
+.idle{height:100%;display:grid;place-items:center;text-align:center;color:var(--ink-2);padding:40px 10px}
+.idle .big{font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.idle .btn{margin-top:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font:600 13px var(--body);color:var(--ink-2);cursor:pointer}
+.tab .n{display:inline-block;min-width:20px;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--cell);font-size:11px;color:var(--ink-3)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.18);color:#fff}
+.panel{display:none;animation:fade .35s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--cell);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.kpi .v{font-family:var(--display);font-weight:700;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .v.r{color:var(--accent-ink)}
+.para{color:var(--ink-2);margin-bottom:14px}
+.para b{color:var(--ink)}
+
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+.item-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.item h4{margin:0;font:700 15px/1.35 var(--body)}
+.item p{font-size:14px;color:var(--ink-2);margin-top:6px}
+.item p b{color:var(--ink)}
+.pill{flex:none;font:700 11px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-radius:999px;border:1px solid}
+.pill.high{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent-line)}
+.pill.med{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+.pill.low,.pill.in{color:var(--good);background:var(--good-soft);border-color:var(--good-line)}
+.pill.out{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent-line)}
+.pill.ps{color:var(--blue-ink);background:var(--blue-soft);border-color:var(--blue-line)}
+.src{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font:600 12px var(--mono);color:var(--blue-ink);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:8px;padding:4px 8px;cursor:pointer}
+.src:hover{background:rgba(78,106,175,.18)}
+.qual{margin-top:8px;font-size:13px;background:var(--good-soft);border:1px solid var(--good-line);border-radius:10px;padding:8px 10px;color:var(--ink)}
+.qual b{color:var(--good)}
+
+table.dates{width:100%;border-collapse:collapse;font-size:14px}
+table.dates th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.dates td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.dates td.d{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.dates tr.flag td{background:var(--accent-soft)}
+
+.rfi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.rfi .no{font:700 12px var(--mono);color:var(--ink-3)}
+.rfi textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font:14px/1.5 var(--body);color:var(--ink);resize:vertical;min-height:74px;background:var(--cell)}
+.rfi textarea:focus{outline:2px solid var(--blue-line);background:#fff}
+.rfi .acts{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.rfi.ok{border-color:var(--good-line);background:var(--good-soft)}
+.rfi .okmsg{font-size:12px;font-weight:700;color:var(--good);display:none}
+.rfi.ok .okmsg{display:inline}
+.rfi-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--good)}
+.check span b{display:block;color:var(--ink)}
+.check span{color:var(--ink-2)}
+.check.done span b{text-decoration:line-through;color:var(--ink-3)}
+.prog{height:8px;background:var(--cell);border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+
+.ask{display:flex;gap:8px;margin-bottom:10px}
+.ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15px var(--body);color:var(--ink);background:var(--cell)}
+.ask input:focus{outline:2px solid var(--blue-line);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{appearance:none;border:1px dashed var(--blue-line);background:var(--blue-soft);color:var(--blue-ink);border-radius:999px;padding:7px 11px;font:600 13px var(--body);cursor:pointer}
+.answer{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--cell)}
+.answer .q{font-weight:700;margin-bottom:6px}
+.answer .a{color:var(--ink-2);font-size:15px}
+.typing::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--accent)}
+@keyframes blink{50%{opacity:0}}
+
+/* source drawer */
+.drawer{position:fixed;inset:auto 18px 18px auto;width:min(440px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(17,26,51,.25);padding:16px 18px;z-index:50;transform:translateY(20px);opacity:0;pointer-events:none;transition:.22s}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer .h{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 13px var(--mono);color:var(--blue-ink)}
+.drawer .x{appearance:none;border:0;background:var(--cell);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
+.drawer blockquote{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--cell);border-radius:0 10px 10px 0;font:14px/1.55 Georgia,'Times New Roman',serif;color:var(--ink)}
+.drawer mark{background:rgba(232,68,37,.18);color:inherit;padding:0 2px;border-radius:3px}
+.drawer .f{margin-top:8px;font-size:12px;color:var(--ink-3)}
+
+/* sections */
+section.band{padding:64px 0;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card .num{font:700 13px var(--mono);color:var(--accent-ink)}
+.card h3{margin:10px 0 8px}
+.card p{font-size:15px;color:var(--ink-2)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px var(--body);margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step p{font-size:14px;color:var(--ink-2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tools span{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.cta{background:#111a33;color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;margin:10px 0 60px}
+.cta h2{color:#fff}
+.cta p{color:#b9c4e4;margin-top:12px}
+.cta .btns{display:flex;flex-direction:column;gap:10px}
+.cta a.btn{text-decoration:none;text-align:center}
+.cta a.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:26px}
+  .demo-body{grid-template-columns:minmax(0,1fr)}
+  .pack{border-right:0;border-bottom:1px solid var(--line)}
+  .pack .docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pack .doc{margin:0}
+  .log{height:120px}
+  .grid3,.flow{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr;padding:30px}
+}
+@media (max-width:620px){
+  .topbar .tag{display:none}
+  .pack .docs{grid-template-columns:minmax(0,1fr)}
+  .doc{padding-top:8px;padding-bottom:8px}
+  .sum-grid{grid-template-columns:1fr 1fr}
+  .grid3,.flow{grid-template-columns:1fr}
+  .out{padding:16px}
+  .demo-head{flex-direction:column;align-items:flex-start}
+  table.dates{font-size:13px}
+  table.dates td.d{white-space:normal}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tab{flex:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <a class="logo" href="https://www.essetech.com.au/" aria-label="essetech home">
+    <img class="mark" src="/essetech-mark.png" alt="">
+    <img class="word" src="/essetech-wordmark.png" alt="essetech">
+  </a>
+  <p class="tag">Working demo for <b>Harrold &amp; Kite</b></p>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">Tender reader · working demo</p>
+    <h1 style="margin-top:14px">The whole tender pack, read before your estimator <em>opens CostX.</em></h1>
+    <p class="lede">It reads every document in the pack and pulls out the scope, exclusions, key dates and risky clauses. Then it drafts the RFI list. Every finding links back to the page it came from, so your estimator checks it rather than taking it on trust.</p>
+    <p class="note"><b>Made-up tender.</b> This demo runs on a sample pack we wrote for a fictional school project. No Harrold &amp; Kite documents were used, and nothing you type here is sent anywhere.</p>
+  </div>
+  <div class="facts">
+    <dl>
+      <div><dt>Sample project</dt><dd>Kestrel Lane College, Stage 2 Learning Hub (fictional)</dd></div>
+      <div><dt>Work</dt><dd>New two-storey teaching block, refurbishment of a 1920s heritage building, external works</dd></div>
+      <div><dt>Contract</dt><dd>AS 4000–1997 with special conditions</dd></div>
+      <div><dt>Tender pack</dt><dd>7 documents, 412 pages</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="demo" id="demo">
+  <div class="demo-head">
+    <div>
+      <div class="t">Tender pack: Kestrel Lane College, Stage 2</div>
+      <div class="s">Press Read the tender. Click any blue source tag to see the exact wording.</div>
+    </div>
+    <button class="btn" id="runTop">Read the tender</button>
+  </div>
+  <div class="demo-body">
+    <aside class="pack">
+      <h3>Documents</h3>
+      <div class="docs" id="docs"></div>
+      <div class="log" id="log" aria-live="polite"><div>Waiting for a tender pack…</div></div>
+    </aside>
+    <div class="out" id="out">
+      <div class="idle" id="idle">
+        <div>
+          <div class="big">7 documents. 412 pages. One addendum.</div>
+          <p>An estimator would spend most of a day getting through this before pricing a single line.</p>
+          <button class="btn" id="runIdle">Read the tender</button>
+        </div>
+      </div>
+      <div id="results" hidden>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="panels"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <p class="eyebrow">What it means for the estimating team</p>
+  <h2 style="margin-top:12px;max-width:820px">Your estimators make the calls. It does the first read.</h2>
+  <div class="grid3">
+    <div class="card"><div class="num">01</div><h3>Nothing missed in the addenda</h3><p>Addenda that change dates or scope are checked against the original documents, and any mismatch is flagged. In the demo, Addendum 01 brings completion forward and nothing else in the pack was updated to match.</p></div>
+    <div class="card"><div class="num">02</div><h3>Risk you can price</h3><p>Onerous special conditions are written up in plain English, each with a suggested qualification for your tender letter. You decide whether to price the risk, qualify it or walk away.</p></div>
+    <div class="card"><div class="num">03</div><h3>RFIs out on day one</h3><p>Draft RFIs are ready to edit and send well before the RFI cut-off, so answers come back while there's still time to price them.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <p class="eyebrow">How it would run at Harrold &amp; Kite</p>
+  <h2 style="margin-top:12px;max-width:820px">Inside your own Microsoft 365, with the governance your ad talks about.</h2>
+  <div class="flow">
+    <div class="step"><b>Drop the pack in</b><p>Download the tender from EstimateOne into a SharePoint tender folder, the way you do now.</p></div>
+    <div class="step"><b>It reads the pack</b><p>The reader works through every PDF, spec and addendum in that folder. The documents stay in your tenant.</p></div>
+    <div class="step"><b>The estimator checks it</b><p>A tender summary in Word and an RFI register in Excel, with every line linked to its source page.</p></div>
+    <div class="step"><b>Price as normal</b><p>Take-offs stay in CostX and markups in Bluebeam. This saves the reading, not the judgement.</p></div>
+  </div>
+  <div class="tools"><span>Microsoft 365 &amp; SharePoint</span><span>Works alongside CostX</span><span>Bluebeam</span><span>EstimateOne downloads</span><span>No training on your documents</span><span>Estimator signs off every output</span></div>
+</section>
+
+<div class="cta">
+  <div>
+    <h2>Try it on one of your past tenders.</h2>
+    <p>Pick a tender you've already priced. We run the reader over it and put the output next to your estimator's own notes, so you can judge it on your own work. Twenty minutes to walk through it first.</p>
+  </div>
+  <div class="btns">
+    <a class="btn" href="mailto:jonathon@essetech.com.au?subject=Tender%20reader%20demo">Email Jonathon</a>
+    <a class="btn ghost" href="tel:0404311791">Call 0404 311 791</a>
+  </div>
+</div>
+
+<footer>Prepared by essetech for Harrold &amp; Kite, December 2026. The tender, school, people and figures in this demo are fictional. <a href="/privacy.html">Privacy</a></footer>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Source">
+  <div class="h"><span id="drawerRef"></span><button class="x" id="drawerX" aria-label="Close">×</button></div>
+  <blockquote id="drawerText"></blockquote>
+  <div class="f">Exact wording from the sample tender pack.</div>
+</div>
+
+<script>
+const DOCS=[
+ {id:'ITT',nm:'01 Invitation to Tender',pg:18,ty:'PDF'},
+ {id:'SC',nm:'02 AS 4000 Special Conditions',pg:46,ty:'PDF'},
+ {id:'PRE',nm:'03 Preliminaries',pg:38,ty:'PDF'},
+ {id:'SPEC',nm:'04 Architectural Specification',pg:164,ty:'PDF'},
+ {id:'DWG',nm:'05 Drawing Register (Rev C)',pg:6,ty:'XLS'},
+ {id:'HAZ',nm:'06 Hazardous Materials Survey',pg:52,ty:'PDF'},
+ {id:'ADD',nm:'07 Addendum 01',pg:4,ty:'PDF'}
+];
+const SRC={
+ 'SC 23.1':{t:'Special Conditions, cl. 23.1 (p. 14)',q:'Liquidated damages shall be <mark>$4,500 per calendar day</mark> for Separable Portion 1 and $2,500 per calendar day for Separable Portion 2. <mark>The total liquidated damages payable shall not be limited.</mark>'},
+ 'SC 25.1':{t:'Special Conditions, cl. 25.1 (p. 17)',q:'The Contractor warrants that it has examined the Site and all information made available by the Principal and <mark>shall bear the risk of all latent conditions</mark>, whether or not such conditions could reasonably have been anticipated.'},
+ 'SC 34.2':{t:'Special Conditions, cl. 34.2 (p. 24)',q:'A claim for an extension of time must be given in writing <mark>within 5 business days</mark> of the Contractor becoming aware of the cause of delay, failing which <mark>the Contractor shall have no entitlement</mark> to an extension of time.'},
+ 'SC 5.2':{t:'Special Conditions, cl. 5.2 (p. 6)',q:'Security shall be provided in the form of an unconditional undertaking for <mark>5% of the Contract Sum</mark>, reducing to 2.5% at Practical Completion.'},
+ 'SC 35.6':{t:'Special Conditions, cl. 35.6 (p. 29)',q:'The Defects Liability Period shall be <mark>24 months</mark> from the Date of Practical Completion of each Separable Portion.'},
+ 'SC 11':{t:'Special Conditions, cl. 11 (p. 9)',q:'<mark>The Contract Sum shall not be adjusted for rise and fall</mark> in the cost of labour, materials or any other cost.'},
+ 'SC 37.2':{t:'Special Conditions, cl. 37.2 (p. 31)',q:'Payment claims shall be submitted on the 25th day of each month. The Principal shall pay the amount certified <mark>within 25 business days</mark> of receipt of a payment claim.'},
+ 'PRE 3.4':{t:'Preliminaries, s. 3.4 (p. 11)',q:'Noisy works (above 75 dB(A) at the boundary of the operating school) <mark>shall not be carried out between 8:30 am and 3:30 pm on school days</mark>. Allow for noisy works outside these hours and during school holidays.'},
+ 'PRE 3.7':{t:'Preliminaries, s. 3.7 (p. 13)',q:'All personnel attending Site shall hold a <mark>current Working with Children Check</mark>. The Contractor shall maintain a register of checks available for inspection by the Principal.'},
+ 'PRE 4.1':{t:'Preliminaries, s. 4.1 (p. 16)',q:'Construction access shall be <mark>via the Kestrel Lane gate only</mark>. Deliveries shall not occur between 8:00–9:00 am and 2:45–3:45 pm on school days.'},
+ 'SPEC 0210':{t:'Architectural Specification, 0210 Demolition (p. 22)',q:'<mark>Allow for the removal and disposal of all hazardous materials</mark> encountered within the works, including those not identified in the hazardous materials survey.'},
+ 'SPEC 0451':{t:'Architectural Specification, 0451 Heritage Masonry (p. 88)',q:'Repointing to the Wakefield Building façade shall match the original lime mortar. <mark>Methodology to be approved by the heritage consultant</mark> prior to commencement. Allow a provisional sum of $60,000.'},
+ 'SPEC 0110':{t:'Architectural Specification, 0110 General (p. 4)',q:'Drawings referenced in this specification are the <mark>Revision B</mark> set dated 14 August 2026.'},
+ 'DWG':{t:'Drawing Register, sheet 1',q:'A-100 to A-412: current revision <mark>Rev C</mark>, issued 2 October 2026 (for tender).'},
+ 'HAZ 6.3':{t:'Hazardous Materials Survey, s. 6.3 (p. 31)',q:'Bonded asbestos sheeting confirmed in the <mark>ceiling space of Block B, rooms B04–B11</mark>. Access to the remaining ceiling space was not possible at the time of inspection; <mark>further asbestos-containing material may be present.</mark>'},
+ 'ADD 2':{t:'Addendum 01, item 2 (p. 1)',q:'The Date for Practical Completion of Separable Portion 1 is <mark>amended from 28 January 2028 to 14 December 2027</mark>. All other requirements remain unchanged.'},
+ 'ITT 4':{t:'Invitation to Tender, s. 4 (p. 3)',q:'A <mark>mandatory site inspection</mark> will be held at 10:00 am on 15 January 2027. Tenders from contractors who do not attend will not be considered.'},
+ 'ITT 6':{t:'Invitation to Tender, s. 6 (p. 4)',q:'Tenders close at <mark>2:00 pm (ACDT) on 5 February 2027</mark>. Questions must be received <mark>no later than 27 January 2027</mark>. Tenders shall remain valid for 90 days.'},
+ 'ITT 9':{t:'Invitation to Tender, s. 9 (p. 6)',q:'Tenderers shall submit a <mark>staging and methodology statement</mark> demonstrating how the works will be delivered while the school remains operational.'},
+ 'PRE 2.2':{t:'Preliminaries, s. 2.2 (p. 7)',q:'Separable Portion 1: Learning Hub (new building). Separable Portion 2: Wakefield Building refurbishment and external works. <mark>SP2 shall not commence until SP1 has reached Practical Completion.</mark>'}
+};
+function s(ref){return `<button class="src" data-src="${ref}">↗ ${SRC[ref].t.split(' (')[0].replace('Special Conditions','SC').replace('Architectural Specification','Spec').replace('Preliminaries','Prelims').replace('Invitation to Tender','ITT').replace('Hazardous Materials Survey','Hazmat').replace('Drawing Register','Drawings')}</button>`}
+
+const SCOPE=[
+ ['in','New two-storey Learning Hub (SP1)','Structure, envelope, fit-out, services and FF&E install (FF&E supplied by Principal).','PRE 2.2'],
+ ['in','Wakefield Building refurbishment (SP2)','Internal refurbishment, heritage façade repointing and joinery restoration.','SPEC 0451'],
+ ['ps','Heritage repointing: provisional sum $60,000','Method needs the heritage consultant\'s approval first. Lime mortar specialists have long lead times.','SPEC 0451'],
+ ['in','Removal of ALL hazardous materials, including any not identified','The spec puts unknown hazmat on you. The survey says parts of the ceiling space weren\'t inspected.','SPEC 0210'],
+ ['out','FF&E supply','Supplied by the Principal. Install only. Confirm who receives and stores it.','PRE 2.2'],
+ ['in','Staging and methodology statement','Mandatory with the tender. Must show how the school keeps operating.','ITT 9']
+];
+const DATES=[
+ ['15 Jan 2027','Mandatory site inspection, 10:00 am','Miss it and the tender is not considered.','ITT 4',true],
+ ['27 Jan 2027','Last day for questions (RFIs)','Send the draft RFIs in week one to leave time for answers.','ITT 6',true],
+ ['5 Feb 2027','Tender closes, 2:00 pm ACDT','Validity 90 days, to 6 May 2027.','ITT 6',false],
+ ['14 Dec 2027','Practical Completion, SP1 (per Addendum 01)','Was 28 Jan 2028. Six weeks earlier, and it now falls before the summer holidays.','ADD 2',true],
+ ['—','SP2 start','Can\'t start until SP1 reaches PC, so the earlier date compresses SP1 only.','PRE 2.2',false]
+];
+const RISKS=[
+ ['high','Latent conditions sit entirely with the contractor','You carry the cost of anything unexpected in the ground or in the building, even if nobody could have foreseen it. That\'s a 1920s building and the survey is incomplete.','SC 25.1','Exclude latent conditions not identified in the tender documents, or price a stated allowance.'],
+ ['high','Hazmat: "all materials, including those not identified"','The survey couldn\'t access all of the Block B ceiling space. The spec makes anything found later your cost.','SPEC 0210','Limit your price to the materials in the survey (Block B, B04–B11). Anything further priced as a variation.'],
+ ['high','Uncapped liquidated damages, $4,500 a day on SP1','There\'s no cap on total LDs. Combined with the earlier completion date in Addendum 01, this is the biggest number in the pack.','SC 23.1','Ask for a cap of 10% of the contract sum.'],
+ ['med','5-business-day time bar on extension of time claims','Miss the 5-day notice and the EOT is lost, even for delays the client caused.','SC 34.2','Ask for 10 business days, and make sure site managers know the rule.'],
+ ['med','No rise and fall','Fixed price until about the end of 2027 on a job that hasn\'t started yet.','SC 11','Price escalation in, or qualify steel and services equipment.'],
+ ['med','Noisy works only outside school hours','Above 75 dB(A), no work between 8:30 and 3:30 on school days. That means demolition and concrete cutting at night or in the holidays.','PRE 3.4','Price the after-hours premium and plan the holidays into the programme.'],
+ ['low','24-month defects liability period','Longer than the usual 12 months, and security is held at 2.5% through it.','SC 35.6','Note it in the tender letter. Factor in the cost of the bank guarantee.'],
+ ['low','Working with Children Check for every person on site','Subbies and delivery drivers included. Allow for admin and induction time.','PRE 3.7','No qualification needed; build it into prelims.']
+];
+const RFIS=[
+ ['Completion date','Addendum 01 brings Practical Completion of Separable Portion 1 forward from 28 January 2028 to 14 December 2027, but the Preliminaries, the staging requirements and the liquidated damages rate are unchanged. Please confirm whether the Principal expects tenderers to price acceleration to meet the new date, and whether the tender period will be extended.','ADD 2'],
+ ['Drawing revisions','Specification section 0110 refers to the Revision B drawings dated 14 August 2026, while the Drawing Register issues Revision C (2 October 2026) for tender. Please confirm that Revision C governs where the two differ.','SPEC 0110'],
+ ['Hazardous materials','The Hazardous Materials Survey notes that parts of the Block B ceiling space could not be accessed. Please advise whether a further survey will be completed before award, or confirm that unidentified hazardous materials may be treated as a variation.','HAZ 6.3'],
+ ['Latent conditions','Special condition 25.1 places all latent condition risk on the Contractor. Please provide any geotechnical report or structural assessment of the Wakefield Building held by the Principal.','SC 25.1'],
+ ['Site access','Construction access is via the Kestrel Lane gate only. Please confirm the gate width and the turning area available for concrete trucks and a mobile crane, and whether any temporary access from the oval is permitted.','PRE 4.1']
+];
+const CHECK=[
+ ['Book the mandatory site inspection (15 Jan, 10:00 am)','Who\'s going, and bring a WWCC'],
+ ['Send RFIs 1–5 to the Principal\'s contact','Before 27 Jan; ideally this week'],
+ ['Get a hazmat removalist price for Block B, B04–B11','Price only the surveyed scope'],
+ ['Heritage masonry sub: lime mortar repointing quote','Check lead time against the SP2 start'],
+ ['Price after-hours and school-holiday premiums','Demolition, slab cutting, noisy services work'],
+ ['Programme check: can SP1 hit 14 Dec 2027?','Acceleration cost vs LD exposure'],
+ ['Draft the tender letter qualifications','From the Risky clauses tab'],
+ ['Staging and methodology statement','Mandatory with the submission']
+];
+const QA=[
+ [/latent|ground|unforeseen/i,'Who carries latent conditions?','The contractor does, all of it. Special condition 25.1 says you bear the risk of all latent conditions "whether or not such conditions could reasonably have been anticipated". On a 1920s heritage building with an incomplete hazmat survey, that\'s worth qualifying.','SC 25.1'],
+ [/liquidated|\bld|damages|cap/i,'Is there a cap on liquidated damages?','No. LDs are $4,500 a day for SP1 and $2,500 a day for SP2, and clause 23.1 says the total "shall not be limited". Addendum 01 also brought SP1 completion forward six weeks.','SC 23.1'],
+ [/hours|noise|noisy|night|school day/i,'What working hours apply?','Noisy work (above 75 dB(A) at the school boundary) can\'t happen between 8:30 am and 3:30 pm on school days. Deliveries are also banned 8:00–9:00 am and 2:45–3:45 pm. Plan noisy work for after hours and school holidays.','PRE 3.4'],
+ [/pay|payment|claim/i,'When do we get paid?','Claims go in on the 25th of each month and the Principal pays within 25 business days of receiving the claim.','SC 37.2'],
+ [/security|guarantee|retention|bank/i,'What security do they want?','An unconditional undertaking for 5% of the contract sum, dropping to 2.5% at Practical Completion and held through the 24-month defects period.','SC 5.2'],
+ [/eot|extension|delay|time bar/i,'How long do we have to claim an extension of time?','5 business days from when you become aware of the delay. Miss it and there\'s no entitlement at all.','SC 34.2'],
+ [/access|gate|crane|deliver/i,'How do we get onto site?','Only through the Kestrel Lane gate, with no deliveries at school drop-off and pick-up times. Gate width and crane access aren\'t stated, so that\'s RFI 5.','PRE 4.1'],
+ [/asbestos|hazmat|hazard/i,'Where is the asbestos?','Bonded asbestos sheeting is confirmed in the Block B ceiling space, rooms B04–B11. The rest of that ceiling space wasn\'t inspected, and the spec makes anything found later your cost.','HAZ 6.3']
+];
+
+const $=q=>document.querySelector(q);
+const docsEl=$('#docs'),logEl=$('#log');
+docsEl.innerHTML=DOCS.map(d=>`<div class="doc" id="d-${d.id}"><div class="ic">${d.ty}</div><div><div class="nm">${d.nm}</div><div class="mt">${d.pg} pages</div></div><span class="st">Queued</span><i class="bar"></i></div>`).join('');
+
+const LOGS={
+ ITT:['Tender closes 5 Feb 2027, 2:00 pm','<span class="k">Mandatory</span> site inspection 15 Jan','Methodology statement required'],
+ SC:['<span class="k">LDs</span> $4,500/day SP1, uncapped','<span class="k">Latent conditions</span> on contractor','EOT time bar: 5 business days','Security 5% → 2.5%, DLP 24 months'],
+ PRE:['2 separable portions, SP2 after SP1','Noisy works outside 8:30–3:30','WWCC required for all personnel'],
+ SPEC:['Heritage repointing, PS $60,000','<span class="k">"All hazardous materials"</span> clause','Refers to drawings Rev B'],
+ DWG:['A-100 to A-412 at <span class="k">Rev C</span>','<span class="k">Mismatch</span> with spec (Rev B)'],
+ HAZ:['Asbestos: Block B ceiling, B04–B11','<span class="k">Areas not inspected</span>'],
+ ADD:['<span class="k">PC for SP1 moved</span> 28 Jan 2028 → 14 Dec 2027','Prelims and LDs not updated']
+};
+function log(h){const d=document.createElement('div');d.innerHTML=h;logEl.appendChild(d);while(logEl.children.length>9)logEl.firstChild.remove()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let ran=false;
+async function run(){
+ if(ran)return;ran=true;
+ document.querySelectorAll('#runTop,#runIdle').forEach(b=>{b.disabled=true;b.textContent='Reading…'});
+ logEl.innerHTML='';log('Opening tender pack: 7 files, 412 pages');
+ const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ for(const d of DOCS){
+  const el=$('#d-'+d.id),bar=el.querySelector('.bar'),st=el.querySelector('.st');
+  el.classList.add('reading');st.textContent='Reading';
+  const ms=fast?60:Math.min(1300,300+d.pg*6);
+  bar.style.transitionDuration=ms+'ms';requestAnimationFrame(()=>bar.style.width='100%');
+  log(`<span class="g">▸</span> ${d.nm}`);
+  for(const l of LOGS[d.id]){await wait(ms/LOGS[d.id].length);log('&nbsp;&nbsp;'+l)}
+  el.classList.remove('reading');el.classList.add('done');st.textContent='✓ Read';
+ }
+ log('<span class="g">Cross-checking addenda against the pack…</span>');await wait(fast?50:700);
+ log('<span class="g">Done: 8 risks, 5 RFIs, 2 conflicts</span>');
+ document.querySelectorAll('#runTop').forEach(b=>{b.textContent='Read ✓'});
+ render();
+}
+
+function render(){
+ $('#idle').hidden=true;$('#results').hidden=false;
+ const T=[['sum','Summary',''],['scope','Scope',SCOPE.length],['dates','Key dates',DATES.length],['risk','Risky clauses',RISKS.length],['rfi','RFI drafts',RFIS.length],['check','Estimator checklist',CHECK.length],['ask','Ask the tender','']];
+ $('#tabs').innerHTML=T.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i==0}" data-p="${t[0]}">${t[1]}${t[2]!==''?`<span class="n">${t[2]}</span>`:''}</button>`).join('');
+ const P={};
+ P.sum=`<div class="sum-grid">
+   <div class="kpi"><div class="l">Closes</div><div class="v">5 Feb 2027</div></div>
+   <div class="kpi"><div class="l">High risks</div><div class="v r">3</div></div>
+   <div class="kpi"><div class="l">Conflicts found</div><div class="v r">2</div></div>
+   <div class="kpi"><div class="l">LDs (SP1)</div><div class="v">$4,500/day</div></div></div>
+  <p class="para"><b>What it is:</b> a new two-storey Learning Hub, then a refurbishment of the 1920s Wakefield Building, at an operating school. Two separable portions under AS 4000 with heavily amended special conditions.</p>
+  <p class="para"><b>What stands out:</b> Addendum 01 brought SP1 completion forward six weeks to 14 Dec 2027, but nothing else in the pack was updated. LDs are uncapped. The contractor carries all latent conditions and every hazardous material, found or not, while the hazmat survey admits it couldn't see the whole Block B ceiling.</p>
+  <p class="para"><b>Before pricing:</b> attend the mandatory site inspection on 15 Jan, send RFIs 1–5 this week, and get the heritage masonry and hazmat subcontractors pricing early.</p>
+  <div class="item"><div class="item-top"><h4>Conflict 1: completion date changed, nothing else did</h4><span class="pill high">Conflict</span></div><p>Addendum 01 moves SP1 Practical Completion to 14 Dec 2027. The staging plan, noisy-work hours and LD rate still assume the old date.</p>${s('ADD 2')} ${s('PRE 2.2')}</div>
+  <div class="item"><div class="item-top"><h4>Conflict 2: the spec and the drawings are on different revisions</h4><span class="pill high">Conflict</span></div><p>The specification refers to Rev B drawings. The Drawing Register issues Rev C for tender.</p>${s('SPEC 0110')} ${s('DWG')}</div>`;
+ P.scope=SCOPE.map(x=>`<div class="item"><div class="item-top"><h4>${x[1]}</h4><span class="pill ${x[0]}">${{in:'In scope',out:'Excluded',ps:'Prov. sum'}[x[0]]}</span></div><p>${x[2]}</p>${s(x[3])}</div>`).join('');
+ P.dates=`<table class="dates"><thead><tr><th>Date</th><th>What</th><th>Source</th></tr></thead><tbody>${DATES.map(d=>`<tr class="${d[4]?'flag':''}"><td class="d">${d[0]}</td><td><b>${d[1]}</b><br><span class="muted" style="font-size:13px">${d[2]}</span></td><td>${s(d[3])}</td></tr>`).join('')}</tbody></table>`;
+ P.risk=RISKS.map(r=>`<div class="item"><div class="item-top"><h4>${r[1]}</h4><span class="pill ${r[0]}">${{high:'High',med:'Medium',low:'Low'}[r[0]]}</span></div><p>${r[2]}</p><div class="qual"><b>Suggested qualification:</b> ${r[4]}</div>${s(r[3])}</div>`).join('');
+ P.rfi=`<div class="rfi-bar"><p class="muted" style="font-size:14px">Edit any draft, tick it off, then copy the lot into an email or your RFI register.</p><button class="btn small ghost" id="copyAll">Copy all RFIs</button></div>`+RFIS.map((r,i)=>`<div class="rfi" id="rfi${i}"><div class="no">RFI ${String(i+1).padStart(2,'0')} · ${r[0]}</div><textarea aria-label="RFI ${i+1}">${r[1]}</textarea><div class="acts"><button class="btn small ghost" data-ok="${i}">Looks right</button>${s(r[2])}<span class="okmsg">✓ Checked</span></div></div>`).join('');
+ P.check=`<div class="prog"><i id="progBar"></i></div><p class="muted" style="font-size:13px;margin-bottom:4px" id="progTxt">0 of ${CHECK.length} done</p>`+CHECK.map((c,i)=>`<label class="check"><input type="checkbox" data-c="${i}"><span><b>${c[0]}</b>${c[1]}</span></label>`).join('');
+ P.ask=`<form class="ask" id="askForm"><input id="askIn" placeholder="Ask anything about this tender…" autocomplete="off"><button class="btn small">Ask</button></form><div class="chips">${QA.map((q,i)=>`<button class="chip" data-q="${i}">${q[1]}</button>`).join('')}</div><div id="answers"></div>`;
+ setTimeout(()=>{if(innerWidth<980)$('#results').scrollIntoView({behavior:'smooth',block:'start'})},150);
+ $('#panels').innerHTML=T.map((t,i)=>`<div class="panel${i==0?' on':''}" id="p-${t[0]}" role="tabpanel">${P[t[0]]}</div>`).join('');
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tab');
+ if(t){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));return}
+ const sb=e.target.closest('.src');
+ if(sb){const r=SRC[sb.dataset.src];$('#drawerRef').textContent=r.t;$('#drawerText').innerHTML=r.q;$('#drawer').classList.add('on');return}
+ if(e.target.closest('#drawerX')){$('#drawer').classList.remove('on');return}
+ const ok=e.target.closest('[data-ok]');
+ if(ok){$('#rfi'+ok.dataset.ok).classList.toggle('ok');return}
+ if(e.target.closest('#copyAll')){
+  const txt=[...document.querySelectorAll('.rfi')].map((r,i)=>`RFI ${i+1}: ${RFIS[i][0]}\n${r.querySelector('textarea').value}`).join('\n\n');
+  const b=e.target.closest('#copyAll');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Copy failed'});
+  setTimeout(()=>b.textContent='Copy all RFIs',2000);return}
+ const ch=e.target.closest('[data-q]');
+ if(ch){answer(QA[+ch.dataset.q]);return}
+ if(e.target.closest('#runTop,#runIdle')){run();if(innerWidth<980)$('#demo').scrollIntoView({behavior:'smooth'})}
+});
+document.addEventListener('change',e=>{
+ if(!e.target.matches('[data-c]'))return;
+ e.target.closest('.check').classList.toggle('done',e.target.checked);
+ const n=document.querySelectorAll('[data-c]:checked').length;
+ $('#progBar').style.width=(n/CHECK.length*100)+'%';$('#progTxt').textContent=`${n} of ${CHECK.length} done`;
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='askForm')return;e.preventDefault();
+ const v=$('#askIn').value.trim();if(!v)return;
+ const hit=QA.find(q=>q[0].test(v));
+ answer(hit?[hit[0],v,hit[2],hit[3]]:[null,v,'This demo only knows the sample pack\'s headline topics, so try one of the suggested questions. The live version answers any question about the tender, with the page reference.',null]);
+ $('#askIn').value='';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('on')});
+async function answer(q){
+ const box=document.createElement('div');box.className='answer';
+ box.innerHTML=`<div class="q"></div><div class="a typing"></div>`;
+ box.querySelector('.q').textContent=q[1];
+ $('#answers').prepend(box);
+ const a=box.querySelector('.a'),words=q[2].split(' ');
+ const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ for(let i=0;i<words.length;i++){a.textContent=words.slice(0,i+1).join(' ');if(!fast)await wait(28)}
+ a.classList.remove('typing');
+ if(q[3])a.insertAdjacentHTML('beforeend','<br>'+s(q[3]));
+}
+</script>
+</body>
+</html>
