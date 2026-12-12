@@ -31,7 +31,7 @@ h2{font-size:clamp(32px,4.2vw,52px);line-height:1.06;margin-top:14px}
 .gst{font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.hero-grid>*,.part>*,.duo>*,.quiet>*,.tour>*,.sheet>*,.why>*,.offer>*,.three>*,.extras>*,.wopts>*,.month>*,.ai>*,.pcs>*{min-width:0}
+.proof>*,.hero-grid>*,.part>*,.duo>*,.quiet>*,.tour>*,.sheet>*,.why>*,.offer>*,.three>*,.extras>*,.wopts>*,.month>*,.ai>*,.pcs>*{min-width:0}
 
 /* nav */
 .top{position:sticky;top:0;z-index:40;background:rgba(17,26,51,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -246,6 +246,14 @@ details p{margin:0;padding:0 20px 20px;font-size:15.5px}
 .handle svg{position:absolute;top:50%;left:50%;width:50px;height:50px;padding:12px;translate:-50% -50%;border-radius:50%;background:var(--fire);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 10px 26px -6px rgba(232,68,37,.7)}
 .ctag{position:absolute;bottom:16px;z-index:2;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(17,26,51,.8);color:#fff;backdrop-filter:blur(8px)}
 .ctag.l{left:16px}.ctag.r{right:16px;background:var(--fire)}
+.proof{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:clamp(48px,6vw,80px);background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.proof h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:12px 0 0}
+.proof p{font-size:16px;margin:12px 0 0}
+.proof ul{padding:0;margin:14px 0 0;list-style:none;font-size:15.5px;display:grid;gap:8px}
+.proof li::before{content:'·';color:var(--fire);font-weight:900;margin-right:8px}
+.compare.sm{border-radius:16px;box-shadow:0 30px 60px -40px rgba(17,26,51,.6)}
+.compare.sm .handle svg{width:40px;height:40px;padding:9px}
+.compare.sm .ctag{bottom:10px;font-size:11px;padding:5px 10px}.compare.sm .ctag.l{left:10px}.compare.sm .ctag.r{right:10px}
 .tour{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,80px)}
 .phones{display:flex;gap:22px;justify-content:center}
 .phones figure{margin:0;width:46%;max-width:230px;text-align:center}
@@ -381,7 +389,7 @@ footer a{color:#fff;text-decoration:none}
 @media(max-width:960px){
   .top nav{display:none}
   .hero-grid,.part,.duo,.quiet,.tour,.sheet{grid-template-columns:minmax(0,1fr)}
-  .three,.extras,.wopts,.month,.offer,.why,.pcs{grid-template-columns:minmax(0,1fr)}
+  .three,.extras,.wopts,.month,.offer,.why,.pcs,.proof{grid-template-columns:minmax(0,1fr)}
   .ai{grid-template-columns:1fr 1fr}
   .month::before,.month::after{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.month.in::after{width:3px;height:100%}.month::after{height:0;transition:height 3.2s}
   .wk{padding:0 0 8px 48px}.wk::before{top:0}
@@ -663,6 +671,26 @@ footer a{color:#fff;text-decoration:none}
       </div>
     </div>
 
+    <div class="proof reveal">
+      <div class="proof-txt">
+        <span class="kicker">Recent work</span>
+        <h3>We've just done this for the SA Amateur Soccer League.</h3>
+        <p>Same idea, different organisation: their own photos and words, given a fresh, modern home. Drag to compare.</p>
+        <ul>
+          <li>72 clubs, fixtures, news and podcasts in one place</li>
+          <li>Built for phones first</li>
+          <li>Their office updates it themselves, no web developer needed</li>
+        </ul>
+      </div>
+      <div class="compare sm" style="--pos:50%">
+        <img src="img/saasl-after.webp" alt="The rebuilt SA Amateur Soccer League homepage" width="1440" height="900" loading="lazy">
+        <div class="before"><img src="img/saasl-before.webp" alt="The SA Amateur Soccer League homepage before the rebuild" width="1440" height="900" loading="lazy"></div>
+        <span class="ctag l">Before</span><span class="ctag r">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the soccer league homepage before and after">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+
     <div class="wopts">
       <div class="wopt reveal"><h3>Website care</h3><div class="p">From $<span data-v="careBasic">99</span> <small>a month + GST</small></div><p>We look after the site you already have.</p><ul><li>Hosting, updates and security</li><li>Backups and monitoring</li><li>Content changes done for you</li><li>A short monthly report</li></ul></div>
       <div class="wopt reveal" style="transition-delay:.1s"><h3>Upgrade</h3><div class="p">Fixed quote <small>after a short review</small></div><p>Keep the site you have and lift the parts people see first.</p><ul><li>New homepage in the concept style</li><li>Faster, lighter pages</li><li>Your existing pages and news kept</li><li>Then a care plan to keep it fresh</li></ul></div>
@@ -936,13 +964,13 @@ footer a{color:#fff;text-decoration:none}
   else{var po=new IntersectionObserver(function(es){if(es[0].isIntersecting){po.disconnect();run();setInterval(run,11000)}},{threshold:.4});po.observe(panel)}
 
   /* before / after slider: one gentle sweep on first view, stops when touched */
-  var box=document.getElementById('compare'),range=box.querySelector('input'),moved=false;
+  [].forEach.call(document.querySelectorAll('.compare'),function(box){var range=box.querySelector('input'),moved=false;
   function setPos(v){box.style.setProperty('--pos',v+'%');range.value=v}
   range.addEventListener('input',function(){moved=true;setPos(range.value)});
   if(!reduce&&IO){var co=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;co.disconnect();
     var t0=null,keys=[[0,50],[1000,88],[2300,12],[3400,50]];
     function step(t){if(moved)return;if(!t0)t0=t;var e=t-t0;for(var i=1;i<keys.length;i++){if(e<=keys[i][0]){var a=keys[i-1],b=keys[i],k=(e-a[0])/(b[0]-a[0]);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setPos(Math.round((a[1]+(b[1]-a[1])*k)*10)/10);return requestAnimationFrame(step)}}setPos(50)}
-    setTimeout(function(){requestAnimationFrame(step)},450)},{threshold:.5});co.observe(box)}
+    setTimeout(function(){requestAnimationFrame(step)},450)},{threshold:.5});co.observe(box)}});
 
   /* selection + summary */
   var form=document.getElementById('form'),f=form.elements;
