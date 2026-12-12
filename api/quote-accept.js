@@ -23,7 +23,9 @@ const PROPOSALS = {
   'jdrf-k7m2x9': {
     client: 'JDR Foundation',
     url: ORIGIN + '/proposals/jdrf-k7m2x9/',
-    version: '1.1',
+    version: '1.2',
+    // Older versions still accepted, so a page left open before an update can still be signed.
+    acceptVersions: ['1.1', '1.2'],
     users: 3,
     managedPerUser: 149,
     adhocRate: 150,
@@ -227,7 +229,7 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { ok: false });
   }
   // The page and this function must agree on the prices being accepted.
-  if (b.version !== P.version) return send(res, 409, { ok: false, reason: 'version' });
+  if (!(P.acceptVersions || [P.version]).includes(b.version)) return send(res, 409, { ok: false, reason: 'version' });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -239,7 +241,7 @@ module.exports = async function handler(req, res) {
   const first = name.split(' ')[0];
   const day = new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Adelaide', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const time = new Date().toLocaleTimeString('en-AU', { timeZone: 'Australia/Adelaide', hour: 'numeric', minute: '2-digit' });
-  const accepted = q.managed ? `This quote and the Managed IT Services Agreement, version ${P.version}` : 'This quote and the ad hoc rates on the proposal page';
+  const accepted = q.managed ? `This quote and the Managed IT Services Agreement, version ${b.version}` : 'This quote and the ad hoc rates on the proposal page';
   const tiles = [
     q.monthly ? ['Each month', money(q.monthly), '+ GST a month', `${incGst(q.monthly)} including GST`] : ['Each month', '$0', 'No monthly fee', `${money(P.adhocRate)} an hour + GST, only when you call`],
     q.once ? ['One-off', money(q.once), '+ GST, once only', `${incGst(q.once)} including GST`] : ['One-off', '$0', 'Nothing to pay up front', 'No one-off jobs chosen'],

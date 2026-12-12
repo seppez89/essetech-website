@@ -31,7 +31,7 @@ h2{font-size:clamp(32px,4.2vw,52px);line-height:1.06;margin-top:14px}
 .gst{font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.proof>*,.hero-grid>*,.part>*,.duo>*,.quiet>*,.tour>*,.sheet>*,.why>*,.offer>*,.three>*,.extras>*,.wopts>*,.month>*,.ai>*,.pcs>*{min-width:0}
+.costband>*,.proof>*,.hero-grid>*,.part>*,.duo>*,.quiet>*,.tour>*,.sheet>*,.why>*,.offer>*,.three>*,.extras>*,.wopts>*,.month>*,.ai>*,.pcs>*{min-width:0}
 
 /* nav */
 .top{position:sticky;top:0;z-index:40;background:rgba(17,26,51,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -169,6 +169,19 @@ h2{font-size:clamp(32px,4.2vw,52px);line-height:1.06;margin-top:14px}
 .yes::before{content:'✓';color:#35d399;margin-right:8px;font-weight:700}
 
 /* extras */
+.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sc{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sc-h b{display:block;color:var(--ink);font-size:16.5px;line-height:1.3}
+.sc-h small{display:block;font-size:13.5px;color:var(--muted)}
+.sc p{margin:0;font-size:15.5px;line-height:1.5}
+.st{align-self:flex-start;margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.st.m{background:#fdeee9;color:#c2381c}.st.o{background:#eef1fb;color:var(--slate)}.st.i{background:#eef6f2;color:var(--ok)}
+.costband{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(40px,5vw,64px);background:var(--navy);color:#c9d2ea;border-radius:24px;padding:clamp(24px,4vw,44px)}
+.costband h3{color:#fff;font-size:clamp(24px,2.8vw,32px);line-height:1.12;margin:10px 0 0}
+.costband p{margin:12px 0 0;font-size:16.5px}
+.costband ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.costband li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;color:#fff;font-size:15px;font-weight:600}
+.costband .kicker{color:#ff9b85}
 .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .ex{border-radius:20px;border:1px solid var(--line);background:#fff;padding:24px}
 .ex h3{font-size:18.5px;line-height:1.25}
@@ -389,7 +402,7 @@ footer a{color:#fff;text-decoration:none}
 @media(max-width:960px){
   .top nav{display:none}
   .hero-grid,.part,.duo,.quiet,.tour,.sheet{grid-template-columns:minmax(0,1fr)}
-  .three,.extras,.wopts,.month,.offer,.why,.pcs,.proof{grid-template-columns:minmax(0,1fr)}
+  .three,.extras,.wopts,.month,.offer,.why,.pcs,.proof,.setup,.costband{grid-template-columns:minmax(0,1fr)}
   .ai{grid-template-columns:1fr 1fr}
   .month::before,.month::after{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.month.in::after{width:3px;height:100%}.month::after{height:0;transition:height 3.2s}
   .wk{padding:0 0 8px 48px}.wk::before{top:0}
@@ -460,6 +473,28 @@ footer a{color:#fff;text-decoration:none}
       <div class="ask reveal"><span class="n">01</span><q>Update 1 PC that doesn't support Windows 11, and get all PCs on the same OS and accounts.</q><h3>A new PC, matched to the other two.</h3><p>Supplied, set up, and everything moved across. Then all six computers brought to the same standard.</p><a href="#pc">See the detail →</a></div>
       <div class="ask reveal" style="transition-delay:.1s"><span class="n">02</span><q>Migrate to Microsoft not-for-profit licences.</q><h3>We check what you qualify for and handle the move.</h3><p>One fixed price. Your email and files stay exactly where they are.</p><a href="#licences">See the detail →</a></div>
       <div class="ask reveal" style="transition-delay:.2s"><span class="n">03</span><q>General IT support, ad hoc or monthly depending on the options.</q><h3>Two clear options, side by side.</h3><p>Pay as you go, or have everything looked after for one monthly price. No lock-in on either.</p><a href="#support">Compare them →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Your setup</span><h2>Everything you told us about, covered.</h2><p class="lead">This is the list you sent through, item by item, and how we'd look after each one.</p></div>
+    <div class="setup reveal">
+        <div class="sc"><div class="sc-h"><b>2 × HP Pro Mini desktops (2026)</b><small>Windows 11 Pro, Intel i5, 16GB</small></div><p>Kept updated, secured and monitored. They set the standard the new PC matches.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>1 × HP Mini desktop (2017)</b><small>Can't run Windows 11</small></div><p>Replaced with a matching new PC, files moved across, old one securely wiped.</p><span class="st o">One-off job</span></div>
+        <div class="sc"><div class="sc-h"><b>3 × laptops</b><small>Windows 11</small></div><p>Brought to the same standard as the desktops, then kept updated and secured.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Working from home</b><small>Occasionally</small></div><p>Laptops reach email and Dropbox safely from anywhere, with multi-factor sign-in on every account.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Personal mobiles</b><small>Used for work</small></div><p>Work email and sign-in set up safely on them. Nothing else on the phone is touched.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Microsoft 365 Business Standard</b><small>Through Telstra Marketplace</small></div><p>Licences kept right and renewed on time, email backed up, and the move to not-for-profit licences if Microsoft approves.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Dropbox Plus</b><small>Your file storage</small></div><p>Stays exactly as it is. Backed up separately, and the backups checked.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Ubiquiti UDR7 router, Wi-Fi 7 and switch</b><small>Full UniFi setup</small></div><p>Kept updated and watched, Wi-Fi and security settings checked, admin login secured and written down.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Brother printer and scanner</b><small>Shared in the office</small></div><p>Set up on every computer, scanning working, and printer problems covered by remote support.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Polycom desk phones</b><small>Office phones</small></div><p>We are the first call: we check the phone and network side and deal with your phone provider for you.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>iiNet internet</b><small>Office connection</small></div><p>We deal with iiNet for faults and changes, so you don't sit on hold.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Grant Toolbox</b><small>Your grant system</small></div><p>Stays as it is, with its own support. If the problem is the computer or the sign-in, we sort that side.</p><span class="st m">With Managed IT</span></div>
+        <div class="sc"><div class="sc-h"><b>Website</b><small>Managed by Threeam</small></div><p>Stays with Threeam unless you'd like otherwise. A few optional ideas are further down.</p><span class="st i">Your choice</span></div>
+        <div class="sc"><div class="sc-h"><b>Roswel IT</b><small>Ad hoc, about twice a year</small></div><p>We handle the handover: logins, records and access collected, with no awkward conversation for you.</p><span class="st m">With Managed IT</span></div>
     </div>
   </div>
 </section>
@@ -563,13 +598,17 @@ footer a{color:#fff;text-decoration:none}
           <li>Dropbox and Microsoft 365 backed up, and the backups checked</li>
           <li>Multi-factor sign-in and email protection set up properly</li>
           <li>Licences kept right: the right number, for the right people</li>
-          <li>Your UniFi network kept updated and watched</li>
+          <li>Your UniFi router, Wi-Fi and switch kept updated and watched</li>
+          <li>Brother printer and scanner working on every computer</li>
+          <li>First call for the Polycom phones: we deal with the provider</li>
+          <li>Work email set up safely on personal phones and for home working</li>
           <li>New starters and leavers handled for you</li>
           <li>We deal with iiNet, Telstra and Microsoft so you don't</li>
           <li>Renewals tracked: domain, licences and warranties</li>
           <li>A health check every quarter, in plain English</li>
           <li>Every device, login and licence documented. It's yours</li>
           <li>A simple IT plan and budget each year for the board</li>
+          <li>A yearly review of your IT bills, to find savings</li>
           <li>Unlimited remote support in business hours: email us and our techs respond</li>
           <li>On-site when needed: $150 an hour, $<span data-v="onsiteMin">350</span> minimum visit</li>
         </ul>
@@ -609,6 +648,9 @@ footer a{color:#fff;text-decoration:none}
         <div class="trow"><div>Licences and renewal dates</div><div>You</div><div class="yes">Essetech</div></div>
         <div class="trow"><div>The office network</div><div>You, or $150 an hour</div><div class="yes">Essetech</div></div>
         <div class="trow"><div>Staff starting or leaving</div><div>$150 an hour</div><div class="yes">Included</div></div>
+        <div class="trow"><div>Printer and scanner problems</div><div>$150 an hour</div><div class="yes">Included, remote</div></div>
+        <div class="trow"><div>Phone faults and the phone provider</div><div>You, or $150 an hour</div><div class="yes">Essetech</div></div>
+        <div class="trow"><div>Checking your bills for savings</div><div>Once, free</div><div class="yes">Every year</div></div>
         <div class="trow"><div>Chasing iiNet, Telstra or Microsoft</div><div>You, or $150 an hour</div><div class="yes">Essetech</div></div>
         <div class="trow"><div>Help when something goes wrong</div><div>$150 an hour</div><div class="yes">Included, remote</div></div>
         <div class="trow"><div>On-site visits</div><div>$150 an hour, $350 minimum</div><div>$150 an hour, $350 minimum</div></div>
@@ -635,7 +677,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <div class="head reveal"><span class="kicker">The extras</span><h2>Small things that add up, at no extra cost.</h2><p class="lead">Some of these you get whichever way you go. The rest come with Managed IT.</p></div>
     <div class="extras">
-      <div class="ex reveal"><span class="tag both">Either option</span><h3>Subscription check</h3><p>Send us the list of what you pay for each month. We'll flag anything doubled up or unused.</p></div>
+      <div class="ex reveal"><span class="tag both">Either option</span><h3>Cost review</h3><p>We go through your IT bills and plans and show you where you could pay less. Details below.</p></div>
       <div class="ex reveal"><span class="tag both">Either option</span><h3>Domain and renewal check</h3><p>We confirm who holds jdrfoundation.com.au and when it renews, so email never stops by surprise.</p></div>
       <div class="ex reveal"><span class="tag both">Either option</span><h3>Old PC wiped properly</h3><p>The 2017 HP is securely erased before it is recycled or kept as a spare, so no Foundation data leaves with it.</p></div>
       <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>No setup fee</h3><p>We take stock of everything, set up the monitoring and backups, and charge nothing to get started.</p></div>
@@ -644,6 +686,15 @@ footer a{color:#fff;text-decoration:none}
       <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Your IT handbook</h3><p>Every device, login, licence and supplier written down in one place. It belongs to the Foundation.</p></div>
       <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>Board-ready reporting</h3><p>A short health check each quarter and a one-page IT plan and budget each year.</p></div>
       <div class="ex reveal"><span class="tag mon">With Managed IT</span><h3>No monthly minimum</h3><p>Many IT providers set a monthly minimum for small offices, often $1,000 or more. You pay for your three people and nothing else.</p></div>
+  </div>
+    <div class="costband reveal" id="cost-review">
+      <div>
+        <span class="kicker">Free, with either option</span>
+        <h3>Paying too much for any of this? Let us check.</h3>
+        <p>Send us your latest bills and we'll go through each plan: what you pay, what you actually use, and whether there's a better deal. You get the findings in writing. If you want to switch, we handle it, and nothing changes without your OK.</p>
+        <p style="font-size:15px;color:rgba(255,255,255,.6)">With Managed IT, we repeat the review every year, so prices don't quietly creep up.</p>
+      </div>
+      <ul><li>Internet (iiNet)</li><li>Desk phones</li><li>Microsoft 365</li><li>Dropbox</li><li>Printer and toner</li><li>Software subscriptions</li><li>Domain and email</li><li>Anything else monthly</li></ul>
     </div>
 </div>
 </section>
@@ -829,7 +880,7 @@ footer a{color:#fff;text-decoration:none}
     <div class="doc reveal">
       <header>
         <img src="/essetech-logo.png" alt="Essetech" style="height:84px">
-        <div>Version 1.1 · 15 December 2026<br>Governed by the laws of South Australia</div>
+        <div>Version 1.2 · 15 December 2026<br>Governed by the laws of South Australia</div>
       </header>
       <p class="kicker" style="margin-top:22px">Applies only if you choose Managed IT</p>
       <h2>Managed IT Services Agreement</h2>
@@ -853,18 +904,22 @@ footer a{color:#fff;text-decoration:none}
       </ul>
 
       <h3><span>03</span>What Essetech does each month</h3>
-      <p>For the Foundation's three staff and its computers (currently three desktops and three laptops), Essetech will:</p>
+      <p>For the Foundation's three staff and its computers (currently three desktops, three laptops, the office UniFi network, a Brother printer and scanner, and Polycom desk phones), Essetech will:</p>
       <ul>
         <li><b>Support.</b> Provide unlimited remote support during business hours with no hourly charge. The Foundation asks for help by emailing support@essetech.com.au or jonathon@essetech.com.au, and Essetech's technicians respond. This includes setting up or removing a staff member, password resets and licence changes.</li>
         <li><b>Computers.</b> Keep Windows and applications up to date, and monitor the health of each computer.</li>
         <li><b>Security.</b> Manage security protection on each computer, and set up and maintain multi-factor sign-in and email security in Microsoft 365.</li>
         <li><b>Backups.</b> Back up the Foundation's Dropbox files and Microsoft 365 data (email and OneDrive) to a separate location, and check regularly that the backups are working.</li>
         <li><b>Licences.</b> Keep Microsoft 365 licences correct and renewed on time.</li>
-        <li><b>Network.</b> Keep the office UniFi network updated and monitored.</li>
+        <li><b>Network.</b> Keep the office UniFi network (router, Wi-Fi and switch) updated and monitored, with its admin access secured and recorded.</li>
+        <li><b>Printing.</b> Keep the Brother printer and scanner set up on every computer, including scanning, and help with printer problems.</li>
+        <li><b>Phones.</b> Be the first point of contact for problems with the Polycom desk phones, check the phone and network side, and deal with the phone provider.</li>
+        <li><b>Mobiles and home working.</b> Help staff set up work email and sign-in safely on personal phones, and keep laptops secure for working from home.</li>
         <li><b>Suppliers.</b> Deal with the Foundation's IT suppliers (such as iiNet, Telstra and Microsoft) on its behalf when there is a fault or a change.</li>
         <li><b>Renewals.</b> Keep a calendar of renewal dates for the domain name, licences and warranties, and give notice before each falls due.</li>
         <li><b>Records.</b> Keep an up-to-date record of the Foundation's devices, accounts, licences and suppliers. This record belongs to the Foundation.</li>
         <li><b>Reporting.</b> Provide a short health check each quarter and a one-page IT plan and budget each year.</li>
+        <li><b>Cost review.</b> Review the Foundation's IT bills and plans once a year (such as internet, phones, Microsoft 365 and Dropbox) and report any savings found.</li>
       </ul>
       <p><b>Included at the start, at no charge:</b> setup of the services above, the move to Microsoft not-for-profit licences (if Microsoft confirms the Foundation is eligible), and bringing all six computers to the same standard of Windows, sign-in and applications.</p>
 
@@ -887,8 +942,8 @@ footer a{color:#fff;text-decoration:none}
 
       <h3><span>05</span>What is not included</h3>
       <ul>
-        <li>The Foundation's website (managed by its web provider) and Grant Toolbox. These stay as they are unless the Foundation asks otherwise.</li>
-        <li>The Foundation's own subscriptions, such as Dropbox, internet and phone services. Essetech backs up Dropbox but does not change the plan.</li>
+        <li>The Foundation's website (managed by its web provider) and the Grant Toolbox system itself. These stay as they are unless the Foundation asks otherwise. Essetech still helps with the computer and sign-in side of both.</li>
+        <li>The Foundation's own subscriptions, such as Dropbox, internet and phone services. Essetech backs up Dropbox and reviews these plans for savings, but changes a plan only with the Foundation's approval.</li>
         <li>Personal devices, including personal mobile phones, other than helping staff set up work email and sign-in on them.</li>
         <li>Outages or faults in services run by others, such as Microsoft, Dropbox or the internet provider. Essetech will chase them on the Foundation's behalf.</li>
       </ul>
@@ -938,7 +993,7 @@ footer a{color:#fff;text-decoration:none}
 <script>
 (function(){
   /* ---- Prices: change them here and the whole page follows ---- */
-  var Q={managedPerUser:149,users:3,adhocRate:150,onsiteMin:350,pcSetup:650,licenceMove:300,pcs:{a:{name:'New PC, Intel Core i5',price:1910},b:{name:'New PC, Intel Core i7',price:2115}},careBasic:99,siteFrom:1990,version:'1.1'};
+  var Q={managedPerUser:149,users:3,adhocRate:150,onsiteMin:350,pcSetup:650,licenceMove:300,pcs:{a:{name:'New PC, Intel Core i5',price:1910},b:{name:'New PC, Intel Core i7',price:2115}},careBasic:99,siteFrom:1990,version:'1.2'};
   Q.managedMonthly=Q.managedPerUser*Q.users;Q.pcA=Q.pcs.a.price;Q.pcB=Q.pcs.b.price;
   var fmt=function(n){return n.toLocaleString('en-AU')};
   document.querySelectorAll('[data-v]').forEach(function(e){var v=Q[e.dataset.v];if(v!=null)e.textContent=fmt(v)});
