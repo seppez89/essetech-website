@@ -30,6 +30,7 @@ ARROW = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 
 PHONE = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>'
 TICK = '<svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
 LINK = 'class="font-semibold text-fire-600 underline hover:text-fire-700"'
+PROG = '<a href="https://business.sa.gov.au/programs/ai-capability-pilot-program" rel="noopener" class="font-semibold text-fire-600 underline">AI Capability Pilot Program page</a>'
 WHERE = "No. We work in person across the Adelaide metro area from our base in Brooklyn Park, and remotely with businesses anywhere in Australia."
 
 
@@ -431,6 +432,8 @@ PAGES.append({
               ['Based outside Adelaide, or have teams in several states? We scope, build and train remotely. See <a href="/ai-automation-consultant-australia.html" class="font-semibold text-fire-600 underline">AI automation consulting across Australia</a> and <a href="/secure-ai-copilot-rollout-australia.html" class="font-semibold text-fire-600 underline">remote Copilot and Claude rollouts</a>.']),
         prose("construction", 'AI for <span class="text-fire-500">construction teams</span>',
               ['For builders, fit-out firms and specialist contractors, start with tender and scope review, then RFI and variation tracking. Our <a href="/ai-for-construction-adelaide.html" class="font-semibold text-fire-600 underline">construction AI service in Adelaide</a> starts with a process map, followed by a scoped pilot and monthly care.']),
+        prose("sa-pilot", 'Waiting on the SA AI Capability <span class="text-fire-500">Pilot?</span>',
+              ['The SA Government\'s AI Capability Pilot Program for small and family businesses has a full intake and a waitlist. If you\'d rather not wait, here is <a href="/ai-capability-pilot-alternative-sa.html" class="font-semibold text-fire-600 underline">how Adelaide businesses can start AI now</a>, and the other SA AI support options worth checking.']),
         prose("custom-ai-agents", 'Custom AI agents, and the tools we <span class="text-fire-500">use</span>',
               ['Most projects use <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Microsoft Copilot</a>, Anthropic\'s Claude or Google Gemini, chosen to fit the Microsoft 365 and other systems you already run. Where a job needs it, we build custom AI agents and automations on top.',
                'If you need AI agents for missed calls, 60-second enquiry replies and old-lead follow-up, that is the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.']),
@@ -498,6 +501,7 @@ PAGES.append({
                 SERVICES["copilot"], SERVICES["consulting"], SERVICES["cyber"], SERVICES["pricing"]],
     "related": [("/blog/ai-for-accounting-firms.html", "AI for accounting firms: an example AI command centre"),
                 ("/ai-agents-small-business-adelaide.html", "AI agents for small business in Adelaide"),
+                ("/ai-capability-pilot-alternative-sa.html", "SA AI Capability Pilot Program full? How to start AI now"),
                 ("/ai-automation-consultant-australia.html", "AI automation consultant across Australia"),
                 ("/secure-ai-copilot-rollout-australia.html", "Secure Copilot and AI rollout across Australia"),
                 ("/how-remote-delivery-works.html", "How we work with clients")],
@@ -874,6 +878,7 @@ PAGES.append({
     "explore": pick("growth", "ai", "enablement", "copilot", "pricing", "fractional"),
     "related": [("/ai-growth-system-adelaide.html", "AI Growth System: AI call answering, replies and follow-up"),
                 ("/ai-consultant-adelaide.html", "AI consultant in Adelaide"),
+                ("/ai-capability-pilot-alternative-sa.html", "SA AI Capability Pilot Program full? How to start AI now"),
                 ("/ai-for-construction-adelaide.html", "AI for construction companies in Adelaide"),
                 ("/ai-automation-consultant-australia.html", "AI automation across Australia")],
 })
@@ -957,12 +962,12 @@ PAGES.append({
 # disclaimer and the fair comparison (the pilot is cheaper) if this is edited.
 PAGES.append({
     "file": "ai-capability-pilot-alternative-sa.html",
-    "crumb": "Missed the AI Capability Pilot?",
-    "title": "Missed the SA AI Capability Pilot? Start Now | Essetech",
-    "description": "Missed a place in SA's AI Capability Pilot Program? Get AI working in your business now, with published prices from $750 + GST and a free briefing.",
+    "crumb": "AI Capability Pilot Program alternative",
+    "title": "AI Capability Pilot Program Full? Start Now | Essetech",
+    "description": "SA AI Capability Pilot Program full? Adelaide businesses can start AI now: a free 30-minute briefing, then one AI job set up from $750 + GST.",
     "service": {
         "name": "AI help for South Australian businesses that missed the AI Capability Pilot",
-        "alternateName": ["AI Capability Pilot Program alternative", "AI training for small business South Australia", "AI help for small business Adelaide"],
+        "alternateName": ["AI Capability Pilot Program alternative", "AI help for small business Adelaide", "AI training for small business South Australia", "AI support for South Australian businesses", "AI consultant for small business Adelaide"],
         "type": ["AI consulting", "AI automation", "AI training", "AI readiness audit"],
         "description": "For South Australian businesses waiting on the AI Capability Pilot Program: a free 30-minute AI readiness briefing, then one AI job set up and running, with staff training and a written AI use policy.",
         "areaServed": [{"@type": "State", "name": "South Australia"}, {"@type": "City", "name": "Adelaide"}],
@@ -971,13 +976,16 @@ PAGES.append({
     "contact_url": "/contact.html?service=ai#contactForm",
     "body": lambda: "".join([
         hero("For South Australian businesses on the waitlist",
-             'Missed the AI Capability Pilot? <span class="gradient-text">Start this week.</span>',
-             ["The South Australian Government's AI Capability Pilot Program is a good program, and its current intake is full. If you're on the waitlist and the work you wanted AI to take on is still sitting there, you don't have to wait for the next round.",
+             'AI Capability Pilot Program full? <span class="gradient-text">Start this week.</span>',
+             ["The South Australian Government's AI Capability Pilot Program helps small and family businesses get started with AI, and its current intake is full. If you're on the waitlist and the work you wanted AI to take on is still sitting there, you don't have to wait for the next round.",
               "Essetech is an Adelaide IT and AI business in Brooklyn Park. We set up one AI job in your business, train your team on it and put the safety rules in writing. Our prices are published, and the first conversation is free."],
              "Book a Free AI Readiness Briefing"),
+        prose("quick-answer", 'The short <span class="text-fire-500">answer</span>',
+              ["<strong>If the SA AI Capability Pilot Program is full, you have three options:</strong> join its waitlist and wait for the next intake, check whether another government-backed scheme fits your business, or pay a local AI provider to start now. Essetech is an Adelaide IT and AI business that does the third. We start with a free 30-minute briefing, then set up one AI job, from $750 + GST, train your team and write your AI use policy.",
+               "Last checked 13 December 2026."]),
         prose("not-the-program", 'First, so it\'s <span class="text-fire-500">clear</span>',
               ['Essetech is not part of the AI Capability Pilot Program, and isn\'t endorsed by the Office for Small and Family Business or the program\'s delivery partner. We\'re a separate, paid option. If you can wait for a subsidised place, the program costs less.',
-               'This page is for businesses that would rather start now. For the program itself, including when the next intake opens, see the Office for Small and Family Business.']),
+               'This page is for businesses that would rather start now. For the program itself, including when the next intake opens, see the official <a href="https://business.sa.gov.au/programs/ai-capability-pilot-program" rel="noopener" class="font-semibold text-fire-600 underline">AI Capability Pilot Program page</a> on business.sa.gov.au.']),
         table("compare", 'Waiting for a place vs <span class="text-fire-500">starting now</span>',
               "The program teaches you to build with AI. We build it with you and keep it running. Neither is wrong; it depends on whether you want to learn it or have it done.",
               ["", "AI Capability Pilot Program", "Essetech"],
@@ -988,6 +996,12 @@ PAGES.append({
                ["After it's set up", "Community and coaching access for a set period.", "Optional monthly care, month to month, no lock-in."],
                ["Who can take part", "Program eligibility rules apply, including staff numbers.", "Any business. We work across Adelaide in person and remotely anywhere in Australia."]],
               "Program details are as published on its page in December 2026 and may change. Check the program page for current eligibility.",
+              tint=True),
+        cards("sa-ai-support", 'AI support for South Australian <span class="text-fire-500">businesses</span>',
+              "Where Adelaide and SA businesses can get help with AI, and who each option suits. Check each scheme's own page for current intakes and rules.",
+              [("AI Capability Pilot Program", f'Run by the SA Government\'s Office for Small and Family Business for small and family businesses with fewer than 20 FTE. Mentoring, coaching and hands-on help. Current intake full, with a waitlist. See the {PROG}.'),
+               ("Industrial AI SME Grant Program", 'Run by the Australian Institute for Machine Learning (AIML) at the University of Adelaide for SA small and medium businesses that want machine learning engineering help on a bigger project. See the <a href="https://adelaide.edu.au/research/australian-institute-for-machine-learning/our-key-initiatives/industrial-ai-program/program-3-industrial-ai-sme-grant-program/" rel="noopener" class="font-semibold text-fire-500 hover:text-fire-600">AIML program page</a>.'),
+               ("A paid local provider", 'For businesses that want AI working this month without waiting for an intake. Essetech publishes its prices, does the setup and trains your team. <a href="/ai-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI consulting in Adelaide</a>.')],
               tint=True),
         cards("first-jobs", 'Good first jobs for <span class="text-fire-500">AI</span>',
               "Most businesses start with one of these. Pick the one that costs you the most time or money now.",
@@ -1016,6 +1030,9 @@ PAGES.append({
     "faq_intro": "Questions from businesses waiting on the AI Capability Pilot Program.",
     "faq": [
         ("Is Essetech part of the AI Capability Pilot Program?", "No. Essetech is a separate Adelaide IT and AI business. We aren't part of the program, and it isn't endorsed by the Office for Small and Family Business or the program's delivery partner."),
+        ("Is the SA AI Capability Pilot Program full?", "As at 13 December 2026, the program's official page says the current intake is full and invites businesses to join a waitlist for a future intake. Check the official program page on business.sa.gov.au for the latest status."),
+        ("Are there AI grants for small businesses in South Australia?", "Two government-backed options we know of: the SA Government's AI Capability Pilot Program for small and family businesses with fewer than 20 FTE, and the Industrial AI SME Grant Program run by AIML at the University of Adelaide for small and medium businesses with bigger machine learning projects. Eligibility and intakes change, so check each program's own page. Essetech is a paid option that isn't part of either."),
+        ("Who runs the AI Capability Pilot Program?", "The Office for Small and Family Business, part of the SA Government, funds and runs it, with delivery through an appointed delivery partner. Essetech isn't that partner."),
         ("Can I stay on the program's waitlist and work with you?", "Working with us is separate from the program, and we don't ask you to leave its waitlist. Check the program's own rules on whether outside help affects your place."),
         ("How much does it cost to get started?", "The 30-minute AI readiness briefing is free. Setting up 60-second enquiry replies starts from $750 + GST, AI call answering from $990 + GST, and an AI use policy with staff training from $1,100 + GST. You get a fixed quote before any work starts."),
         ("Do you teach us to build it ourselves?", "We set it up and train your team to use it. If you'd rather learn to build your own automations from scratch, the program may suit you better, and we'll say so in the briefing."),
