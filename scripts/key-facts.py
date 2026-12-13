@@ -117,7 +117,7 @@ FACTS = {
             ("Copilot or Claude rollout", "From $2,500 + GST", "Runs as a 4 to 6 week engagement."),
             ("AI use policy and training", "From $1,100 + GST", "A written policy plus role-by-role training on your own documents."),
             ("First step", "A free 30-minute AI readiness briefing", "Every engagement starts here."),
-            ("The AI Action Plan", "Fixed fee, credited to your rollout", "An AI readiness audit. The fee comes off the rollout if you go ahead within 60 days."),
+            ("The AI Action Plan", "$2,950 + GST, credited to your rollout", "An AI readiness audit. The fee comes off the rollout if you go ahead within 60 days."),
             ("After rollout", "AI Managed Service, month to month", "No lock-in. Ongoing support for your staff is included."),
             ("Tools", "Microsoft Copilot, Claude, Gemini", "Chosen to fit the systems you already run."),
             ("Your data", "Approved tools and access rules", "We review the selected plan’s data-use and retention terms before connecting business information."),
@@ -195,7 +195,7 @@ FACTS = {
         "intro": "Essetech is an AI automation consultant in Brooklyn Park, Adelaide, South Australia, run by its founder, Jonathon Battifuoco. It is an IT and cybersecurity business first, and it publishes its prices.",
         "facts": [
             ("First step", "A free 30-minute AI readiness briefing", "Every engagement starts here."),
-            ("The AI Action Plan", "Fixed fee, credited to your rollout", "An AI readiness audit: the five jobs AI should take on first, costed. The fee comes off the rollout if you go ahead within 60 days."),
+            ("The AI Action Plan", "$2,950 + GST, credited to your rollout", "An AI readiness audit: the five jobs AI should take on first, costed. The fee comes off the rollout if you go ahead within 60 days."),
             ("Copilot or Claude rollout", "From $2,500 + GST", "Runs as a 4 to 6 week engagement."),
             ("AI use policy and training", "From $1,100 + GST", "A written policy plus role-by-role training."),
             ("AI call answering", "Setup from $990 + GST", "Then from $199 a month + GST to run."),
