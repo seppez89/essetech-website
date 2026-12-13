@@ -950,6 +950,87 @@ PAGES.append({
                 ("/how-remote-delivery-works.html", "How we work with clients")],
 })
 
+# ---- Missed the SA AI Capability Pilot ---------------------------------------
+# For businesses that missed a place in the SA Government's AI Capability Pilot
+# Program (intake full, waitlist only, checked 13 Dec 2026). Names the program
+# only to describe it; never implies Essetech is part of it. Keep the
+# disclaimer and the fair comparison (the pilot is cheaper) if this is edited.
+PAGES.append({
+    "file": "ai-capability-pilot-alternative-sa.html",
+    "crumb": "Missed the AI Capability Pilot?",
+    "title": "Missed the SA AI Capability Pilot? Start Now | Essetech",
+    "description": "Missed a place in SA's AI Capability Pilot Program? Get AI working in your business now, with published prices from $750 + GST and a free briefing.",
+    "service": {
+        "name": "AI help for South Australian businesses that missed the AI Capability Pilot",
+        "alternateName": ["AI Capability Pilot Program alternative", "AI training for small business South Australia", "AI help for small business Adelaide"],
+        "type": ["AI consulting", "AI automation", "AI training", "AI readiness audit"],
+        "description": "For South Australian businesses waiting on the AI Capability Pilot Program: a free 30-minute AI readiness briefing, then one AI job set up and running, with staff training and a written AI use policy.",
+        "areaServed": [{"@type": "State", "name": "South Australia"}, {"@type": "City", "name": "Adelaide"}],
+        "offer": {"minPrice": 750, "description": "Starting prices: 60-second enquiry replies from $750 + GST, AI call answering setup from $990 + GST, AI use policy and training from $1,100 + GST, Copilot or Claude rollout from $2,500 + GST."},
+    },
+    "contact_url": "/contact.html?service=ai#contactForm",
+    "body": lambda: "".join([
+        hero("For South Australian businesses on the waitlist",
+             'Missed the AI Capability Pilot? <span class="gradient-text">Start this week.</span>',
+             ["The South Australian Government's AI Capability Pilot Program is a good program, and its current intake is full. If you're on the waitlist and the work you wanted AI to take on is still sitting there, you don't have to wait for the next round.",
+              "Essetech is an Adelaide IT and AI business in Brooklyn Park. We set up one AI job in your business, train your team on it and put the safety rules in writing. Our prices are published, and the first conversation is free."],
+             "Book a Free AI Readiness Briefing"),
+        prose("not-the-program", 'First, so it\'s <span class="text-fire-500">clear</span>',
+              ['Essetech is not part of the AI Capability Pilot Program, and isn\'t endorsed by the Office for Small and Family Business or the program\'s delivery partner. We\'re a separate, paid option. If you can wait for a subsidised place, the program costs less.',
+               'This page is for businesses that would rather start now. For the program itself, including when the next intake opens, see the Office for Small and Family Business.']),
+        table("compare", 'Waiting for a place vs <span class="text-fire-500">starting now</span>',
+              "The program teaches you to build with AI. We build it with you and keep it running. Neither is wrong; it depends on whether you want to learn it or have it done.",
+              ["", "AI Capability Pilot Program", "Essetech"],
+              [["When you can start", "When the next intake opens. The current one is full.", "A free 30-minute briefing this week, then work starts once you approve the quote."],
+               ["Cost", "A $150 co-contribution, subsidised by the SA Government.", "Published starting prices, from $750 + GST. You get a fixed quote before any work starts."],
+               ["What you leave with", "A build day, coaching sessions and community access, so you learn to build your own.", "One AI job set up and running in your business, staff trained on it and a written AI use policy."],
+               ["Who does the setup", "You, with coaching.", "We do, then show your team how to use it."],
+               ["After it's set up", "Community and coaching access for a set period.", "Optional monthly care, month to month, no lock-in."],
+               ["Who can take part", "Program eligibility rules apply, including staff numbers.", "Any business. We work across Adelaide in person and remotely anywhere in Australia."]],
+              "Program details are as published on its page in December 2026 and may change. Check the program page for current eligibility.",
+              tint=True),
+        cards("first-jobs", 'Good first jobs for <span class="text-fire-500">AI</span>',
+              "Most businesses start with one of these. Pick the one that costs you the most time or money now.",
+              [("Missed calls", 'AI answers the phone when you can\'t, takes the details and books the job. Part of the <a href="/ai-growth-system-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI Growth System</a>.'),
+               ("Slow replies to enquiries", "Every new web or email enquiry gets a proper reply within 60 seconds, day or night, so you aren't beaten by whoever answers first."),
+               ("Old leads nobody followed up", "A campaign that works back through past quotes and enquiries and books the people who are still interested."),
+               ("Staff already using free AI tools", 'A written AI use policy and a proper <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">Copilot</a> or Claude setup, so client details stay out of public tools.'),
+               ("Quotes, tenders and paperwork", 'AI that reads long documents and drafts the first version. For builders and trades, see <a href="/ai-for-construction-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI for construction</a>.'),
+               ("Not sure yet", "That's what the free briefing is for. We look at your week and tell you which job to start with, or tell you AI isn't worth it yet.")]),
+        steps("how-it-runs", 'How it <span class="text-fire-500">works</span>',
+              "Plain steps, plain prices. You know the cost before anything starts.",
+              [("Free 30-minute briefing", "A call or visit. You tell us where the time goes. We tell you which AI job would pay off first, and what it would cost."),
+               ("Fixed quote", "A written price and timeframe for that one job. No retainer, nothing to sign up to."),
+               ("We set it up", "We connect it to the email, phone and systems you already use, and test it before your customers see it."),
+               ("Train your team", "A practical session on your own work, plus a short written AI use policy so everyone knows the rules."),
+               ("Keep it running, if you want", "Optional monthly care from $199/month + GST, month to month. You own the accounts either way.")],
+              tint=True),
+        prices("pricing", 'Starting <span class="text-fire-500">prices</span>',
+               "Starting prices for a simple setup. We confirm the final price once we've scoped it with you. All prices exclude GST.",
+               [("AI readiness briefing", "Where everything starts", "Free", "30 minutes"),
+                ("60-second enquiry replies", "AI replies to every new enquiry", "From $750", "+ GST setup"),
+                ("AI use policy and training", "Written rules and a staff session", "From $1,100", "+ GST")],
+               'AI call answering setup is from $990 + GST and a Copilot or Claude rollout is from $2,500 + GST. Monthly running costs are from $199/month + GST. Every price is on our <a href="/pricing-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">pricing page</a>.'),
+    ]),
+    "faq_title": 'Missed the pilot: <span class="text-fire-500">FAQs</span>',
+    "faq_intro": "Questions from businesses waiting on the AI Capability Pilot Program.",
+    "faq": [
+        ("Is Essetech part of the AI Capability Pilot Program?", "No. Essetech is a separate Adelaide IT and AI business. We aren't part of the program, and it isn't endorsed by the Office for Small and Family Business or the program's delivery partner."),
+        ("Can I stay on the program's waitlist and work with you?", "Working with us is separate from the program, and we don't ask you to leave its waitlist. Check the program's own rules on whether outside help affects your place."),
+        ("How much does it cost to get started?", "The 30-minute AI readiness briefing is free. Setting up 60-second enquiry replies starts from $750 + GST, AI call answering from $990 + GST, and an AI use policy with staff training from $1,100 + GST. You get a fixed quote before any work starts."),
+        ("Do you teach us to build it ourselves?", "We set it up and train your team to use it. If you'd rather learn to build your own automations from scratch, the program may suit you better, and we'll say so in the briefing."),
+        ("Do we need Microsoft 365 or special software?", "No. We work with the email, phone and systems you already have. If you use Microsoft 365, Copilot may be the right fit, and we check your setup first."),
+        ("Is our data safe?", "We set AI up on business accounts with access rules, and write an AI use policy so staff know what can and can't go into AI tools. We're an IT and cybersecurity business first."),
+        ("Do you only work in Adelaide?", WHERE),
+    ],
+    "cta": ("Don't wait for the next intake", "Book a free 30-minute AI readiness briefing. We'll tell you which AI job would pay off first in your business and what it would cost.", "Book a Free AI Readiness Briefing"),
+    "explore": pick("ai", "growth", "enablement", "copilot", "pricing", "support"),
+    "related": [("/ai-for-construction-adelaide.html", "AI for construction teams in Adelaide"),
+                ("/it-for-trades-adelaide.html", "IT and AI help for trades"),
+                ("/how-remote-delivery-works.html", "How we work with clients")],
+})
+
+
 def attr(text):
     return html.escape(text, quote=True)
 
