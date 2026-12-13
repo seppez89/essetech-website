@@ -13,7 +13,7 @@ const buzz = v => { if (navigator.vibrate && navigator.userActivation && navigat
   let VH = innerHeight; addEventListener('resize', () => { if (!isMob() || Math.abs(innerHeight - VH) > 160) VH = innerHeight; });
 
   /* ---------- day / night (one state for the whole site, remembered across pages) ---------- */
-  const KEY = 'dn:' + (document.body.dataset.studio || location.pathname.replace(/[^/]*$/, ''));
+  const KEY = 'dn2:' + (document.body.dataset.studio || location.pathname.replace(/[^/]*$/, ''));
   const saved = (() => { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
   let NT = saved === '1' ? 1 : 0, NU = NT, NV = NT, userSet = saved !== null;
   css(root, '--n', NV.toFixed(3));
@@ -36,7 +36,7 @@ const buzz = v => { if (navigator.vibrate && navigator.userActivation && navigat
     if (started) return; started = true;
     document.body.classList.add('ready');
     if (intro) { intro.classList.add('open'); setTimeout(() => intro.classList.add('gone'), 1100); setTimeout(() => intro.remove(), 2600); }
-    if ($('#hero') && !userSet && !reduce) setTimeout(() => { if (!userSet && scrollY < innerHeight * .8) setNight(1, false); }, 4200);
+    // no automatic sunset: sites open bright; night is the visitor's choice (hero switch / header toggle)
   };
   if (intro) { const go = () => setTimeout(start, 700); document.readyState === 'complete' ? go() : addEventListener('load', go); setTimeout(start, 2600); }
   else start();

@@ -9,9 +9,9 @@
   --n:0;
   /* tones that slide from day (paper) to night (charcoal) */
   --dw:calc((1 - var(--n))*100%);
-  --bg:color-mix(in oklab,#f4f0ea var(--dw),#0f0e0d);
-  --bg2:color-mix(in oklab,#ebe5dc var(--dw),#151311);
-  --card:color-mix(in oklab,#e4ddd2 var(--dw),#1c1a17);
+  --bg:color-mix(in oklab,#f4f0ea var(--dw),#1b1916);
+  --bg2:color-mix(in oklab,#ebe5dc var(--dw),#221f1b);
+  --card:color-mix(in oklab,#e4ddd2 var(--dw),#2a2621);
   --fg:color-mix(in oklab,#1d1b19 var(--dw),#f4f0ea);
   --mut:color-mix(in oklab,#6d655c var(--dw),#a39e98);
   --line:color-mix(in oklab,rgba(29,27,25,.16) var(--dw),rgba(255,255,255,.13));
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   linear-gradient(180deg,#c9b8a4 0%,#dccbb6 45%,#efe2d0 100%)}
 .hero .dusk{position:absolute;inset:0;opacity:var(--d);background:
   radial-gradient(120% 60% at 50% 100%,rgba(255,150,90,.55),rgba(255,150,90,0) 60%),
-  linear-gradient(180deg,#070a1f 0%,#18183e 30%,#3a2a5c 58%,#8c4f6c 80%,#e49a74 100%)}
+  linear-gradient(180deg,#0e1a4a 0%,#22327a 28%,#4c4793 55%,#a86a92 78%,#f2a77c 100%)}
 .hero .sun{position:absolute;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none;transform:translate3d(var(--sx,70vw),var(--sy,24vh),0)}
 .hero .sun::before{content:"";position:absolute;width:56vmax;height:56vmax;left:-28vmax;top:-28vmax;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,250,232,1),rgba(255,226,170,.8) 5%,rgba(255,196,120,.38) 16%,rgba(255,170,100,.14) 36%,rgba(255,160,90,0) 70%);mix-blend-mode:screen;opacity:calc(1 - var(--d)*.45)}
@@ -111,12 +111,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .hw.panel .lyr.glowl{background-size:cover!important;background-position:var(--hpos,50% 50%)}
 .hero .hw.panel .house,.hero .hw.panel .lyr{object-fit:cover;-webkit-mask-image:none;mask-image:none}
 .hero .hw.panel .lyr.glowl{-webkit-mask-image:radial-gradient(circle var(--lr,320px) at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:radial-gradient(circle var(--lr,320px) at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
-.hero .hw .night{opacity:var(--d)}
+.hero .hw .night{opacity:var(--d);filter:brightness(1.6) contrast(1.06) saturate(1.12)}
 .hero .hw .lights{opacity:var(--lt,0);filter:saturate(1.1)}
 /* generic night grade for heroes without a hand-made night layer */
 .hero .hw.css .house{filter:brightness(calc(1 - var(--d)*.66)) saturate(calc(1 - var(--d)*.35)) contrast(calc(1 + var(--d)*.08))}
 .hero .hw.css .tint{background:linear-gradient(180deg,rgba(25,32,92,.7),rgba(52,36,84,.45) 70%,rgba(70,40,60,.4));mix-blend-mode:multiply;opacity:var(--d);-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.hero .hw.css .glowl{background-size:100% 100%;opacity:calc(var(--d)*.95);filter:sepia(.55) saturate(1.6) hue-rotate(-12deg) brightness(.98) contrast(1.06);
+.hero .hw.css .glowl{background-size:100% 100%;opacity:calc(var(--d)*.95);filter:sepia(.3) saturate(1.4) hue-rotate(-10deg) brightness(.97) contrast(1.18);
   -webkit-mask-image:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
   mask-image:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
 .hero .hw.panel.css .glowl{background-size:cover;background-position:center}
@@ -143,21 +143,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes fade{to{opacity:1}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,179,94,.7)}70%{box-shadow:0 0 0 10px rgba(242,179,94,0)}100%{box-shadow:0 0 0 0 rgba(242,179,94,0)}}
 
-/* ---------- photos that go from day to night, lit by the lamp ---------- */
+/* ---------- photos that go from day to night (even evening grade, no spotlight) ----------
+   --e = how far into evening this photo is; --f = "lights on" (hover / hold on a project), 0..1 */
 .ph{position:absolute;inset:0;overflow:hidden;isolation:isolate;
-  --e:max(var(--f),clamp(0,calc(var(--n)*1.7 - var(--o,0)),1));transition:--f .9s var(--ease)}
+  --e:clamp(0,calc(var(--n)*1.7 - var(--o,0)),1);--g:calc(var(--e)*(1 - var(--f)));transition:--f .9s var(--ease)}
 .ph.lit{--f:1}
 .ph.rn{--e:0}
 .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  filter:brightness(calc(1 - var(--e)*.64)) saturate(calc(1 - var(--e)*.38)) contrast(calc(1 + var(--e)*.08))}
-.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:var(--e);
-  background:linear-gradient(180deg,rgba(22,30,88,.72),rgba(48,36,86,.5) 65%,rgba(64,40,62,.5))}
-.ph .lmp{position:absolute;inset:0;z-index:2;background-size:cover;background-position:center;pointer-events:none;opacity:var(--e);
-  filter:sepia(.55) saturate(1.6) hue-rotate(-12deg) brightness(.98) contrast(1.06);
-  -webkit-mask-image:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,42%),#000 0,rgba(0,0,0,.6) 40%,transparent 100%);
-  mask-image:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,42%),#000 0,rgba(0,0,0,.6) 40%,transparent 100%)}
-.ph::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:calc(var(--e)*.9);
-  background:radial-gradient(circle calc(var(--lr,260px)*.7) at var(--lx,50%) var(--ly,42%),rgba(255,168,80,.5),rgba(255,150,70,.12) 55%,rgba(255,150,70,0))}
+  filter:brightness(calc(1 - var(--g)*.24 + var(--f)*.05)) saturate(calc(1 - var(--g)*.06 + var(--f)*.1)) contrast(calc(1 + var(--g)*.1))}
+.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:calc(var(--g)*.85);
+  background:linear-gradient(180deg,rgba(96,116,204,.36),rgba(156,136,204,.18) 55%,rgba(255,206,166,.14))}
+.ph .lmp{display:none}
+.ph::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;
+  opacity:calc(var(--e)*.3 + var(--f)*.6);
+  background:linear-gradient(180deg,rgba(255,196,130,.3),rgba(255,172,92,.5))}
 
 /* ---------- shared sections (tone follows day / night) ---------- */
 .dark{background:var(--bg);color:var(--fg);position:relative}
@@ -220,7 +219,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel{position:relative;flex:1;min-width:0;border-radius:16px;overflow:hidden;cursor:pointer;transition:flex 1.05s var(--ease),transform .8s var(--ease),box-shadow .8s;isolation:isolate;background:#111;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .panel.on{flex:5.2;box-shadow:0 40px 80px -40px rgba(242,179,94,calc(.15 + var(--n)*.2))}
 .panel .ph{transition:--f .9s var(--ease),filter 1s,transform 1.6s var(--ease)}
-.panel:not(.on) .ph{filter:saturate(.7) brightness(.7)}
+.panel:not(.on) .ph{filter:saturate(.85) brightness(.9)}
 .panel.on .ph{transform:scale(1.03)}
 .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.66));z-index:1;pointer-events:none}
 .panel .cap{position:absolute;left:26px;right:26px;bottom:24px;z-index:3;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--ease)}
@@ -464,5 +463,10 @@ form.f{display:grid;gap:14px}
 .feat .frame::after{background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 42%,rgba(0,0,0,.78))}
 .feat .cap h2,.feat .cap p{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 /* panel heroes: keep the photo readable at night, the lamp does the drama */
-.hero .hw.panel .house{filter:brightness(calc(1 - var(--d)*.5)) saturate(calc(1 - var(--d)*.28)) contrast(calc(1 + var(--d)*.06))}
+.hero .hw.panel .house{filter:brightness(calc(1 - var(--d)*.34)) saturate(calc(1 - var(--d)*.14)) contrast(calc(1 + var(--d)*.1))}
 .hero .hw.panel .glowl{opacity:var(--d)}
+
+/* no spotlight in heroes either */
+.hero .hw.css .glowl,.hero .hw.panel .lyr.glowl{display:none!important}
+.hero .hw.panel .house{filter:brightness(calc(1 - var(--d)*.22)) saturate(calc(1 - var(--d)*.06)) contrast(calc(1 + var(--d)*.08))}
+.hero .hw.panel .tint{opacity:calc(var(--d)*.6)}
