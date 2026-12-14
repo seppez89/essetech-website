@@ -308,8 +308,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </label>
     <label class="opt rv" data-v="google"><input type="radio" name="ads" value="google"><span class="badge">Most popular</span><span class="tick"></span>
       <div class="eyebrow">Google Ads</div>
-      <div class="price">$250<small>+ GST / month</small></div>
-      <div class="gst">$300 + GST to set up, once</div>
+      <div class="price">$1,250<small>+ GST / month</small></div>
+      <div class="gst">$1,250 + GST to set up, once</div>
       <ul>
         <li>You show up when people search "Passive House architect Adelaide", "eco home architect", "home extension Adelaide Hills"</li>
         <li>Only your areas, only people ready to build</li>
@@ -319,8 +319,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </label>
     <label class="opt rv" data-v="both"><input type="radio" name="ads" value="both"><span class="tick"></span>
       <div class="eyebrow">Google + Instagram &amp; Facebook</div>
-      <div class="price">$450<small>+ GST / month</small></div>
-      <div class="gst">$450 + GST to set up, once</div>
+      <div class="price">$1,950<small>+ GST / month</small></div>
+      <div class="gst">$1,750 + GST to set up, once</div>
       <ul>
         <li>Everything in Google Ads</li>
         <li>Your homes shown on Instagram and Facebook to people planning to build or renovate nearby</li>
@@ -411,11 +411,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.5',
+const Q={proposal:'brett-aylen-ni80mn',version:'1.6',
   build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1700}},
   care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
   adds:{gbp:{t:'Google Business Profile tune-up',p:250}},
-  ads:{none:null,google:{t:'Google Ads management',setup:300,m:250},both:{t:'Google + Instagram & Facebook ads',setup:450,m:450}}};
+  ads:{none:null,google:{t:'Google Ads management',setup:1250,m:1250},both:{t:'Google + Instagram & Facebook ads',setup:1750,m:1950}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const S={build:'concept',care:'plus',ads:'none',adds:[]};

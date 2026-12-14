@@ -41,7 +41,7 @@ const PROPOSALS = {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.5',
+    version: '1.6',
     build: {
       concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
     },
@@ -53,8 +53,8 @@ const PROPOSALS = {
       gbp: { title: 'Google Business Profile tune-up', price: 250 },
     },
     ads: {
-      google: { title: 'Google Ads management', setup: 300, monthly: 250 },
-      both: { title: 'Google + Instagram & Facebook ads', setup: 450, monthly: 450 },
+      google: { title: 'Google Ads management', setup: 1250, monthly: 1250 },
+      both: { title: 'Google + Instagram & Facebook ads', setup: 1750, monthly: 1950 },
     },
   },
 };
