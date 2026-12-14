@@ -36,12 +36,12 @@ const PROPOSALS = {
     pcs: { a: { name: 'New PC, Intel Core i5', price: 1910 }, b: { name: 'New PC, Intel Core i7', price: 2115 } },
     web: ['Website care', 'Upgrade', 'Full transformation'],
   },
-  // Website proposal, 14 Dec 2026. v1.7 after the call: $1,200 (normally $1,500), one $99 plan with unlimited changes, no extras, cheaper ads; v1.8 ads $490/$850 (set by Jonathon). Prices must match the `Q` object in the page.
+  // Website proposal, 14 Dec 2026. v1.7 after the call: $1,200 (normally $1,500), one $99 plan with unlimited changes, no extras, cheaper ads; v1.9 ads $690/$1,090 a month (set by Jonathon). Prices must match the `Q` object in the page.
   'brett-aylen-ni80mn': {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.8',
+    version: '1.9',
     build: {
       concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,500). Your changes to the concept made before launch. Half now, half at launch. About 3 weeks.', price: 1200 },
     },
@@ -50,8 +50,8 @@ const PROPOSALS = {
     },
     adds: {},
     ads: {
-      google: { title: 'Google Ads management', setup: 490, monthly: 490 },
-      both: { title: 'Google + Instagram & Facebook ads', setup: 690, monthly: 850 },
+      google: { title: 'Google Ads management', setup: 490, monthly: 690 },
+      both: { title: 'Google + Instagram & Facebook ads', setup: 690, monthly: 1090 },
     },
   },
 };
