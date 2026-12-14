@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Website proposal for Brett Aylen Architecture · Essetech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f0ea;--stone:#efebe5;--card:#e4ddd2;--ink:#1d1b19;--char:#0f0e0d;--mut:#6d655c;--line:rgba(29,27,25,.14);--acc:#a8661f;--gold:#f2b35e;--ok:#3f7a4f;
+--body:"Inter Tight","Inter",system-ui,sans-serif;--ext:"Archivo",system-ui,sans-serif;--pad:clamp(20px,4vw,56px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{font-family:var(--ext);font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+h2{font-size:clamp(34px,5vw,62px);margin-top:14px}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#3d3129;max-width:640px}
+section{padding:clamp(64px,9vw,120px) 0}
+.mut{color:var(--mut)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,240,234,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.top img{height:30px;width:auto}
+.top .by{font-size:13px;color:var(--mut)}
+.top .by b{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:15px 26px;font:600 15px/1 var(--body);text-decoration:none;transition:transform .4s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--char);color:var(--paper)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.gold{background:var(--gold);color:var(--char)}
+.top .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 0}
+.hero h1{font-size:clamp(48px,8.4vw,128px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero figure{margin:clamp(40px,6vw,70px) 0 0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:21/9;background:var(--card)}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:18px;bottom:16px;background:rgba(15,14,13,.62);color:#f4f0ea;font-size:13px;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.quote{margin-top:28px;display:flex;gap:14px;align-items:center;color:var(--mut);font-size:15px}
+.quote img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+
+/* included */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.tile{background:var(--stone);border:1px solid var(--line);border-radius:18px;padding:24px}
+.tile .n{font:800 13px/1 var(--ext);color:var(--acc);letter-spacing:.06em}
+.tile h3{margin:12px 0 8px;font-size:19px}
+.tile p{font-size:15px;color:var(--mut)}
+
+/* options */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.opts.one{grid-template-columns:minmax(0,640px)}
+.opts.one .opt{cursor:default}
+.opts.one .opt:hover{transform:none}
+.opts.one .tick{display:none}
+.opt{position:relative;display:block;cursor:pointer;background:var(--stone);border:1.5px solid var(--line);border-radius:22px;padding:28px;transition:border-color .3s,box-shadow .3s,transform .4s var(--ease)}
+.opt:hover{transform:translateY(-3px)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.on{border-color:var(--ink);box-shadow:0 18px 50px -24px rgba(29,27,25,.45);background:#fbf9f5}
+.opt .badge{position:absolute;top:-12px;right:22px;background:var(--gold);color:var(--char);font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.opt .price{font:800 clamp(38px,4vw,52px)/1 var(--ext);margin:16px 0 2px;letter-spacing:-.03em}
+.opt .price small{font:500 15px/1 var(--body);color:var(--mut);letter-spacing:0;margin-left:6px}
+.opt .gst{font-size:13px;color:var(--mut)}
+.opt ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.opt li{font-size:15px;padding-left:26px;position:relative}
+.opt li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.opt .tick{position:absolute;top:28px;right:28px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.opt.on .tick{background:var(--char);border-color:var(--char)}
+.opt.on .tick:after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.opt .when{margin-top:18px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+
+/* add-ons */
+.adds{margin-top:40px;display:grid;gap:12px}
+.add{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;cursor:pointer;background:var(--stone);border:1.5px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .3s,background .3s}
+.add input{position:absolute;opacity:0;pointer-events:none}
+.add .box{width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(29,27,25,.35);display:grid;place-items:center}
+.add.on{border-color:var(--ink);background:#fbf9f5}
+.add.on .box{background:var(--char);border-color:var(--char)}
+.add.on .box:after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.add b{font-weight:600;font-size:16px}
+.add span.d{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.add .p{font:800 18px/1 var(--ext);white-space:nowrap}
+.add .p small{display:block;font:500 12px/1.4 var(--body);color:var(--mut);text-align:right}
+
+/* dark care section */
+.dark{background:var(--char);color:var(--paper)}
+.dark .eyebrow{color:var(--gold)}
+.dark .lead{color:#cfc7bc}
+.dark .opt{background:#1b1916;border-color:rgba(255,255,255,.12);color:var(--paper)}
+.dark .opt.on{background:#25211c;border-color:var(--gold);box-shadow:0 18px 60px -28px rgba(242,179,94,.5)}
+.dark .opt .gst,.dark .opt .price small,.dark .opt .when{color:#a39e98}
+.dark .opt .when{border-color:rgba(255,255,255,.12)}
+.dark .opt li:before{border-color:var(--gold)}
+.dark .opt .tick{border-color:rgba(255,255,255,.25)}
+.dark .opt.on .tick{background:var(--gold);border-color:var(--gold)}
+.dark .opt.on .tick:after{border-color:var(--char)}
+.dark .fine{margin-top:26px;font-size:14px;color:#a39e98;max-width:760px}
+
+/* timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .w{font:800 13px/1 var(--ext);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.step h3{font-size:19px;margin:10px 0 8px}
+.step p{font-size:15px;color:var(--mut)}
+
+/* summary + form */
+.sign{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:44px;align-items:start}
+.sum{position:sticky;top:90px;background:var(--char);color:var(--paper);border-radius:22px;padding:28px}
+.sum h3{font-size:20px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.row span:last-child{white-space:nowrap;font-weight:600}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tot div{background:#1f1c18;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
+.tot .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a39e98;font-weight:600}
+.tot .v{font:800 30px/1.1 var(--ext);margin-top:6px;letter-spacing:-.02em}
+.tot .s{font-size:13px;color:#a39e98}
+.sum .dep{margin-top:16px;font-size:14px;color:#cfc7bc}
+form{background:var(--stone);border:1px solid var(--line);border-radius:22px;padding:28px}
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.fi{width:100%;border:1.5px solid var(--line);background:#fbf9f5;border-radius:12px;padding:13px 14px;font:400 16px var(--body);color:var(--ink);margin-bottom:16px}
+.fi:focus{outline:0;border-color:var(--ink)}
+textarea.fi{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#3d3129;margin:4px 0 20px;cursor:pointer}
+.agree input{margin-top:3px;width:18px;height:18px;accent-color:var(--char);flex:none}
+.err{color:#a3341f;font-size:14px;margin-top:12px;min-height:20px}
+.hp{position:absolute;left:-9999px}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--ok);margin:0 auto 18px;display:grid;place-items:center}
+.done .ok:after{content:"";width:22px;height:12px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(2px,-2px)}
+.done h3{font-size:28px;margin-bottom:10px}
+
+/* faq */
+.faq{margin-top:36px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font:700 19px/1.3 var(--ext);font-stretch:108%;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--acc);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:12px;color:#3d3129;max-width:760px;font-size:16px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.opt{transition:none}}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .sign{grid-template-columns:1fr}
+  .sum{position:static}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .grid,.steps{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .hero figure{aspect-ratio:4/3}
+  .top .by{display:none}
+  .add{grid-template-columns:auto 1fr;padding:16px}
+  .add .p{grid-column:2;text-align:left}
+  .add .p small{text-align:left;display:inline;margin-left:6px}
+  .tot .v{font-size:24px}
+}
+@media print{.top,.ctas,form,.adds .add:not(.on){display:none}.rv{opacity:1;transform:none}.dark{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="img/logo-ink.png" alt="Brett Aylen Architecture">
+  <span class="by">Website proposal by <b>Essetech</b> · 14 December 2026</span>
+  <a class="btn dark" href="#accept">Accept</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow rv">Prepared for Brett Aylen</div>
+  <h1 class="rv">The concept,<br><em>made real.</em></h1>
+  <p class="lead rv">You liked the concept. This page shows what it takes to finish it and put it live on brettaylen.com.au, what it costs, and how we look after it every month so you never have to think about it. Pick what you want, then accept at the bottom.</p>
+  <div class="ctas rv">
+    <a class="btn dark" href="#build">See the options</a>
+    <a class="btn line" href="https://www.essetech.com.au/concepts/brett-aylen-pdn8k/" target="_blank" rel="noopener">Open the concept again ↗</a>
+  </div>
+  <figure class="rv"><img src="img/hero.webp" alt="Hayborough House by Brett Aylen Architecture"><figcaption>Hayborough House · Featured in Sanctuary</figcaption></figure>
+</div></section>
+
+<section id="included" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <div class="eyebrow rv">What finishing it means</div>
+  <h2 class="rv">Everything on your current site, moved across and better.</h2>
+  <div class="grid">
+    <div class="tile rv"><div class="n">01</div><h3>All 12 projects</h3><p>Every project from your current site gets its own page like Hayborough, built from your own photos, cleaned up and sharpened.</p></div>
+    <div class="tile rv"><div class="n">02</div><h3>Your Google rankings kept</h3><p>Passive House, Energy Efficient Homes, Eco Homes and Adelaide Eco Homes keep their exact web addresses, and every old link is redirected, so you don't lose your place on Google.</p></div>
+    <div class="tile rv"><div class="n">03</div><h3>Enquiries straight to you</h3><p>The enquiry form goes to info@brettaylen.com.au. Every enquiry arrives as a tidy email you can reply to.</p></div>
+    <div class="tile rv"><div class="n">04</div><h3>Day to night, everywhere</h3><p>The switch you tried stays. Your homes at blue hour is what makes people remember the site.</p></div>
+    <div class="tile rv"><div class="n">05</div><h3>Fast on any phone</h3><p>No WordPress, no plugins to update, nothing to hack. Pages load in about a second.</p></div>
+    <div class="tile rv"><div class="n">06</div><h3>Your email untouched</h3><p>Your Google email keeps working exactly as it does now. We move the website only, and test your email the same day.</p></div>
+  </div>
+</div></section>
+
+<section id="build" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow rv">Step 1 · The build</div>
+  <h2 class="rv">Your website.</h2>
+  <p class="lead rv" style="margin-top:16px">One fixed price, agreed now. Half to start, half when it goes live.</p>
+  <div class="opts one" data-group="build">
+    <label class="opt on rv" data-v="concept"><input type="radio" name="build" value="concept" checked><span class="tick"></span>
+      <div class="eyebrow">Your website</div>
+      <h3 style="margin-top:10px">Finish the concept and put it live</h3>
+      <div class="price" data-p="concept">$1,300<small>+ GST</small></div>
+      <div class="gst">$1,430 including GST, one-off</div>
+      <ul>
+        <li>The design you've seen, finished</li>
+        <li>Home, Studio, Services and Contact pages</li>
+        <li>All 12 project pages from your photos</li>
+        <li>Passive House and eco homes pages moved across</li>
+        <li>Your domain brettaylen.com.au connected to the new hosting</li>
+        <li>Old links redirected, Google told about the move</li>
+        <li>Your Google email checked and working on launch night</li>
+        <li>Two rounds of changes before it goes live</li>
+      </ul>
+      <div class="when">Live in about 3 weeks.</div>
+    </label>
+  </div>
+
+  <div class="eyebrow rv" style="margin-top:70px">Step 2 · Optional extras</div>
+  <h2 class="rv" style="font-size:clamp(28px,3.6vw,44px)">Want it to do more?</h2>
+  <p class="lead rv" style="margin-top:14px">Tick anything you'd like. Each one is a fixed price. Leave them all unticked if you just want the site.</p>
+  <div class="adds">
+    <label class="add rv" data-v="brief"><input type="checkbox" value="brief"><span class="box"></span><span><b>Project brief form</b><span class="d">Asks about the block, budget, timing and must-haves, so you know who's serious before you call back.</span></span><span class="p">$290<small>+ GST</small></span></label>
+    <label class="add rv" data-v="journal"><input type="checkbox" value="journal"><span class="box"></span><span><b>Journal you post to yourself</b><span class="d">Write a news post or project update from your phone in two minutes. Your old news posts come across too.</span></span><span class="p">$490<small>+ GST</small></span></label>
+    <label class="add rv" data-v="seo"><input type="checkbox" value="seo"><span class="box"></span><span><b>Local search pack</b><span class="d">Three new pages written for what people search: Passive House architect Adelaide, eco home Adelaide Hills, energy-efficient extensions.</span></span><span class="p">$750<small>+ GST</small></span></label>
+    <label class="add rv" data-v="gbp"><input type="checkbox" value="gbp"><span class="box"></span><span><b>Google Business Profile tune-up</b><span class="d">Photos, services and hours filled in, plus a simple link your past clients can use to leave a review.</span></span><span class="p">$250<small>+ GST</small></span></label>
+    <label class="add rv" data-v="film"><input type="checkbox" value="film"><span class="box"></span><span><b>Short film of a finished home</b><span class="d">A 60-second film of one of your homes by our video team, for the home page and social media.</span></span><span class="p">Quote<small>no commitment</small></span></label>
+  </div>
+</div></section>
+
+<section class="dark" id="care"><div class="wrap">
+  <div class="eyebrow rv">Step 3 · Looked after, month to month</div>
+  <h2 class="rv">We host it, renew the domain and keep it running.</h2>
+  <p class="lead rv" style="margin-top:16px">One monthly fee replaces your hosting bill and your domain renewal. Month to month, no lock-in. Cancel with 30 days' notice and we hand everything over to you.</p>
+  <div class="opts" data-group="care">
+    <label class="opt rv" data-v="basic"><input type="radio" name="care" value="basic"><span class="tick"></span>
+      <div class="eyebrow">Care</div>
+      <div class="price">$99<small>+ GST / month</small></div>
+      <div class="gst">$108.90 a month including GST</div>
+      <ul>
+        <li>Fast hosting, security certificate, daily backups</li>
+        <li>brettaylen.com.au domain renewal included</li>
+        <li>We watch it every day and fix anything that breaks</li>
+        <li>Text and photo changes whenever you ask</li>
+      </ul>
+    </label>
+    <label class="opt on rv" data-v="plus"><input type="radio" name="care" value="plus" checked><span class="badge">Recommended</span><span class="tick"></span>
+      <div class="eyebrow">Care Plus</div>
+      <div class="price">$149<small>+ GST / month</small></div>
+      <div class="gst">$163.90 a month including GST</div>
+      <ul>
+        <li>Everything in Care</li>
+        <li>New finished projects added for you: send the photos, we build the page</li>
+        <li>A short monthly report: visitors, enquiries, Google searches</li>
+        <li>Same-day changes</li>
+      </ul>
+    </label>
+  </div>
+  <p class="fine rv">The monthly plan starts the day the new site goes live, not before. You can switch between Care and Care Plus any month. You own the website, the photos and the domain the whole time.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow rv">How it runs</div>
+  <h2 class="rv">From yes to live.</h2>
+  <div class="steps">
+    <div class="step rv"><div class="w">Week 1</div><h3>Photos and words</h3><p>You send any newer photos and check the project text. We pull everything else from your current site.</p></div>
+    <div class="step rv"><div class="w">Week 2</div><h3>We build it</h3><p>All the pages built on a private link you can look at on your phone any time.</p></div>
+    <div class="step rv"><div class="w">Week 3</div><h3>Your changes</h3><p>You tell us what to change. Two rounds included, more if it's small.</p></div>
+    <div class="step rv"><div class="w">Launch</div><h3>Switched over</h3><p>Done in the evening, with no gap. We check your email, enquiry form and Google the same night.</p></div>
+  </div>
+</div></section>
+
+<section id="accept" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow rv">Step 4 · Accept</div>
+  <h2 class="rv">Happy with it? Accept here.</h2>
+  <p class="lead rv" style="margin-top:16px">You'll get a copy by email straight away, and I'll be in touch within one business day to book in week 1.</p>
+  <div class="sign">
+    <aside class="sum" aria-live="polite">
+      <h3>Your choices</h3>
+      <div id="lines"></div>
+      <div class="tot">
+        <div><div class="l">One-off</div><div class="v" id="once">$1,300</div><div class="s" id="onceInc">+ GST</div></div>
+        <div><div class="l">Each month</div><div class="v" id="monthly">$149</div><div class="s" id="monthlyInc">+ GST</div></div>
+      </div>
+      <p class="dep" id="dep"></p>
+    </aside>
+    <form id="f" novalidate>
+      <div id="fields">
+        <div class="two">
+          <div><label class="f" for="name">Your name</label><input class="fi" id="name" autocomplete="name" value="Brett Aylen" required></div>
+          <div><label class="f" for="position">Position</label><input class="fi" id="position" value="Director" required></div>
+        </div>
+        <div class="two">
+          <div><label class="f" for="org">Business</label><input class="fi" id="org" value="Brett Aylen Architecture" required></div>
+          <div><label class="f" for="abn">ABN (optional)</label><input class="fi" id="abn" inputmode="numeric"></div>
+        </div>
+        <label class="f" for="email">Email for your copy</label><input class="fi" id="email" type="email" autocomplete="email" value="info@brettaylen.com.au" required>
+        <label class="f" for="msg">Anything you'd like changed or added? (optional)</label>
+        <textarea class="fi" id="msg" placeholder="For example: put Summertown first, add a page about Passive House certification, change the headline..."></textarea>
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="agree"><input type="checkbox" id="agree"><span>I accept this proposal at the prices shown. Essetech invoices half of the one-off price now and the rest when the site goes live. The monthly plan starts at launch, is month to month, and I can end it with 30 days' notice.</span></label>
+        <button class="btn dark" id="go" type="submit" style="width:100%;justify-content:center;padding:18px">Accept and sign</button>
+        <div class="err" id="err" role="alert"></div>
+      </div>
+      <div class="done" id="done">
+        <div class="ok"></div>
+        <h3>Thanks, Brett. You're all set.</h3>
+        <p class="mut">A copy is on its way to your inbox. I'll be in touch within one business day to book in week 1.</p>
+        <p style="margin-top:20px"><button type="button" class="btn line" onclick="window.print()">Print or save a copy</button></p>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow rv">Questions</div>
+  <h2 class="rv">Good to know.</h2>
+  <div class="faq">
+    <details><summary>Do I own the website?</summary><p>Yes. The website, your photos, your words and the domain are yours. If you ever leave, we hand over every file and move the domain to you or whoever you choose, at no charge.</p></details>
+    <details><summary>Will my email stop working during the move?</summary><p>No. Your email runs on Google and stays there. We copy your email settings across before anything is switched, then send test emails both ways on launch night.</p></details>
+    <details><summary>Will I lose my Google rankings?</summary><p>Your Passive House and eco homes pages keep the same web addresses, and every other old page points to its new one. We tell Google about the move the same night and watch for any drop over the following weeks.</p></details>
+    <details><summary>What happens to my current hosting?</summary><p>Once the new site is live and checked, you can cancel your current hosting. The monthly plan here replaces it, domain renewal included. We'll tell you exactly what to cancel and when.</p></details>
+    <details><summary>Can I make changes myself?</summary><p>You don't need to. Send an email or a text with what you want changed and we do it. With the Journal extra, you can post news and project updates yourself from your phone.</p></details>
+    <details><summary>Can I change my mind about the monthly plan?</summary><p>Yes. It's month to month. Switch plans any month, or end it with 30 days' notice.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Essetech Pty Ltd · ACN 697 426 163 · Brooklyn Park SA · Jonathon 0404 311 791 · jonathon@essetech.com.au</span>
+  <span>All prices in Australian dollars. Proposal valid for 30 days.</span>
+</div></footer>
+
+<script>
+// PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
+const Q={proposal:'brett-aylen-ni80mn',version:'1.1',
+  build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1300}},
+  care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
+  adds:{brief:{t:'Project brief form',p:290},journal:{t:'Journal you post to yourself',p:490},seo:{t:'Local search pack',p:750},gbp:{t:'Google Business Profile tune-up',p:250},film:{t:'Short film of a finished home',p:null}}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const S={build:'concept',care:'plus',adds:[]};
+
+$$('.opts').forEach(g=>g.addEventListener('change',e=>{
+  const grp=g.dataset.group;S[grp]=e.target.value;
+  g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.v===S[grp]));draw();
+}));
+$$('.add').forEach(a=>a.querySelector('input').addEventListener('change',e=>{
+  a.classList.toggle('on',e.target.checked);
+  S.adds=$$('.add input:checked').map(i=>i.value);draw();
+}));
+
+function draw(){
+  const b=Q.build[S.build],c=Q.care[S.care];let once=b.p;
+  const rows=[[b.t,m(b.p)]];
+  S.adds.forEach(k=>{const a=Q.adds[k];if(a.p){once+=a.p;rows.push([a.t,m(a.p)])}else rows.push([a.t,'Quote to follow'])});
+  rows.push([c.t+', from launch',m(c.p)+' a month']);
+  $('#lines').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  $('#once').textContent=m(once);$('#onceInc').textContent=`+ GST · ${inc(once)} inc GST`;
+  $('#monthly').textContent=m(c.p);$('#monthlyInc').textContent=`+ GST · ${inc(c.p)} inc GST`;
+  $('#dep').textContent=`To start: ${m(once/2)} + GST (half). The rest, ${m(once/2)} + GST, when it goes live.`;
+}
+draw();
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#err');err.textContent='';
+  const v=id=>$('#'+id).value.trim();
+  if(!v('name')||!v('position')||!v('org')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){err.textContent='Please fill in your name, position, business and email.';return}
+  if(!$('#agree').checked){err.textContent='Please tick the box to accept.';return}
+  const go=$('#go');go.disabled=true;go.textContent='Sending…';
+  const body={proposal:Q.proposal,version:Q.version,build:S.build,care:S.care,adds:S.adds,name:v('name'),position:v('position'),organisation:v('org'),abn:v('abn'),email:v('email'),message:v('msg'),agree:true,_honey:$('#hp').value};
+  try{
+    const r=await fetch('/api/quote-accept',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw 0;
+    $('#fields').style.display='none';$('#done').style.display='block';
+    $$('.add:not(.on)').forEach(a=>a.style.display='none');
+  }catch(_){go.disabled=false;go.textContent='Accept and sign';err.textContent="Sorry, that didn't send. Please try again, or email jonathon@essetech.com.au."}
+});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),2500);
+</script>
+</body>
+</html>

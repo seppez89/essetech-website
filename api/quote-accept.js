@@ -36,7 +36,45 @@ const PROPOSALS = {
     pcs: { a: { name: 'New PC, Intel Core i5', price: 1910 }, b: { name: 'New PC, Intel Core i7', price: 2115 } },
     web: ['Website care', 'Upgrade', 'Full transformation'],
   },
+  // Website proposal, 14 Dec 2026 (v1.1: one option, $1,300, set by Jonathon). Prices must match the `Q` object in the page.
+  'brett-aylen-ni80mn': {
+    kind: 'website',
+    client: 'Brett Aylen Architecture',
+    url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
+    version: '1.1',
+    build: {
+      concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price. Half now, half at launch. About 3 weeks.', price: 1300 },
+    },
+    care: {
+      basic: { title: 'Care plan', note: 'Hosting, domain renewal, backups, monitoring, changes on request. Starts at launch, month to month, 30 days to end.', price: 99 },
+      plus: { title: 'Care Plus plan', note: 'Everything in Care, new projects added for you, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 149 },
+    },
+    adds: {
+      brief: { title: 'Project brief form', price: 290 },
+      journal: { title: 'Journal you post to yourself', price: 490 },
+      seo: { title: 'Local search pack', price: 750 },
+      gbp: { title: 'Google Business Profile tune-up', price: 250 },
+      film: { title: 'Short film of a finished home', price: null },
+    },
+  },
 };
+
+/** Website proposals: build + care plan + extras. All prices ex GST. */
+function priceWebsite(P, b) {
+  const build = P.build[b.build];
+  const care = P.care[b.care];
+  if (!build || !care) return null;
+  const lines = [{ title: build.title, note: build.note, price: money(build.price) }];
+  let once = build.price;
+  const adds = (Array.isArray(b.adds) ? b.adds : []).filter((k, i, a) => P.adds[k] && a.indexOf(k) === i);
+  adds.forEach((k) => {
+    const a = P.adds[k];
+    if (a.price) { once += a.price; lines.push({ title: a.title, note: 'Fixed price extra.', price: money(a.price) }); }
+    else lines.push({ title: a.title, note: 'A quote only. No commitment.', price: 'Quote to follow' });
+  });
+  lines.push({ title: care.title, note: care.note, price: `${money(care.price)} a month` });
+  return { website: true, managed: false, lines, monthly: care.price, once, deposit: once / 2 };
+}
 
 const money = (n) => '$' + Number(n).toLocaleString('en-AU');
 const incGst = (n) => '$' + (n * 1.1).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -225,7 +263,8 @@ module.exports = async function handler(req, res) {
   const organisation = clean(b.organisation, 200);
   const abn = clean(b.abn, 40);
   const message = typeof b.message === 'string' ? b.message.trim().slice(0, 3000) : '';
-  if (!P || !name || !position || !organisation || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || b.agree !== true || !['managed', 'adhoc'].includes(b.support)) {
+  const isWeb = P && P.kind === 'website';
+  if (!P || !name || !position || !organisation || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || b.agree !== true || (!isWeb && !['managed', 'adhoc'].includes(b.support))) {
     return send(res, 400, { ok: false });
   }
   // The page and this function must agree on the prices being accepted.
@@ -237,15 +276,24 @@ module.exports = async function handler(req, res) {
     return send(res, 500, { ok: false });
   }
 
-  const q = price(P, b);
+  const q = isWeb ? priceWebsite(P, b) : price(P, b);
+  if (!q) return send(res, 400, { ok: false });
   const first = name.split(' ')[0];
   const day = new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Adelaide', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const time = new Date().toLocaleTimeString('en-AU', { timeZone: 'Australia/Adelaide', hour: 'numeric', minute: '2-digit' });
-  const accepted = q.managed ? `This quote and the Managed IT Services Agreement, version ${b.version}` : 'This quote and the ad hoc rates on the proposal page';
-  const tiles = [
+  const accepted = isWeb
+    ? `This website proposal, version ${b.version}: half the one-off price now, the rest at launch; monthly plan from launch, month to month`
+    : q.managed ? `This quote and the Managed IT Services Agreement, version ${b.version}` : 'This quote and the ad hoc rates on the proposal page';
+  const tiles = isWeb
+    ? [
+        ['One-off', money(q.once), `+ GST · ${money(q.deposit)} now, ${money(q.deposit)} at launch`, `${incGst(q.once)} including GST`],
+        ['Each month, from launch', money(q.monthly), '+ GST a month, month to month', `${incGst(q.monthly)} including GST`],
+      ]
+    : [
     q.monthly ? ['Each month', money(q.monthly), '+ GST a month', `${incGst(q.monthly)} including GST`] : ['Each month', '$0', 'No monthly fee', `${money(P.adhocRate)} an hour + GST, only when you call`],
     q.once ? ['One-off', money(q.once), '+ GST, once only', `${incGst(q.once)} including GST`] : ['One-off', '$0', 'Nothing to pay up front', 'No one-off jobs chosen'],
   ];
+  const what = isWeb ? 'website proposal' : 'IT proposal';
   const signer = [
     ['Name', name],
     ['Position', position],
@@ -263,6 +311,8 @@ module.exports = async function handler(req, res) {
   try {
     const todo = ['<b style="color:#111a33">Reply within one business day</b> to confirm the next steps. The page promises this.', 'Send the countersigned copy of what they accepted.'];
     if (b.pc) todo.push('Check the supplier price and stock for the PC before ordering.');
+    if (isWeb) todo.push(`Invoice the deposit: ${money(q.deposit)} + GST (half the one-off).`, 'Before launch: copy every DNS record (Google MX, SPF, verification TXT) and set up the redirects.');
+    if (isWeb && (b.adds || []).includes('film')) todo.push('Send a quote for the home film (Beat The Fire).');
     await resend(key, {
       from: FROM,
       to: [TO],
@@ -279,7 +329,7 @@ module.exports = async function handler(req, res) {
         quote: message,
         nextTitle: 'Your next steps',
         next: todo,
-        cta: { href: `mailto:${email}?subject=${encodeURIComponent('Your IT proposal: next steps')}`, label: `Reply to ${first}` },
+        cta: { href: `mailto:${email}?subject=${encodeURIComponent(`Your ${what}: next steps`)}`, label: `Reply to ${first}` },
         help: `Or just reply to this email. It goes straight to ${esc(first)}.<br><a href="${P.url}" style="color:${C.fire}">Open the proposal page</a>`,
       }),
       text: `${name} signed off the ${P.client} proposal online.\n\nWHAT WAS CHOSEN (ex GST)\n${textLines}\n\nTOTALS\n${textTotals}\n\nSIGNED OFF BY\n${textSigner}${message ? `\n\nTHEIR MESSAGE\n${message}` : ''}\n\nSent from: ${ip || 'unknown'}\nProposal page: ${P.url}`,
@@ -296,7 +346,7 @@ module.exports = async function handler(req, res) {
       from: FROM,
       to: [email],
       reply_to: TO,
-      subject: `Your copy: IT proposal accepted for ${organisation}`,
+      subject: `Your copy: ${what} accepted for ${organisation}`,
       html: layout({
         preheader: 'Your copy of what you signed off online. Jonathon will be in touch within one business day.',
         tag: 'Your signed copy',
@@ -310,12 +360,12 @@ module.exports = async function handler(req, res) {
         next: [
           `<b style="color:#111a33">Jonathon confirms by email</b> within one business day.`,
           'You receive a countersigned copy for your records.',
-          'We agree a start date and book the first job at a time that suits you.',
+          isWeb ? `You receive the deposit invoice (${money(q.deposit)} + GST) and we book in week 1.` : 'We agree a start date and book the first job at a time that suits you.',
         ],
         cta: { href: P.url, label: q.managed ? 'View the proposal and agreement' : 'View the full proposal' },
         help: `Any questions, reply to this email or call Jonathon on <a href="tel:+61404311791" style="color:${C.ink};font-weight:700;text-decoration:none">0404 311 791</a>.`,
       }),
-      text: `Hi ${first},\n\nThank you. That's all signed off. This is your copy of what you accepted online.\n\nWHAT YOU CHOSE (ex GST)\n${textLines}\n\nTOTALS\n${textTotals}\n\nSIGNED OFF BY\n${textSigner}\n\nWHAT HAPPENS NEXT\n1. Jonathon confirms by email within one business day.\n2. You receive a countersigned copy for your records.\n3. We agree a start date and book the first job at a time that suits you.\n\nFull proposal: ${P.url}\n\nAny questions, reply to this email or call Jonathon on 0404 311 791.\n\nEssetech Pty Ltd, ACN 697 426 163, Brooklyn Park SA 5032`,
+      text: `Hi ${first},\n\nThank you. That's all signed off. This is your copy of what you accepted online.\n\nWHAT YOU CHOSE (ex GST)\n${textLines}\n\nTOTALS\n${textTotals}\n\nSIGNED OFF BY\n${textSigner}\n\nWHAT HAPPENS NEXT\n1. Jonathon confirms by email within one business day.\n2. You receive a countersigned copy for your records.\n3. ${isWeb ? `You receive the deposit invoice (${money(q.deposit)} + GST) and we book in week 1.` : 'We agree a start date and book the first job at a time that suits you.'}\n\nFull proposal: ${P.url}\n\nAny questions, reply to this email or call Jonathon on 0404 311 791.\n\nEssetech Pty Ltd, ACN 697 426 163, Brooklyn Park SA 5032`,
     });
   } catch (e) {
     copy = false;
