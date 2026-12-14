@@ -96,6 +96,22 @@ section{padding:clamp(64px,9vw,120px) 0}
 
 .was{margin-top:16px;font-size:15px;color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
 .was+.price{margin-top:4px}
+.deal{background:var(--char);color:var(--paper);border-radius:24px;padding:clamp(26px,4vw,48px);box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
+.deal .tag{display:inline-block;background:var(--gold);color:var(--char);font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.deal h2{color:var(--paper);margin-top:16px;font-size:clamp(28px,3.6vw,44px)}
+.deal-h p{color:#cfc7bc;margin-top:10px;max-width:620px}
+.deal-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.deal-g>div{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;background:#1b1916}
+.deal .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a39e98}
+.deal .o{margin-top:10px;font-size:18px;color:#a39e98;text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.deal .n{font:800 clamp(34px,4vw,46px)/1.05 var(--ext);color:var(--paper)}
+.deal .n small{font:500 14px var(--body);color:#a39e98;margin-left:6px}
+.deal .s{margin-top:8px;color:var(--gold);font-weight:600;font-size:14px}
+.save{margin-top:8px;font-weight:600;color:#8a5a14}
+@media(max-width:760px){.deal-g{grid-template-columns:1fr}}
+.review{display:flex;gap:28px;align-items:center;justify-content:space-between;margin-top:34px;padding:30px 32px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:20px;background:rgba(255,255,255,.55)}
+.review h3{margin-top:8px}.review p{margin-top:10px;color:var(--mut);max-width:620px}
+@media(max-width:760px){.review{flex-direction:column;align-items:flex-start;padding:24px}}
 .films{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 .film{margin:0}
 .film video,.film .yt,.film iframe{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;border:0}
@@ -209,12 +225,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="hero"><div class="wrap">
   <div class="eyebrow rv">Prepared for Brett Aylen</div>
   <h1 class="rv">The concept,<br><em>made real.</em></h1>
-  <p class="lead rv">You liked the concept. This page shows what it takes to finish it and put it live on brettaylen.com.au, what it costs, and how we look after it every month so you never have to think about it. Pick what you want, then accept at the bottom.</p>
+  <p class="lead rv">You liked the concept. This page shows what it takes to finish it and put it live on brettaylen.com.au, what it costs, and how we look after it every month so you never have to think about it. Have a look at the concept again first and tell us anything you want changed. Then pick what you want and accept at the bottom.</p>
   <div class="ctas rv">
     <a class="btn dark" href="#build">See the options</a>
     <a class="btn line" href="https://www.essetech.com.au/concepts/brett-aylen-pdn8k/" target="_blank" rel="noopener">Open the concept again ↗</a>
   </div>
   <figure class="rv"><img src="img/hero.webp" alt="Hayborough House by Brett Aylen Architecture"><figcaption>Hayborough House · Featured in Sanctuary</figcaption></figure>
+</div></section>
+
+<section id="deal" style="padding-top:clamp(30px,5vw,60px);padding-bottom:0"><div class="wrap">
+  <div class="deal rv">
+    <div class="deal-h"><span class="tag">Your price, Brett</span><h2>I've cut every price for you.</h2><p>After our chat I've taken the prices down as far as I can go, so it's an easy yes.</p></div>
+    <div class="deal-g">
+      <div><div class="k">Website</div><div class="o">$1,500</div><div class="n">$1,200<small>+ GST</small></div><div class="s">You save $300</div></div>
+      <div><div class="k">Monthly care</div><div class="o">$149</div><div class="n">$99<small>/ month</small></div><div class="s">Unlimited changes included</div></div>
+      <div><div class="k">Google Ads, if you want them</div><div class="o">$1,250</div><div class="n">$390<small>/ month</small></div><div class="s">Agencies usually charge $1,250+</div></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="included" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
@@ -235,12 +262,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <h2 class="rv">Your website.</h2>
   <p class="lead rv" style="margin-top:16px">One fixed price, agreed now. Half to start, half when it goes live.</p>
   <div class="opts one" data-group="build">
-    <label class="opt on rv" data-v="concept"><input type="radio" name="build" value="concept" checked><span class="tick"></span>
+    <label class="opt on rv" data-v="concept"><input type="radio" name="build" value="concept" checked><span class="badge">Special price</span><span class="tick"></span>
       <div class="eyebrow">Your website</div>
       <h3 style="margin-top:10px">Finish the concept and put it live</h3>
-      <div class="was">Normally $1,990 + GST</div>
-      <div class="price" data-p="concept">$1,700<small>+ GST</small></div>
-      <div class="gst">$1,870 including GST, one-off</div>
+      <div class="was">Normally $1,500 + GST</div>
+      <div class="price" data-p="concept">$1,200<small>+ GST</small></div>
+      <div class="gst">$1,320 including GST, one-off</div>
       <ul>
         <li>The design you've seen, finished</li>
         <li>Home, Studio, Services and Contact pages</li>
@@ -249,54 +276,64 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li>Your domain brettaylen.com.au connected to the new hosting</li>
         <li>Old links redirected, Google told about the move</li>
         <li>Your Google email checked and working on launch night</li>
-        <li>Two rounds of changes before it goes live</li>
+        <li>Any changes you want to the concept, made before it goes live</li>
       </ul>
       <div class="when">Live in about 3 weeks.</div>
     </label>
   </div>
 
-  <div class="eyebrow rv" style="margin-top:70px">Step 2 · Optional extra</div>
-  <h2 class="rv" style="font-size:clamp(28px,3.6vw,44px)">Want more people to find you?</h2>
-  <p class="lead rv" style="margin-top:14px">Tick it if you'd like it. Leave it unticked if you just want the site.</p>
-  <div class="adds">
-    <label class="add rv" data-v="gbp"><input type="checkbox" value="gbp"><span class="box"></span><span><b>Google Business Profile tune-up</b><span class="d">Photos, services and hours filled in, plus a simple link your past clients can use to leave a review.</span></span><span class="p">$250<small>+ GST</small></span></label>
+  <div class="review rv">
+    <div>
+      <div class="eyebrow">Before it goes live</div>
+      <h3>Have a look at the concept and tell us what to change.</h3>
+      <p>Open it on your phone and your computer. Anything you'd like moved, reworded, swapped or added, write it in the box at the bottom of this page, or just text me. We make the changes before anything goes live, and you see it all on a private link first.</p>
+    </div>
+    <a class="btn dark" href="https://www.essetech.com.au/concepts/brett-aylen-pdn8k/" target="_blank" rel="noopener">Open the concept ↗</a>
+  </div>
+</div></section>
+
+<section id="films" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow rv">From our sister company · Beat The Fire</div>
+  <h2 class="rv" style="font-size:clamp(28px,3.6vw,44px)">Your homes, on film. Cinematic, on demand.</h2>
+  <p class="lead rv" style="margin-top:14px">Beat The Fire is our film and photo team. For homes like yours, I'd recommend one premium cinematic film over lots of short, cheap reels. One proper film does more for the site, Instagram and future clients than a stack of quick clips. Here are two finished homes we filmed recently. Whenever you finish a home you're proud of, just ask and we'll film it on demand.</p>
+  <div class="films">
+    <figure class="film rv">
+      <video controls preload="none" playsinline poster="https://beatthefire.com.au/images/posters/reel-02.webp"><source src="https://beatthefire.com.au/videos/reel-02-mobile.mp4" type="video/mp4" media="(max-width:700px)"><source src="https://beatthefire.com.au/videos/reel-02-desktop.mp4" type="video/mp4"></video>
+      <figcaption><b>Lockleys</b> &middot; Finished home &middot; 1:41</figcaption>
+    </figure>
+    <figure class="film rv">
+      <video controls preload="none" playsinline poster="https://beatthefire.com.au/images/posters/reel-01.webp"><source src="https://beatthefire.com.au/videos/reel-01-mobile.mp4" type="video/mp4" media="(max-width:700px)"><source src="https://beatthefire.com.au/videos/reel-01-desktop.mp4" type="video/mp4"></video>
+      <figcaption><b>Flagstaff Hill</b> &middot; Private residence &middot; 1:00</figcaption>
+    </figure>
   </div>
 </div></section>
 
 <section class="dark" id="care"><div class="wrap">
-  <div class="eyebrow rv">Step 3 · Looked after, month to month</div>
+  <div class="eyebrow rv">Step 2 · Looked after, month to month</div>
   <h2 class="rv">We host it, renew the domain and keep it running.</h2>
   <p class="lead rv" style="margin-top:16px">One monthly fee replaces your hosting bill and your domain renewal. Month to month, no lock-in. Cancel with 30 days' notice and we hand everything over to you.</p>
-  <div class="opts" data-group="care">
-    <label class="opt rv" data-v="basic"><input type="radio" name="care" value="basic"><span class="tick"></span>
+  <div class="opts one" data-group="care">
+    <label class="opt on rv" data-v="plus"><input type="radio" name="care" value="plus" checked><span class="badge">Special price</span><span class="tick"></span>
       <div class="eyebrow">Care</div>
+      <div class="was" style="color:#a39e98">Normally $149 + GST / month</div>
       <div class="price">$99<small>+ GST / month</small></div>
       <div class="gst">$108.90 a month including GST</div>
       <ul>
         <li>Fast hosting, security certificate, daily backups</li>
         <li>brettaylen.com.au domain renewal included</li>
         <li>We watch it every day and fix anything that breaks</li>
-        <li><b>Your own simple editor:</b> change text and photos yourself, any time</li>
-      </ul>
-    </label>
-    <label class="opt on rv" data-v="plus"><input type="radio" name="care" value="plus" checked><span class="badge">Recommended</span><span class="tick"></span>
-      <div class="eyebrow">Care Plus</div>
-      <div class="price">$149<small>+ GST / month</small></div>
-      <div class="gst">$163.90 a month including GST</div>
-      <ul>
-        <li>Everything in Care</li>
-        <li><b>We make the changes for you, unlimited requests:</b> just email or text us</li>
-        <li>New finished projects added for you: send the photos, we build the page</li>
+        <li><b>Unlimited changes, done for you:</b> just email or text us</li>
+        <li>New finished projects added: send the photos, we build the page</li>
         <li>A short monthly report: visitors, enquiries, Google searches</li>
         <li>Same-day changes</li>
       </ul>
     </label>
   </div>
-  <p class="fine rv">The monthly plan starts the day the new site goes live, not before. You can switch between Care and Care Plus any month. You own the website, the photos and the domain the whole time.</p>
+  <p class="fine rv">The monthly plan starts the day the new site goes live, not before. You own the website, the photos and the domain the whole time.</p>
 </div></section>
 
 <section id="ads"><div class="wrap">
-  <div class="eyebrow rv">Step 4 · Optional · Bring in new clients</div>
+  <div class="eyebrow rv">Step 3 · Optional · Bring in new clients</div>
   <h2 class="rv">Want us to run your ads too?</h2>
   <p class="lead rv" style="margin-top:16px">Your new site gets people to enquire. Ads put it in front of people searching for an architect right now. We set the ads up in your own Google and Meta accounts, write them, watch them every week and tell you what each enquiry cost. Month to month, stop any time.</p>
   <div class="opts three" data-group="ads">
@@ -308,8 +345,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </label>
     <label class="opt rv" data-v="google"><input type="radio" name="ads" value="google"><span class="badge">Most popular</span><span class="tick"></span>
       <div class="eyebrow">Google Ads</div>
-      <div class="price">$1,250<small>+ GST / month</small></div>
-      <div class="gst">$1,250 + GST to set up, once</div>
+      <div class="was">Agencies usually $1,250 / month</div>
+      <div class="price">$390<small>+ GST / month</small></div>
+      <div class="gst">$390 + GST to set up, once</div>
       <ul>
         <li>You show up when people search "Passive House architect Adelaide", "eco home architect", "home extension Adelaide Hills"</li>
         <li>Only your areas, only people ready to build</li>
@@ -319,8 +357,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </label>
     <label class="opt rv" data-v="both"><input type="radio" name="ads" value="both"><span class="tick"></span>
       <div class="eyebrow">Google + Instagram &amp; Facebook</div>
-      <div class="price">$1,950<small>+ GST / month</small></div>
-      <div class="gst">$1,750 + GST to set up, once</div>
+      <div class="was">Agencies usually $1,950 / month</div>
+      <div class="price">$690<small>+ GST / month</small></div>
+      <div class="gst">$590 + GST to set up, once</div>
       <ul>
         <li>Everything in Google Ads</li>
         <li>Your homes shown on Instagram and Facebook to people planning to build or renovate nearby</li>
@@ -338,13 +377,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="steps">
     <div class="step rv"><div class="w">Week 1</div><h3>Photos and words</h3><p>You send any newer photos and check the project text. We pull everything else from your current site.</p></div>
     <div class="step rv"><div class="w">Week 2</div><h3>We build it</h3><p>All the pages built on a private link you can look at on your phone any time.</p></div>
-    <div class="step rv"><div class="w">Week 3</div><h3>Your changes</h3><p>You tell us what to change. Two rounds included, more if it's small.</p></div>
+    <div class="step rv"><div class="w">Week 3</div><h3>Your changes</h3><p>You tell us what to change, and we change it. No limit.</p></div>
     <div class="step rv"><div class="w">Launch</div><h3>Switched over</h3><p>Done in the evening, with no gap. We check your email, enquiry form and Google the same night.</p></div>
   </div>
 </div></section>
 
 <section id="accept" style="padding-top:0"><div class="wrap">
-  <div class="eyebrow rv">Step 5 · Accept</div>
+  <div class="eyebrow rv">Step 4 · Accept</div>
   <h2 class="rv">Happy with it? Accept here.</h2>
   <p class="lead rv" style="margin-top:16px">You'll get a copy by email straight away, and I'll be in touch within one business day to book in week 1.</p>
   <div class="sign">
@@ -352,10 +391,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h3>Your choices</h3>
       <div id="lines"></div>
       <div class="tot">
-        <div><div class="l">One-off</div><div class="v" id="once">$1,700</div><div class="s" id="onceInc">+ GST</div></div>
-        <div><div class="l">Each month</div><div class="v" id="monthly">$149</div><div class="s" id="monthlyInc">+ GST</div></div>
+        <div><div class="l">One-off</div><div class="v" id="once">$1,200</div><div class="s" id="onceInc">+ GST</div></div>
+        <div><div class="l">Each month</div><div class="v" id="monthly">$99</div><div class="s" id="monthlyInc">+ GST</div></div>
       </div>
       <p class="dep" id="dep"></p>
+      <p class="save" id="save"></p>
     </aside>
     <form id="f" novalidate>
       <div id="fields">
@@ -367,14 +407,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div><label class="f" for="org">Business</label><input class="fi" id="org" value="Brett Aylen Architecture" required></div>
           <div><label class="f" for="abn">ABN (optional)</label><input class="fi" id="abn" inputmode="numeric"></div>
         </div>
-        <label class="f">Monthly plan, from launch</label>
-        <div class="pick" id="pick">
-          <label data-v="basic"><input type="radio" name="care2" value="basic">Care<b>$99 / month</b>+ GST · you edit it</label>
-          <label data-v="plus" class="on"><input type="radio" name="care2" value="plus" checked>Care Plus<b>$149 / month</b>+ GST · we edit it, unlimited</label>
-        </div>
         <label class="f" for="email">Email for your copy</label><input class="fi" id="email" type="email" autocomplete="email" value="info@brettaylen.com.au" required>
-        <label class="f" for="msg">Anything you'd like changed or added? (optional)</label>
-        <textarea class="fi" id="msg" placeholder="For example: put Summertown first, add a page about Passive House certification, change the headline..."></textarea>
+        <label class="f" for="msg">Anything you'd like changed on the concept? (optional)</label>
+        <textarea class="fi" id="msg" placeholder="Your changes to the concept. For example: put Summertown first, add a page about Passive House certification, change the headline..."></textarea>
         <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="agree"><input type="checkbox" id="agree"><span>I accept this proposal at the prices shown. Essetech invoices half of the one-off price now and the rest when the site goes live. The monthly plan starts at launch, is month to month, and I can end it with 30 days' notice.</span></label>
         <button class="btn dark" id="go" type="submit" style="width:100%;justify-content:center;padding:18px">Accept and sign</button>
@@ -398,8 +433,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <details><summary>Will my email stop working during the move?</summary><p>No. Your email runs on Google and stays there. We copy your email settings across before anything is switched, then send test emails both ways on launch night.</p></details>
     <details><summary>Will I lose my Google rankings?</summary><p>Your Passive House and eco homes pages keep the same web addresses, and every other old page points to its new one. We tell Google about the move the same night and watch for any drop over the following weeks.</p></details>
     <details><summary>What happens to my current hosting?</summary><p>Once the new site is live and checked, you can cancel your current hosting. The monthly plan here replaces it, domain renewal included. We'll tell you exactly what to cancel and when.</p></details>
-    <details><summary>Can I make changes myself?</summary><p>Yes. On Care, you get your own simple editor to change text and photos yourself, from your computer or phone. On Care Plus, you don't need to: send an email or a text with what you want changed and we do it, as many requests as you like.</p></details>
-    <details><summary>Can I change my mind about the monthly plan?</summary><p>Yes. It's month to month. Switch plans any month, or end it with 30 days' notice.</p></details>
+    <details><summary>What if I want something changed later?</summary><p>Send an email or a text with what you want changed and we do it, usually the same day. Unlimited changes are included in the $99 a month, so there's never a bill for a small update.</p></details>
+    <details><summary>Can I change my mind about the monthly plan?</summary><p>Yes. It's month to month. End it with 30 days' notice and we hand everything over.</p></details>
   </div>
 </div></section>
 </main>
@@ -411,11 +446,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.6',
-  build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1700}},
-  care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
-  adds:{gbp:{t:'Google Business Profile tune-up',p:250}},
-  ads:{none:null,google:{t:'Google Ads management',setup:1250,m:1250},both:{t:'Google + Instagram & Facebook ads',setup:1750,m:1950}}};
+const Q={proposal:'brett-aylen-ni80mn',version:'1.7',
+  build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1200}},
+  care:{plus:{t:'Care plan, unlimited changes',p:99}},
+  adds:{},
+  ads:{none:null,google:{t:'Google Ads management',setup:390,m:390},both:{t:'Google + Instagram & Facebook ads',setup:590,m:690}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const S={build:'concept',care:'plus',ads:'none',adds:[]};
@@ -426,9 +461,7 @@ $$('.opts').forEach(g=>g.addEventListener('change',e=>{
 }));
 function setCare(v){S.care=v;
   $$('[data-group=care] .opt').forEach(o=>{const on=o.dataset.v===v;o.classList.toggle('on',on);o.querySelector('input').checked=on});
-  $$('#pick label').forEach(l=>{const on=l.dataset.v===v;l.classList.toggle('on',on);l.querySelector('input').checked=on});draw()}
-$$('#pick input').forEach(i=>i.addEventListener('change',e=>setCare(e.target.value)));
-$$('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Lockleys film';b.replaceWith(f)}));
+  draw()}
 $$('.add').forEach(a=>a.querySelector('input').addEventListener('change',e=>{
   a.classList.toggle('on',e.target.checked);
   S.adds=$$('.add input:checked').map(i=>i.value);draw();
@@ -444,6 +477,8 @@ function draw(){
   $('#lines').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
   $('#once').textContent=m(once);$('#onceInc').textContent=`+ GST · ${inc(once)} inc GST`;
   $('#monthly').textContent=m(mon);$('#monthlyInc').textContent=`+ GST · ${inc(mon)} inc GST`;
+  const sv=300+50*12+(S.ads==='google'?860*12:S.ads==='both'?1260*12:0);
+  $('#save').textContent=`You save ${m(sv)} in the first year compared with the normal prices.`;
   $('#dep').textContent=`To start: ${m(once/2)} + GST (half). The rest, ${m(once/2)} + GST, when it goes live.`;
 }
 draw();

@@ -36,25 +36,22 @@ const PROPOSALS = {
     pcs: { a: { name: 'New PC, Intel Core i5', price: 1910 }, b: { name: 'New PC, Intel Core i7', price: 2115 } },
     web: ['Website care', 'Upgrade', 'Full transformation'],
   },
-  // Website proposal, 14 Dec 2026 (v1.2: one option, $1,700 normally $1,990; extra GBP only (v1.3); set by Jonathon). Prices must match the `Q` object in the page.
+  // Website proposal, 14 Dec 2026. v1.7 after the call: $1,200 (normally $1,500), one $99 plan with unlimited changes, no extras, cheaper ads (set by Jonathon). Prices must match the `Q` object in the page.
   'brett-aylen-ni80mn': {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.6',
+    version: '1.7',
     build: {
-      concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
+      concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,500). Your changes to the concept made before launch. Half now, half at launch. About 3 weeks.', price: 1200 },
     },
     care: {
-      basic: { title: 'Care plan', note: 'Hosting, domain renewal, backups, monitoring, and your own editor to make changes yourself. Starts at launch, month to month, 30 days to end.', price: 99 },
-      plus: { title: 'Care Plus plan', note: 'Everything in Care, plus we make the changes for you, unlimited requests; new projects added for you, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 149 },
+      plus: { title: 'Care plan, unlimited changes', note: 'Hosting, domain renewal, backups, monitoring, unlimited changes done for you, new projects added, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 99 },
     },
-    adds: {
-      gbp: { title: 'Google Business Profile tune-up', price: 250 },
-    },
+    adds: {},
     ads: {
-      google: { title: 'Google Ads management', setup: 1250, monthly: 1250 },
-      both: { title: 'Google + Instagram & Facebook ads', setup: 1750, monthly: 1950 },
+      google: { title: 'Google Ads management', setup: 390, monthly: 390 },
+      both: { title: 'Google + Instagram & Facebook ads', setup: 590, monthly: 690 },
     },
   },
 };
