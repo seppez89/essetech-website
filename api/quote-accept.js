@@ -36,12 +36,12 @@ const PROPOSALS = {
     pcs: { a: { name: 'New PC, Intel Core i5', price: 1910 }, b: { name: 'New PC, Intel Core i7', price: 2115 } },
     web: ['Website care', 'Upgrade', 'Full transformation'],
   },
-  // Website proposal, 14 Dec 2026 (v1.2: one option, $1,700 normally $1,990; extras GBP + film; set by Jonathon). Prices must match the `Q` object in the page.
+  // Website proposal, 14 Dec 2026 (v1.2: one option, $1,700 normally $1,990; extra GBP only (v1.3); set by Jonathon). Prices must match the `Q` object in the page.
   'brett-aylen-ni80mn': {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.2',
+    version: '1.3',
     build: {
       concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
     },
@@ -51,7 +51,6 @@ const PROPOSALS = {
     },
     adds: {
       gbp: { title: 'Google Business Profile tune-up', price: 250 },
-      film: { title: 'Short film of a finished home', price: null },
     },
   },
 };
