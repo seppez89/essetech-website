@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/ai-growth-system-adelaide.html",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-growth-system-adelaide",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agents-small-business-adelaide.html",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agents-small-business-adelaide",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-strategy-roadmap-adelaide.html",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-strategy-roadmap-adelaide",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
       "source": "/ai-for-construction-adelaide",
       "destination": "/ai-for-construction-adelaide.html",
       "permanent": true
@@ -158,7 +188,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(adelaide-it-support|adelaide-managed-it-services|cybersecurity-adelaide|cloud-solutions-adelaide|fractional-it-manager-adelaide|fractional-it-manager-australia|pricing-adelaide|secure-ai-enablement-adelaide|ai-growth-system-adelaide|web-design-adelaide|remote-it-support-australia|ai-automation-consultant-australia|secure-ai-copilot-rollout-australia|how-remote-delivery-works|it-for-trades-adelaide|it-for-medical-clinics-adelaide|it-for-not-for-profits-adelaide|ai-consultant-adelaide|microsoft-copilot-consultant-adelaide|microsoft-365-support-adelaide|essential-eight-adelaide|it-consulting-adelaide)",
+      "source": "/:page(adelaide-it-support|adelaide-managed-it-services|cybersecurity-adelaide|cloud-solutions-adelaide|fractional-it-manager-adelaide|fractional-it-manager-australia|pricing-adelaide|secure-ai-enablement-adelaide|managed-ai-employees-adelaide|fractional-ai-operator-adelaide|custom-ai-models-adelaide|web-design-adelaide|remote-it-support-australia|ai-automation-consultant-australia|secure-ai-copilot-rollout-australia|how-remote-delivery-works|it-for-trades-adelaide|it-for-medical-clinics-adelaide|it-for-not-for-profits-adelaide|ai-consultant-adelaide|microsoft-copilot-consultant-adelaide|microsoft-365-support-adelaide|essential-eight-adelaide|it-consulting-adelaide)",
       "destination": "/:page.html",
       "permanent": true
     },
