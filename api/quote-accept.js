@@ -36,23 +36,20 @@ const PROPOSALS = {
     pcs: { a: { name: 'New PC, Intel Core i5', price: 1910 }, b: { name: 'New PC, Intel Core i7', price: 2115 } },
     web: ['Website care', 'Upgrade', 'Full transformation'],
   },
-  // Website proposal, 14 Dec 2026 (v1.1: one option, $1,300, set by Jonathon). Prices must match the `Q` object in the page.
+  // Website proposal, 14 Dec 2026 (v1.2: one option, $1,700 normally $1,990; extras GBP + film; set by Jonathon). Prices must match the `Q` object in the page.
   'brett-aylen-ni80mn': {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.1',
+    version: '1.2',
     build: {
-      concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price. Half now, half at launch. About 3 weeks.', price: 1300 },
+      concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
     },
     care: {
       basic: { title: 'Care plan', note: 'Hosting, domain renewal, backups, monitoring, changes on request. Starts at launch, month to month, 30 days to end.', price: 99 },
       plus: { title: 'Care Plus plan', note: 'Everything in Care, new projects added for you, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 149 },
     },
     adds: {
-      brief: { title: 'Project brief form', price: 290 },
-      journal: { title: 'Journal you post to yourself', price: 490 },
-      seo: { title: 'Local search pack', price: 750 },
       gbp: { title: 'Google Business Profile tune-up', price: 250 },
       film: { title: 'Short film of a finished home', price: null },
     },

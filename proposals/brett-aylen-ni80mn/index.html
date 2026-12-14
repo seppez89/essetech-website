@@ -91,6 +91,22 @@ section{padding:clamp(64px,9vw,120px) 0}
 .add .p{font:800 18px/1 var(--ext);white-space:nowrap}
 .add .p small{display:block;font:500 12px/1.4 var(--body);color:var(--mut);text-align:right}
 
+.was{margin-top:16px;font-size:15px;color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
+.was+.price{margin-top:4px}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.film{margin:0}
+.film video,.film .yt,.film iframe{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;border:0}
+.film .yt{position:relative;padding:0;cursor:pointer}
+.film .yt img{width:100%;height:100%;object-fit:cover}
+.film .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(15,14,13,.66);backdrop-filter:blur(4px)}
+.film .play:after{content:"";position:absolute;left:27px;top:22px;border-left:20px solid #f4f0ea;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.film figcaption{margin-top:10px;font-size:14px;color:var(--mut)}
+.film figcaption b{color:var(--ink);font-weight:600}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.pick label{display:block;cursor:pointer;border:1.5px solid var(--line);background:#fbf9f5;border-radius:12px;padding:12px 14px;font-size:14px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick b{display:block;font:800 20px/1.2 var(--ext)}
+.pick label.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 /* dark care section */
 .dark{background:var(--char);color:var(--paper)}
 .dark .eyebrow{color:var(--gold)}
@@ -163,6 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .sum{position:static}
 }
 @media (max-width:560px){
+  .films{grid-template-columns:1fr}
   body{font-size:16px}
   .grid,.steps{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
@@ -217,8 +234,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <label class="opt on rv" data-v="concept"><input type="radio" name="build" value="concept" checked><span class="tick"></span>
       <div class="eyebrow">Your website</div>
       <h3 style="margin-top:10px">Finish the concept and put it live</h3>
-      <div class="price" data-p="concept">$1,300<small>+ GST</small></div>
-      <div class="gst">$1,430 including GST, one-off</div>
+      <div class="was">Normally $1,990 + GST</div>
+      <div class="price" data-p="concept">$1,700<small>+ GST</small></div>
+      <div class="gst">$1,870 including GST, one-off</div>
       <ul>
         <li>The design you've seen, finished</li>
         <li>Home, Studio, Services and Contact pages</li>
@@ -235,13 +253,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <div class="eyebrow rv" style="margin-top:70px">Step 2 · Optional extras</div>
   <h2 class="rv" style="font-size:clamp(28px,3.6vw,44px)">Want it to do more?</h2>
-  <p class="lead rv" style="margin-top:14px">Tick anything you'd like. Each one is a fixed price. Leave them all unticked if you just want the site.</p>
+  <p class="lead rv" style="margin-top:14px">Tick either one if you'd like it. Leave both unticked if you just want the site.</p>
   <div class="adds">
-    <label class="add rv" data-v="brief"><input type="checkbox" value="brief"><span class="box"></span><span><b>Project brief form</b><span class="d">Asks about the block, budget, timing and must-haves, so you know who's serious before you call back.</span></span><span class="p">$290<small>+ GST</small></span></label>
-    <label class="add rv" data-v="journal"><input type="checkbox" value="journal"><span class="box"></span><span><b>Journal you post to yourself</b><span class="d">Write a news post or project update from your phone in two minutes. Your old news posts come across too.</span></span><span class="p">$490<small>+ GST</small></span></label>
-    <label class="add rv" data-v="seo"><input type="checkbox" value="seo"><span class="box"></span><span><b>Local search pack</b><span class="d">Three new pages written for what people search: Passive House architect Adelaide, eco home Adelaide Hills, energy-efficient extensions.</span></span><span class="p">$750<small>+ GST</small></span></label>
     <label class="add rv" data-v="gbp"><input type="checkbox" value="gbp"><span class="box"></span><span><b>Google Business Profile tune-up</b><span class="d">Photos, services and hours filled in, plus a simple link your past clients can use to leave a review.</span></span><span class="p">$250<small>+ GST</small></span></label>
-    <label class="add rv" data-v="film"><input type="checkbox" value="film"><span class="box"></span><span><b>Short film of a finished home</b><span class="d">A 60-second film of one of your homes by our video team, for the home page and social media.</span></span><span class="p">Quote<small>no commitment</small></span></label>
+    <label class="add rv" data-v="film"><input type="checkbox" value="film"><span class="box"></span><span><b>Short film of a finished home</b><span class="d">A film of one of your homes by our video team, for the home page and social media. Two recent ones are below.</span></span><span class="p">Quote<small>no commitment</small></span></label>
+  </div>
+  <div class="films">
+    <figure class="film rv">
+      <button type="button" class="yt" data-id="aR-AUQDNAWA" aria-label="Play the Lockleys film"><img src="https://www.beatthefire.com.au/images/posters/reel-02.webp" alt="Lockleys home film" loading="lazy"><span class="play"></span></button>
+      <figcaption><b>Lockleys</b> &middot; Finished home &middot; 1:41</figcaption>
+    </figure>
+    <figure class="film rv">
+      <video controls preload="none" playsinline poster="https://www.beatthefire.com.au/images/posters/reel-01.webp"><source src="https://www.beatthefire.com.au/videos/reel-01-mobile.mp4" type="video/mp4" media="(max-width:700px)"><source src="https://www.beatthefire.com.au/videos/reel-01-desktop.mp4" type="video/mp4"></video>
+      <figcaption><b>Flagstaff Hill</b> &middot; Private residence &middot; 1:00</figcaption>
+    </figure>
   </div>
 </div></section>
 
@@ -296,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h3>Your choices</h3>
       <div id="lines"></div>
       <div class="tot">
-        <div><div class="l">One-off</div><div class="v" id="once">$1,300</div><div class="s" id="onceInc">+ GST</div></div>
+        <div><div class="l">One-off</div><div class="v" id="once">$1,700</div><div class="s" id="onceInc">+ GST</div></div>
         <div><div class="l">Each month</div><div class="v" id="monthly">$149</div><div class="s" id="monthlyInc">+ GST</div></div>
       </div>
       <p class="dep" id="dep"></p>
@@ -310,6 +335,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="two">
           <div><label class="f" for="org">Business</label><input class="fi" id="org" value="Brett Aylen Architecture" required></div>
           <div><label class="f" for="abn">ABN (optional)</label><input class="fi" id="abn" inputmode="numeric"></div>
+        </div>
+        <label class="f">Monthly plan, from launch</label>
+        <div class="pick" id="pick">
+          <label data-v="basic"><input type="radio" name="care2" value="basic">Care<b>$99 / month</b>+ GST</label>
+          <label data-v="plus" class="on"><input type="radio" name="care2" value="plus" checked>Care Plus<b>$149 / month</b>+ GST</label>
         </div>
         <label class="f" for="email">Email for your copy</label><input class="fi" id="email" type="email" autocomplete="email" value="info@brettaylen.com.au" required>
         <label class="f" for="msg">Anything you'd like changed or added? (optional)</label>
@@ -350,18 +380,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.1',
-  build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1300}},
+const Q={proposal:'brett-aylen-ni80mn',version:'1.2',
+  build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1700}},
   care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
-  adds:{brief:{t:'Project brief form',p:290},journal:{t:'Journal you post to yourself',p:490},seo:{t:'Local search pack',p:750},gbp:{t:'Google Business Profile tune-up',p:250},film:{t:'Short film of a finished home',p:null}}};
+  adds:{gbp:{t:'Google Business Profile tune-up',p:250},film:{t:'Short film of a finished home',p:null}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const S={build:'concept',care:'plus',adds:[]};
 
 $$('.opts').forEach(g=>g.addEventListener('change',e=>{
-  const grp=g.dataset.group;S[grp]=e.target.value;
+  const grp=g.dataset.group;if(grp==='care')return setCare(e.target.value);S[grp]=e.target.value;
   g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.dataset.v===S[grp]));draw();
 }));
+function setCare(v){S.care=v;
+  $$('[data-group=care] .opt').forEach(o=>{const on=o.dataset.v===v;o.classList.toggle('on',on);o.querySelector('input').checked=on});
+  $$('#pick label').forEach(l=>{const on=l.dataset.v===v;l.classList.toggle('on',on);l.querySelector('input').checked=on});draw()}
+$$('#pick input').forEach(i=>i.addEventListener('change',e=>setCare(e.target.value)));
+$$('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Lockleys film';b.replaceWith(f)}));
 $$('.add').forEach(a=>a.querySelector('input').addEventListener('change',e=>{
   a.classList.toggle('on',e.target.checked);
   S.adds=$$('.add input:checked').map(i=>i.value);draw();
