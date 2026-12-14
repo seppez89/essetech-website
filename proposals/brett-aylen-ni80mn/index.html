@@ -239,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="deal-g">
       <div><div class="k">Website</div><div class="o">$1,500</div><div class="n">$1,200<small>+ GST</small></div><div class="s">You save $300</div></div>
       <div><div class="k">Monthly care</div><div class="o">$149</div><div class="n">$99<small>/ month</small></div><div class="s">Unlimited changes included</div></div>
-      <div><div class="k">Google Ads, if you want them</div><div class="o">$1,250</div><div class="n">$390<small>/ month</small></div><div class="s">Agencies usually charge $1,250+</div></div>
+      <div><div class="k">Google Ads, if you want them</div><div class="o">$1,250</div><div class="n">$490<small>/ month</small></div><div class="s">Agencies usually charge $1,250+</div></div>
     </div>
   </div>
 </div></section>
@@ -346,8 +346,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <label class="opt rv" data-v="google"><input type="radio" name="ads" value="google"><span class="badge">Most popular</span><span class="tick"></span>
       <div class="eyebrow">Google Ads</div>
       <div class="was">Agencies usually $1,250 / month</div>
-      <div class="price">$390<small>+ GST / month</small></div>
-      <div class="gst">$390 + GST to set up, once</div>
+      <div class="price">$490<small>+ GST / month</small></div>
+      <div class="gst">$490 + GST to set up, once</div>
       <ul>
         <li>You show up when people search "Passive House architect Adelaide", "eco home architect", "home extension Adelaide Hills"</li>
         <li>Only your areas, only people ready to build</li>
@@ -358,8 +358,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <label class="opt rv" data-v="both"><input type="radio" name="ads" value="both"><span class="tick"></span>
       <div class="eyebrow">Google + Instagram &amp; Facebook</div>
       <div class="was">Agencies usually $1,950 / month</div>
-      <div class="price">$690<small>+ GST / month</small></div>
-      <div class="gst">$590 + GST to set up, once</div>
+      <div class="price">$850<small>+ GST / month</small></div>
+      <div class="gst">$690 + GST to set up, once</div>
       <ul>
         <li>Everything in Google Ads</li>
         <li>Your homes shown on Instagram and Facebook to people planning to build or renovate nearby</li>
@@ -446,11 +446,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.7',
+const Q={proposal:'brett-aylen-ni80mn',version:'1.8',
   build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1200}},
   care:{plus:{t:'Care plan, unlimited changes',p:99}},
   adds:{},
-  ads:{none:null,google:{t:'Google Ads management',setup:390,m:390},both:{t:'Google + Instagram & Facebook ads',setup:590,m:690}}};
+  ads:{none:null,google:{t:'Google Ads management',setup:490,m:490},both:{t:'Google + Instagram & Facebook ads',setup:690,m:850}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const S={build:'concept',care:'plus',ads:'none',adds:[]};
@@ -477,7 +477,7 @@ function draw(){
   $('#lines').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
   $('#once').textContent=m(once);$('#onceInc').textContent=`+ GST · ${inc(once)} inc GST`;
   $('#monthly').textContent=m(mon);$('#monthlyInc').textContent=`+ GST · ${inc(mon)} inc GST`;
-  const sv=300+50*12+(S.ads==='google'?860*12:S.ads==='both'?1260*12:0);
+  const sv=300+50*12+(S.ads==='google'?760*12:S.ads==='both'?1100*12:0);
   $('#save').textContent=`You save ${m(sv)} in the first year compared with the normal prices.`;
   $('#dep').textContent=`To start: ${m(once/2)} + GST (half). The rest, ${m(once/2)} + GST, when it goes live.`;
 }
