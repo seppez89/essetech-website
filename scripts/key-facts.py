@@ -34,7 +34,7 @@ FACTS = {
             ("Managed IT", "$99 to $175 per user per month + GST", "Three plans. 24/7 monitoring is included in each."),
             ("Fractional IT manager", "From $2,200 a month + GST", "2 days a month, for businesses with 10 to 80 staff."),
             ("Copilot or Claude rollout", "From $2,500 + GST", "An AI use policy and staff training start from $1,100."),
-            ("AI call answering", "Setup from $990 + GST", "Then from $199 a month + GST to run."),
+            ("Managed AI employees", "$1,250 a month + GST", "Then $750 a month for each extra AI employee. Month to month."),
             ("Websites", "From $1,990 + GST", "Care plans from $99 a month + GST."),
             ("Hours", "Monday to Friday, 8am to 6pm", "After-hours help is available for urgent problems."),
             ("Where", "Brooklyn Park, Adelaide", "Onsite across metro Adelaide. Remote support across Australia."),
@@ -126,9 +126,8 @@ FACTS = {
     },
     "ai-growth-system-adelaide.html": {
         "title": "AI Growth System: key facts",
-        "intro": "The AI Growth System is Essetech's set of done-for-you AI agents for Adelaide businesses that lose work to missed calls and slow replies. It answers the phone, replies to new enquiries and follows up old leads.",
+        "intro": "The AI Growth System is Essetech's set of done-for-you AI agents for Adelaide businesses that lose work to slow replies and leads nobody followed up. It follows up old leads, replies to new enquiries in 60 seconds and answers customer questions.",
         "facts": [
-            ("AI call answering", "Setup from $990 + GST", "Calls are answered day, night and weekends."),
             ("60-second replies", "Setup from $750 + GST", "New enquiries get a reply within a minute."),
             ("Lead reactivation", "From $1,500 + GST per campaign", "Old leads in your database are contacted again."),
             ("Running cost", "From $199 a month + GST", "Applies after setup."),
@@ -140,9 +139,8 @@ FACTS = {
     },
     "ai-agents-small-business-adelaide.html": {
         "title": "AI agents for small business in Adelaide: key facts",
-        "intro": "Essetech sets up AI agents for small businesses in Adelaide, from its base in Brooklyn Park. An AI agent does one job, such as answering the phone or replying to an enquiry, and hands over to a person when it matters.",
+        "intro": "Essetech sets up AI agents for small businesses in Adelaide, from its base in Brooklyn Park. An AI agent does one job, such as replying to an enquiry or following up an old lead, and hands over to a person when it matters.",
         "facts": [
-            ("AI call answering", "Setup from $990 + GST", "Calls are answered day, night and weekends."),
             ("60-second replies", "Setup from $750 + GST", "New enquiries get a reply within a minute."),
             ("Lead reactivation", "From $1,500 + GST per campaign", "Old leads in your database are contacted again."),
             ("Running cost", "From $199 a month + GST", "Applies after setup."),
@@ -198,7 +196,7 @@ FACTS = {
             ("The AI Action Plan", "$2,950 + GST, credited to your rollout", "An AI readiness audit: the five jobs AI should take on first, costed. The fee comes off the rollout if you go ahead within 60 days."),
             ("Copilot or Claude rollout", "From $2,500 + GST", "Runs as a 4 to 6 week engagement."),
             ("AI use policy and training", "From $1,100 + GST", "A written policy plus role-by-role training."),
-            ("AI call answering", "Setup from $990 + GST", "Then from $199 a month + GST to run."),
+            ("Managed AI employees", "$1,250 a month + GST", "Then $750 a month for each extra AI employee. Month to month."),
             ("60-second enquiry replies", "Setup from $750 + GST", "New enquiries get a reply within a minute."),
             ("Who does the work", "An IT and cybersecurity business", "Access and data rules are set before any AI goes live."),
             ("Where", "Adelaide, in person", "Remote work for businesses anywhere in Australia."),
