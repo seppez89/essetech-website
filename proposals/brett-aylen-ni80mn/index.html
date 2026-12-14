@@ -59,6 +59,9 @@ section{padding:clamp(64px,9vw,120px) 0}
 /* options */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
 .opts.one{grid-template-columns:minmax(0,640px)}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.three .opt ul{margin-top:16px}
+#ads{padding-bottom:0}
 .opts.one .opt{cursor:default}
 .opts.one .opt:hover{transform:none}
 .opts.one .tick{display:none}
@@ -172,6 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.opt{transition:none}}
 
 @media (max-width:900px){
+  .opts.three{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
   .opts{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -291,6 +295,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="fine rv">The monthly plan starts the day the new site goes live, not before. You can switch between Care and Care Plus any month. You own the website, the photos and the domain the whole time.</p>
 </div></section>
 
+<section id="ads"><div class="wrap">
+  <div class="eyebrow rv">Step 4 · Optional · Bring in new clients</div>
+  <h2 class="rv">Want us to run your ads too?</h2>
+  <p class="lead rv" style="margin-top:16px">Your new site gets people to enquire. Ads put it in front of people searching for an architect right now. We set the ads up in your own Google and Meta accounts, write them, watch them every week and tell you what each enquiry cost. Month to month, stop any time.</p>
+  <div class="opts three" data-group="ads">
+    <label class="opt on rv" data-v="none"><input type="radio" name="ads" value="none" checked><span class="tick"></span>
+      <div class="eyebrow">No ads</div>
+      <div class="price">$0</div>
+      <div class="gst">Just the website for now</div>
+      <ul><li>You can add ads any month later</li></ul>
+    </label>
+    <label class="opt rv" data-v="google"><input type="radio" name="ads" value="google"><span class="badge">Most popular</span><span class="tick"></span>
+      <div class="eyebrow">Google Ads</div>
+      <div class="price">$250<small>+ GST / month</small></div>
+      <div class="gst">$300 + GST to set up, once</div>
+      <ul>
+        <li>You show up when people search "Passive House architect Adelaide", "eco home architect", "home extension Adelaide Hills"</li>
+        <li>Only your areas, only people ready to build</li>
+        <li>Every enquiry tracked, so you know what each one cost</li>
+        <li>Checked every week, short monthly report</li>
+      </ul>
+    </label>
+    <label class="opt rv" data-v="both"><input type="radio" name="ads" value="both"><span class="tick"></span>
+      <div class="eyebrow">Google + Instagram &amp; Facebook</div>
+      <div class="price">$450<small>+ GST / month</small></div>
+      <div class="gst">$450 + GST to set up, once</div>
+      <ul>
+        <li>Everything in Google Ads</li>
+        <li>Your homes shown on Instagram and Facebook to people planning to build or renovate nearby</li>
+        <li>Reminder ads to people who looked at your site but didn't enquire</li>
+        <li>New ads made from each finished project</li>
+      </ul>
+    </label>
+  </div>
+  <p class="fine rv" style="color:var(--mut);margin-top:22px;font-size:14px;max-width:760px">What you pay Google or Meta for the ads themselves is separate. It goes on your own card, straight to them, never through us, and you set the limit. We suggest starting at about $20 a day (around $600 a month) and adjusting once we see what an enquiry costs. You own the ad accounts.</p>
+</div></section>
+
 <section id="how"><div class="wrap">
   <div class="eyebrow rv">How it runs</div>
   <h2 class="rv">From yes to live.</h2>
@@ -303,7 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section id="accept" style="padding-top:0"><div class="wrap">
-  <div class="eyebrow rv">Step 4 · Accept</div>
+  <div class="eyebrow rv">Step 5 · Accept</div>
   <h2 class="rv">Happy with it? Accept here.</h2>
   <p class="lead rv" style="margin-top:16px">You'll get a copy by email straight away, and I'll be in touch within one business day to book in week 1.</p>
   <div class="sign">
@@ -370,13 +411,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.4',
+const Q={proposal:'brett-aylen-ni80mn',version:'1.5',
   build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1700}},
   care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
-  adds:{gbp:{t:'Google Business Profile tune-up',p:250}}};
+  adds:{gbp:{t:'Google Business Profile tune-up',p:250}},
+  ads:{none:null,google:{t:'Google Ads management',setup:300,m:250},both:{t:'Google + Instagram & Facebook ads',setup:450,m:450}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m=n=>'$'+n.toLocaleString('en-AU'),inc=n=>'$'+(n*1.1).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
-const S={build:'concept',care:'plus',adds:[]};
+const S={build:'concept',care:'plus',ads:'none',adds:[]};
 
 $$('.opts').forEach(g=>g.addEventListener('change',e=>{
   const grp=g.dataset.group;if(grp==='care')return setCare(e.target.value);S[grp]=e.target.value;
@@ -397,9 +439,11 @@ function draw(){
   const rows=[[b.t,m(b.p)]];
   S.adds.forEach(k=>{const a=Q.adds[k];if(a.p){once+=a.p;rows.push([a.t,m(a.p)])}else rows.push([a.t,'Quote to follow'])});
   rows.push([c.t+', from launch',m(c.p)+' a month']);
+  const ad=Q.ads[S.ads];let mon=c.p;
+  if(ad){once+=ad.setup;mon+=ad.m;rows.push([ad.t+' setup',m(ad.setup)]);rows.push([ad.t,m(ad.m)+' a month']);rows.push(['Ad spend, paid to Google/Meta on your card','You set it'])}
   $('#lines').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
   $('#once').textContent=m(once);$('#onceInc').textContent=`+ GST · ${inc(once)} inc GST`;
-  $('#monthly').textContent=m(c.p);$('#monthlyInc').textContent=`+ GST · ${inc(c.p)} inc GST`;
+  $('#monthly').textContent=m(mon);$('#monthlyInc').textContent=`+ GST · ${inc(mon)} inc GST`;
   $('#dep').textContent=`To start: ${m(once/2)} + GST (half). The rest, ${m(once/2)} + GST, when it goes live.`;
 }
 draw();
@@ -410,7 +454,7 @@ $('#f').addEventListener('submit',async e=>{
   if(!v('name')||!v('position')||!v('org')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){err.textContent='Please fill in your name, position, business and email.';return}
   if(!$('#agree').checked){err.textContent='Please tick the box to accept.';return}
   const go=$('#go');go.disabled=true;go.textContent='Sending…';
-  const body={proposal:Q.proposal,version:Q.version,build:S.build,care:S.care,adds:S.adds,name:v('name'),position:v('position'),organisation:v('org'),abn:v('abn'),email:v('email'),message:v('msg'),agree:true,_honey:$('#hp').value};
+  const body={proposal:Q.proposal,version:Q.version,build:S.build,care:S.care,ads:S.ads,adds:S.adds,name:v('name'),position:v('position'),organisation:v('org'),abn:v('abn'),email:v('email'),message:v('msg'),agree:true,_honey:$('#hp').value};
   try{
     const r=await fetch('/api/quote-accept',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
