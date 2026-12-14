@@ -41,7 +41,7 @@ const PROPOSALS = {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.4',
+    version: '1.5',
     build: {
       concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
     },
@@ -51,6 +51,10 @@ const PROPOSALS = {
     },
     adds: {
       gbp: { title: 'Google Business Profile tune-up', price: 250 },
+    },
+    ads: {
+      google: { title: 'Google Ads management', setup: 300, monthly: 250 },
+      both: { title: 'Google + Instagram & Facebook ads', setup: 450, monthly: 450 },
     },
   },
 };
@@ -69,7 +73,15 @@ function priceWebsite(P, b) {
     else lines.push({ title: a.title, note: 'A quote only. No commitment.', price: 'Quote to follow' });
   });
   lines.push({ title: care.title, note: care.note, price: `${money(care.price)} a month` });
-  return { website: true, managed: false, lines, monthly: care.price, once, deposit: once / 2 };
+  let monthly = care.price;
+  const ad = b.ads && P.ads ? P.ads[b.ads] : null;
+  if (ad) {
+    once += ad.setup;
+    monthly += ad.monthly;
+    lines.push({ title: `${ad.title}: setup`, note: 'One-off. Ads built in your own Google/Meta accounts.', price: money(ad.setup) });
+    lines.push({ title: ad.title, note: 'Month to month. Ad spend is separate, paid by you straight to Google/Meta.', price: `${money(ad.monthly)} a month` });
+  }
+  return { website: true, managed: false, lines, monthly, once, deposit: once / 2, ads: ad ? b.ads : null };
 }
 
 const money = (n) => '$' + Number(n).toLocaleString('en-AU');
@@ -309,6 +321,7 @@ module.exports = async function handler(req, res) {
     if (b.pc) todo.push('Check the supplier price and stock for the PC before ordering.');
     if (isWeb) todo.push(`Invoice the deposit: ${money(q.deposit)} + GST (half the one-off).`, 'Before launch: copy every DNS record (Google MX, SPF, verification TXT) and set up the redirects.');
     if (isWeb && (b.adds || []).includes('film')) todo.push('Send a quote for the home film (Beat The Fire).');
+    if (isWeb && q.ads) todo.push('Ads chosen: get them to add you to their own Google Ads (and Meta) account with their card; agree the daily ad budget.');
     await resend(key, {
       from: FROM,
       to: [TO],
