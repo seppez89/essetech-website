@@ -1144,6 +1144,86 @@ PAGES.append({
 })
 
 
+# Managed AI Employees (15 Dec 2026). Strategy: diagnose -> send the fix first (free teardown)
+# -> 30-day fix, half up front / half when live -> rent out managed AI employees monthly
+# -> fractional AI officer. Source and reasoning: essetech-offer/ai-agency-playbook-2027.md.
+PAGES.append({
+    "file": "managed-ai-employees-adelaide.html",
+    "crumb": "Managed AI Employees Adelaide",
+    "title": "Managed AI Employees Adelaide | Run by an IT Firm | Essetech",
+    "description": "AI employees for Adelaide businesses, set up and run by an IT and cybersecurity firm. Free teardown first, a 30-day fix, then month to month.",
+    "service": {
+        "name": "Managed AI Employees Adelaide",
+        "alternateName": ["Managed AI agents Adelaide", "AI employees Adelaide", "AI agent management", "Fractional AI officer Adelaide", "AI agent security"],
+        "type": ["Managed AI agents", "AI employees", "AI agent security", "AI implementation"],
+        "description": "Essetech finds the one bottleneck holding a business back, fixes it in 30 days, then sets up and runs AI employees across the business month to month: their accounts, access, security, spend and results.",
+        "areaServed": [{"@type": "City", "name": "Adelaide"}, {"@type": "State", "name": "South Australia"}, {"@type": "Country", "name": "Australia"}],
+        "offer": {"description": "Free teardown first. The 30-day fix is a fixed price agreed before work starts, half up front and half when it is live. Managed AI employees are month to month with no lock-in."},
+    },
+    "contact_url": "/contact.html?service=ai#contactForm",
+    "body": lambda: "".join([
+        hero("Free teardown · 30-day fix · Month to month",
+             'AI employees, run by your <span class="gradient-text">IT team</span>',
+             ["We don't sell AI. We find the one thing holding your business back, fix it in 30 days, then run the AI employees that keep it fixed.",
+              "Essetech is an IT and cybersecurity business, so every AI employee we run gets its own account, only the access it needs, a spending limit and an off switch. You own the accounts from day one."],
+             "Request a Free Teardown"),
+        prose("quick-answer", 'The short <span class="text-fire-500">answer</span>',
+              ["<strong>A managed AI employee is an AI agent that does one job in your business every day, and that someone qualified looks after.</strong> We pick the job, set it up on your systems, check its work, keep it secure and report what it did each month. If it stops earning its keep, we change it or switch it off.",
+               "Most businesses don't need a chatbot on their website. They need old quotes followed up, the inbox sorted and the Monday numbers in one place. Those are the jobs we start with."]),
+        steps("how-it-works", 'How it <span class="text-fire-500">works</span>',
+              "We show you the fix before we ask for anything.",
+              [("Free teardown", "We look at your business from the outside: your website, reviews, how fast enquiries get answered and what your competitors are advertising. You get a short screen recording showing the biggest bottleneck and the first part of the fix, already built. No meeting needed."),
+               ("The 30-day fix", "One bottleneck, one fixed price, agreed before we start. Half up front, half when it's live and working. You keep everything we build."),
+               ("AI employees, managed monthly", "Once the bottleneck is fixed, we put AI employees on the next jobs worth taking over. We run them, check their work, keep them secure and send you a monthly report of what they did."),
+               ("A standing AI seat", "For larger teams, we sit in as your part-time IT and AI manager: we plan which jobs go to AI next, look after every AI employee and keep leadership informed.")]),
+        cards("ai-employees", 'AI employees we <span class="text-fire-500">run</span>',
+              "Each one does one named job. We start with the job that's costing you the most.",
+              [("Follow-up department", "Works through old quotes, lapsed customers and enquiries nobody got back to. Drafts the message, follows up on a schedule and hands warm replies to your team."),
+               ("Quote and tender reader", "Reads tender packs and long specs, pulls out scope, dates, risks and the questions to ask, and drafts the response for a person to check."),
+               ("Monday report", "Pulls the numbers from your systems every week into a one-page report: work won, work owed, jobs at risk and who needs a call."),
+               ("Inbox sorter", "Sorts the shared inbox, drafts replies in your tone and flags what needs a human. Nothing is sent without the rules you set."),
+               ("Company brain", "Your prices, policies, how-tos and past jobs in one place your staff can ask questions of, with sources. New starters get answers on day one."),
+               ("Old-tool replacement", "If you rent an outdated tool that does one job, we can build you your own version on systems you already pay for, and move your data across.")],
+              tint=True),
+        split("it-for-agents", 'Why your IT firm should run your <span class="text-fire-500">AI employees</span>',
+              ["An AI employee can read your email, open your files and send messages. That makes it a security question first and an AI question second.",
+               "We already manage accounts, access and security for businesses across Adelaide and Australia. Every AI employee we run is set up the same way we'd set up a new staff member, with tighter limits."],
+              "Every AI employee we run gets:",
+              ["Its own account, never a shared login or your personal one.",
+               "Only the access its job needs, reviewed each month.",
+               "A spending limit on AI usage, so there are no surprise bills.",
+               "A record of what it did, which you can read.",
+               "Human sign-off on anything it sends to customers, until you decide otherwise.",
+               "An off switch you can use yourself, any time.",
+               "Accounts in your business's name from day one. If you leave, everything stays with you."]),
+        prices("pricing", 'How we <span class="text-fire-500">charge</span>',
+               "All prices exclude GST. We agree a fixed price for the fix before any work starts.",
+               [("Teardown", "Your bottleneck and the first part of the fix", "Free", "No meeting needed"),
+                ("The 30-day fix", "One bottleneck, fixed", "Fixed price", "Half up front, half when it's live"),
+                ("Managed AI employees", "Run, checked and secured for you", "Monthly", "Month to month, no lock-in")],
+               'Need ongoing IT leadership as well? Our <a href="/fractional-it-manager-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">fractional IT manager</a> service covers both. Every published price is on our <a href="/pricing-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">pricing page</a>.',
+               tint=True),
+    ]),
+    "faq_title": 'Managed AI employees: <span class="text-fire-500">FAQs</span>',
+    "faq_intro": "Common questions about having AI employees set up and run for you.",
+    "faq": [
+        ("What is an AI employee?", "An AI agent that does one defined job in your business every day, such as following up old quotes, sorting the shared inbox or writing the weekly report. It works inside the systems you already use, with its own account and limited access."),
+        ("What is the free teardown?", "We look at your business from the outside and send you a short screen recording that shows the biggest thing holding you back and the first part of the fix, already built. There's no meeting and no obligation."),
+        ("How does the 30-day fix work?", "We pick one bottleneck with you and agree a fixed price before we start. Half is paid up front and half when it's live and working. You keep everything we build."),
+        ("Why not just set up the AI tools ourselves?", "You can. Most businesses find the hard part isn't switching a tool on. It's choosing the right job, giving the agent safe access, checking its work and keeping it running as the tools change every few months. That's the part we do."),
+        ("Is it safe to give an AI agent access to our systems?", "Only if it's set up properly. Each AI employee gets its own account, only the access its job needs, a spending limit and a log of what it did. Anything that goes to customers needs a person's sign-off until you decide otherwise."),
+        ("Do you sell AI receptionists or website chatbots?", 'We do set up AI call answering through the <a href="/ai-growth-system-adelaide.html">AI Growth System</a>, but for most businesses it isn\'t the first job to fix. The teardown tells you which job is.'),
+        ("Is there a lock-in contract?", "No. Managed AI employees are month to month. The accounts are in your business's name from day one, so if you stop, everything stays with you."),
+        ("Do you only work in Adelaide?", WHERE),
+    ],
+    "cta": ("See the fix before you pay for it", "Tell us your business and website. We'll send you a short video showing the biggest bottleneck we can see and the first part of the fix.", "Request a Free Teardown"),
+    "explore": pick("enablement", "growth", "ai", "fractional", "cyber", "pricing"),
+    "related": [("/ai-strategy-roadmap-adelaide.html", "Prefer a full plan first? The AI Action Plan"),
+                ("/ai-for-construction-adelaide.html", "AI for construction teams in Adelaide"),
+                ("/how-remote-delivery-works.html", "How we work with clients")],
+})
+
+
 def attr(text):
     return html.escape(text, quote=True)
 
