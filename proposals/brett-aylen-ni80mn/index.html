@@ -272,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li>Fast hosting, security certificate, daily backups</li>
         <li>brettaylen.com.au domain renewal included</li>
         <li>We watch it every day and fix anything that breaks</li>
-        <li>Text and photo changes whenever you ask</li>
+        <li><b>Your own simple editor:</b> change text and photos yourself, any time</li>
       </ul>
     </label>
     <label class="opt on rv" data-v="plus"><input type="radio" name="care" value="plus" checked><span class="badge">Recommended</span><span class="tick"></span>
@@ -281,6 +281,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="gst">$163.90 a month including GST</div>
       <ul>
         <li>Everything in Care</li>
+        <li><b>We make the changes for you, unlimited requests:</b> just email or text us</li>
         <li>New finished projects added for you: send the photos, we build the page</li>
         <li>A short monthly report: visitors, enquiries, Google searches</li>
         <li>Same-day changes</li>
@@ -327,8 +328,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
         <label class="f">Monthly plan, from launch</label>
         <div class="pick" id="pick">
-          <label data-v="basic"><input type="radio" name="care2" value="basic">Care<b>$99 / month</b>+ GST</label>
-          <label data-v="plus" class="on"><input type="radio" name="care2" value="plus" checked>Care Plus<b>$149 / month</b>+ GST</label>
+          <label data-v="basic"><input type="radio" name="care2" value="basic">Care<b>$99 / month</b>+ GST · you edit it</label>
+          <label data-v="plus" class="on"><input type="radio" name="care2" value="plus" checked>Care Plus<b>$149 / month</b>+ GST · we edit it, unlimited</label>
         </div>
         <label class="f" for="email">Email for your copy</label><input class="fi" id="email" type="email" autocomplete="email" value="info@brettaylen.com.au" required>
         <label class="f" for="msg">Anything you'd like changed or added? (optional)</label>
@@ -356,7 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <details><summary>Will my email stop working during the move?</summary><p>No. Your email runs on Google and stays there. We copy your email settings across before anything is switched, then send test emails both ways on launch night.</p></details>
     <details><summary>Will I lose my Google rankings?</summary><p>Your Passive House and eco homes pages keep the same web addresses, and every other old page points to its new one. We tell Google about the move the same night and watch for any drop over the following weeks.</p></details>
     <details><summary>What happens to my current hosting?</summary><p>Once the new site is live and checked, you can cancel your current hosting. The monthly plan here replaces it, domain renewal included. We'll tell you exactly what to cancel and when.</p></details>
-    <details><summary>Can I make changes myself?</summary><p>You don't need to. Send an email or a text with what you want changed and we do it. With the Journal extra, you can post news and project updates yourself from your phone.</p></details>
+    <details><summary>Can I make changes myself?</summary><p>Yes. On Care, you get your own simple editor to change text and photos yourself, from your computer or phone. On Care Plus, you don't need to: send an email or a text with what you want changed and we do it, as many requests as you like.</p></details>
     <details><summary>Can I change my mind about the monthly plan?</summary><p>Yes. It's month to month. Switch plans any month, or end it with 30 days' notice.</p></details>
   </div>
 </div></section>
@@ -369,7 +370,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 // PRICES LIVE IN TWO PLACES: here and PROPOSALS['brett-aylen-ni80mn'] in /api/quote-accept.js. Change both and bump version.
-const Q={proposal:'brett-aylen-ni80mn',version:'1.3',
+const Q={proposal:'brett-aylen-ni80mn',version:'1.4',
   build:{concept:{t:'Website: finish the concept, domain and hosting connected',p:1700}},
   care:{basic:{t:'Care plan',p:99},plus:{t:'Care Plus plan',p:149}},
   adds:{gbp:{t:'Google Business Profile tune-up',p:250}}};

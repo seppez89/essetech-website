@@ -41,13 +41,13 @@ const PROPOSALS = {
     kind: 'website',
     client: 'Brett Aylen Architecture',
     url: ORIGIN + '/proposals/brett-aylen-ni80mn/',
-    version: '1.3',
+    version: '1.4',
     build: {
       concept: { title: 'Website: finish the concept, domain and hosting connected', note: 'Fixed price (normally $1,990). Half now, half at launch. About 3 weeks.', price: 1700 },
     },
     care: {
-      basic: { title: 'Care plan', note: 'Hosting, domain renewal, backups, monitoring, changes on request. Starts at launch, month to month, 30 days to end.', price: 99 },
-      plus: { title: 'Care Plus plan', note: 'Everything in Care, new projects added for you, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 149 },
+      basic: { title: 'Care plan', note: 'Hosting, domain renewal, backups, monitoring, and your own editor to make changes yourself. Starts at launch, month to month, 30 days to end.', price: 99 },
+      plus: { title: 'Care Plus plan', note: 'Everything in Care, plus we make the changes for you, unlimited requests; new projects added for you, monthly report, same-day changes. Starts at launch, month to month, 30 days to end.', price: 149 },
     },
     adds: {
       gbp: { title: 'Google Business Profile tune-up', price: 250 },
