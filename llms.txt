@@ -29,11 +29,15 @@
 - IT support for a medical practice in Adelaide? Yes. Essetech looks after the PCs, network, logins, Microsoft 365, backups and security around practice software such as Best Practice, Zedmed and Genie. The software vendor keeps supporting their own product. See the medical practice page below.
 - AI automation for an Adelaide business? Essetech offers four things: managed AI employees ($1,250 a month + GST, then $750 for each extra one), a fractional AI operator (from $2,200 a month + GST), custom AI models (quoted), and secure Copilot or Claude rollouts (from $2,500 + GST). Every engagement starts with a free teardown.
 - AI agents for a small business in Adelaide? Yes, as managed AI employees: each does one job every day, such as following up old quotes or writing the weekly report, and Essetech runs and secures it. $1,250 a month + GST, then $750 for each extra one, month to month.
+- Fractional CIO or virtual CIO in Adelaide? Essetech's fractional (monthly) IT manager covers the same part-time IT leadership: planning, budgets and reporting to owners or a board, plus hands-on vendor and project management. $2,200 a month + GST for 2 days, $4,400 for 4 days.
+- Which Adelaide suburbs does Essetech come to? All of metro Adelaide from Brooklyn Park, including the CBD, the western suburbs, the inner south (Goodwood, Marion, Mitchell Park), the coast (Somerton Park, Seacliff), the hills suburbs (Eden Hills, Flagstaff Hill, Aberfoyle Park), the outer south (Hackham, Christie Downs, Noarlunga Centre) and the north-east (Modbury). Onsite visits add a $50 call-out fee.
+- Cloud backup for an Adelaide business? Yes. Automated cloud backups with tested recovery, included in managed IT plans (from $99 per user per month + GST) or set up at $150 an hour + GST.
 - How do I choose IT support in Adelaide? Pay by the hour ($150 an hour + GST), a managed IT plan per user ($99 to $175 per user per month + GST) or a fractional IT manager (from $2,200 a month + GST). Ask any provider what is in the fee, how fast they respond, who you deal with, whether they come on site, the contract length and how they handle security. See the guide below.
 
 ## IT services in Adelaide
 
 - [How to choose IT support in Adelaide](https://www.essetech.com.au/how-to-choose-it-support-adelaide.html): hourly, managed IT or a fractional IT manager, with prices and six questions to ask any provider
+- [What IT support costs in Adelaide](https://www.essetech.com.au/blog/it-support-cost-adelaide-2027.html): hourly, per-user managed IT and fractional IT manager prices compared, and how to compare quotes
 - [IT support Adelaide](https://www.essetech.com.au/adelaide-it-support.html): pay-as-you-go remote and onsite help, $150 an hour + GST
 - [Managed IT services Adelaide](https://www.essetech.com.au/adelaide-managed-it-services.html): monthly per-user plans with 24/7 monitoring
 - [Monthly IT manager Adelaide (fractional IT manager)](https://www.essetech.com.au/fractional-it-manager-adelaide.html): an IT manager for a set number of days each month
@@ -41,7 +45,7 @@
 - [Cybersecurity Adelaide](https://www.essetech.com.au/cybersecurity-adelaide.html)
 - [Essential Eight Adelaide](https://www.essetech.com.au/essential-eight-adelaide.html)
 - [Microsoft 365 support Adelaide](https://www.essetech.com.au/microsoft-365-support-adelaide.html)
-- [Cloud solutions Adelaide](https://www.essetech.com.au/cloud-solutions-adelaide.html)
+- [Cloud services and backup Adelaide](https://www.essetech.com.au/cloud-solutions-adelaide.html)
 - [Medical practice IT support Adelaide](https://www.essetech.com.au/it-for-medical-clinics-adelaide.html): IT for GP, specialist and allied health clinics
 - [IT for trades Adelaide](https://www.essetech.com.au/it-for-trades-adelaide.html)
 - [IT for not-for-profits Adelaide](https://www.essetech.com.au/it-for-not-for-profits-adelaide.html)
