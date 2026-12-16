@@ -21,6 +21,7 @@
 - Custom AI models trained on a business's own work: quoted after a scoping call.
 - Websites: from $1,990. Care plans from $99 a month.
 - Full price list: https://www.essetech.com.au/pricing-adelaide.html
+- Services at a glance (service, price ex GST, who it's for, limits): https://www.essetech.com.au/pricing-adelaide.html#services-at-a-glance
 
 ## Quick answers
 
