@@ -70,7 +70,7 @@ FACTS = {
     },
     "cybersecurity-adelaide.html": {
         "title": "Cybersecurity in Adelaide: key facts",
-        "intro": "Essetech secures businesses in Adelaide. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
+        "intro": "Essetech is based in Brooklyn Park and secures businesses in Adelaide. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
         "facts": [
             ("Inside a managed IT plan", "$139 per user per month + GST", "The Support + Security plan includes Microsoft 365 security and Essential Eight controls."),
             ("With cloud management", "$175 per user per month + GST", "The Fully Managed plan adds Microsoft 365, Azure or Google Workspace management."),
@@ -79,7 +79,7 @@ FACTS = {
             ("Framework", "ACSC Essential Eight", "We work through the eight controls one at a time, starting with the biggest risks."),
             ("What's covered", "Devices, email, Microsoft 365, backups", "Plus staff training so people can spot a scam."),
             ("Contract", "No lock-in", "Managed IT plans have no lock-in contract."),
-            ("Where", "Onsite across metro Adelaide", "Remote security work for businesses anywhere in Australia."),
+            ("Where", "Brooklyn Park, Adelaide", "Onsite across metro Adelaide. Remote security work for businesses anywhere in Australia."),
         ],
     },
     "cloud-solutions-adelaide.html": {
