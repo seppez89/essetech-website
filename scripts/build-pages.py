@@ -1225,6 +1225,158 @@ def head(page):
 '''
 
 
+NATIONAL_FILE = "ai-automation-consultant-australia.html"
+NATIONAL_TITLE = "AI Automation Consultant Australia: Workflows & AI Setup"
+NATIONAL_DESCRIPTION = (
+    "Essetech automates quotes, follow-ups and reports remotely across Australia from Adelaide. "
+    "Written scope before build. AI employees are $1,250 a month + GST."
+)
+NATIONAL_OFFER = (
+    "Managed AI employees: $1,250 a month + GST, then $750 a month for each extra one. "
+    "Microsoft Copilot or Claude rollout: from $2,500 + GST. "
+    "Fractional AI operator: from $2,200 a month + GST. "
+    "Custom AI models are quoted after a scoping call."
+)
+
+
+def visible_faqs(content):
+    """Questions and answers as a reader sees them, for an exact FAQPage match."""
+    section = re.search(r'<section id="faq"[^>]*>.*?</section>', content, re.S)
+    if not section:
+        raise SystemExit("national page: FAQ section not found")
+
+    def clean(raw):
+        text = re.sub(r"<[^>]+>", "", raw)
+        text = html.unescape(text)
+        return re.sub(r"\s+", " ", text).strip()
+
+    pairs = re.findall(
+        r'<span class="font-semibold text-navy-900 pr-4">(.*?)</span>\s*'
+        r'<span class="faq-icon.*?</span>\s*</button>\s*'
+        r'<div class="faq-answer[^"]*">(.*?)</div>',
+        section.group(0),
+        re.S,
+    )
+    faqs = [(clean(q), clean(a)) for q, a in pairs]
+    if len(faqs) < 2:
+        raise SystemExit("national page: could not read the visible FAQ")
+    return faqs
+
+
+def national_jsonld(title, description, faqs):
+    """One connected @graph. schema-identity.py rewrites the business and website nodes."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("schema_identity", Path(__file__).with_name("schema-identity.py"))
+    ident = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ident)
+    url = BASE + "/" + NATIONAL_FILE
+    page_id, service_id, faq_id, crumb_id = url + "#webpage", url + "#service", url + "#faq", url + "#breadcrumb"
+    graph = [
+        ident.org_slim(),
+        ident.website(),
+        {
+            "@type": "WebPage",
+            "@id": page_id,
+            "url": url,
+            "name": title,
+            "description": description,
+            "inLanguage": "en-AU",
+            "isPartOf": {"@id": ident.SITE_ID},
+            "about": {"@id": service_id},
+            "mainEntity": {"@id": service_id},
+            "breadcrumb": {"@id": crumb_id},
+            "hasPart": {"@id": faq_id},
+            "publisher": {"@id": ident.ORG_ID},
+        },
+        {
+            "@type": "Service",
+            "@id": service_id,
+            "name": "AI Automation Consultant Australia",
+            "alternateName": ["AI automation consultant", "AI automation consultant Australia"],
+            "url": url,
+            "provider": ident.provider(),
+            "areaServed": [{"@type": "Country", "name": "Australia"}, {"@type": "City", "name": "Adelaide"}],
+            "description": (
+                "AI automation for Australian businesses. Essetech automates quotes, follow-ups and reports, "
+                "builds the workflow remotely across Australia from Adelaide, and agrees a written scope and price before a project starts."
+            ),
+            "serviceType": ["AI automation", "Managed AI employees", "Microsoft Copilot rollout", "Claude rollout"],
+            "offers": {
+                "@type": "Offer",
+                "url": url,
+                "priceCurrency": "AUD",
+                "availability": "https://schema.org/InStock",
+                "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "priceCurrency": "AUD",
+                    "minPrice": 1250,
+                    "valueAddedTaxIncluded": False,
+                    "description": NATIONAL_OFFER,
+                },
+            },
+        },
+        {
+            "@type": "FAQPage",
+            "@id": faq_id,
+            "isPartOf": {"@id": page_id},
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": crumb_id,
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "AI Automation Consultant Australia", "item": url},
+            ],
+        },
+    ]
+    payload = {"@context": "https://schema.org", "@graph": graph}
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    written = json.loads(raw)
+    faq_node = next(node for node in written["@graph"] if node.get("@type") == "FAQPage")
+    got = [(q["name"], q["acceptedAnswer"]["text"]) for q in faq_node["mainEntity"]]
+    if got != faqs:
+        raise SystemExit("national page: FAQPage JSON-LD does not match the visible FAQ")
+    return '    <script type="application/ld+json">%s</script>' % raw
+
+
+def set_attr(content, pattern, value):
+    escaped = html.escape(value, quote=True)
+    updated, n = re.subn(pattern, lambda m: m.group(1) + escaped + m.group(3), content, count=1)
+    if n != 1:
+        raise SystemExit("national page: could not set " + pattern)
+    return updated
+
+
+def apply_national_seo(content):
+    """Title, description and one @graph for the Australia automation page only."""
+    title, description = NATIONAL_TITLE, NATIONAL_DESCRIPTION
+    if not 55 <= len(title) <= 62 or not 145 <= len(description) <= 158:
+        raise SystemExit("national page: title %d or description %d outside the target length" % (len(title), len(description)))
+    faqs = visible_faqs(content)
+    content = set_attr(content, r"(<title>)(.*?)(</title>)", title)
+    content = set_attr(content, r'(<meta name="description" content=")(.*?)(">)', description)
+    content = set_attr(content, r'(<meta property="og:title" content=")(.*?)(">)', title)
+    content = set_attr(content, r'(<meta property="og:description" content=")(.*?)(">)', description)
+    content = set_attr(content, r'(<meta name="twitter:title" content=")(.*?)(">)', title)
+    content = set_attr(content, r'(<meta name="twitter:description" content=")(.*?)(">)', description)
+    block = national_jsonld(title, description, faqs)
+    content, n = re.subn(
+        r'(?:[ \t]*<script type="application/ld\+json">.*?</script>\s*)+',
+        block + "\n\n",
+        content,
+        count=1,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit("national page: JSON-LD block was not replaced")
+    print("national %-42s title %d, description %d, %d FAQ answers matched" % (NATIONAL_FILE, len(title), len(description), len(faqs)))
+    return content
+
+
 def main():
     shell = open(SHELL, encoding="utf-8").read()
     styles = shell[shell.index('    <link rel="stylesheet" href="/tailwind.css">'):shell.index("<main")]
@@ -1253,6 +1405,7 @@ def main():
         content = re.sub(r"<!-- AI FIT CHECK START -->.*?<!-- AI FIT CHECK END -->", lambda _: component.strip(), content, flags=re.S)
     else:
         content = content.replace('    <section id="what-to-automate-first"', component + '\n    <section id="what-to-automate-first"', 1)
+    content = apply_national_seo(content)
     national.write_text(content, encoding="utf-8")
 
 
