@@ -15,6 +15,7 @@ Every number here must match pricing-adelaide.html. When a price changes:
 
 Safe to run repeatedly: it replaces the panel between the KEY FACTS markers.
 """
+import html
 import re
 import sys
 
@@ -218,7 +219,76 @@ FACTS = {
             ("Where", "Onsite across metro Adelaide", "Remote advice for businesses anywhere in Australia."),
         ],
     },
+    # National page. Prices and the checked date are copied from pricing-adelaide.html
+    # and llms.txt (11 November 2026), not the newer date on the Adelaide panels.
+    # layout "table" is only for this page: an HTML table is what answer engines extract.
+    "ai-automation-consultant-australia.html": {
+        "layout": "table",
+        "title": "AI automation in Australia: key facts",
+        "intro": "Essetech is an AI automation consultant for Australian businesses. It is based in Brooklyn Park, South Australia, and run by its founder, Jonathon Battifuoco. The work is delivered remotely across Australia, with a written scope and a fixed price before anything is built.",
+        "checked_iso": "2026-11-11",
+        "checked_text": "11 November 2026",
+        "updated_iso": "2026-11-11",
+        "updated_text": "11 November 2026",
+        "facts": [
+            ("Service", "AI automation consulting for Australian businesses. Typical first workflows are quotes, follow-ups, shared inboxes and reports. Businesses in Adelaide can start with the <a href=\"/ai-consultant-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">AI consultant in Adelaide</a>."),
+            ("Coverage", "Remote across Australia, based in Brooklyn Park, SA."),
+            ("Founder / contact", "<a href=\"/about.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">Jonathon Battifuoco</a>, founder. Call 0404 311 791 or email support@essetech.com.au."),
+            ("Starting prices", "Managed AI employees: $1,250 a month + GST, then $750 a month for each extra one. <a href=\"/microsoft-copilot-consultant-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">Microsoft Copilot</a> or Claude rollout: from $2,500 + GST. Fractional AI operator: from $2,200 a month + GST. Custom AI models are quoted after a scoping call."),
+            ("Scope model", "Written scope and fixed price before build. Nothing starts until you have agreed the price."),
+            ("Data & security approach", "We review the selected business AI tools, plan terms, access permissions and retention settings before connecting company information. Your team gets a written policy on what information may be entered and which outputs need a person's review. Data processing and storage depend on the provider and deployment agreed during scoping."),
+        ],
+    },
 }
+
+
+def table_panel(page):
+    """Key facts as an HTML table. Used only where FACTS[page]['layout'] == 'table'."""
+    data = FACTS[page]
+    iso, text = data["checked_iso"], data["checked_text"]
+    updated_iso, updated_text = data["updated_iso"], data["updated_text"]
+    rows_data = list(data["facts"]) + [
+        ("Prices checked", '<time datetime="%s">%s</time>' % (iso, text)),
+        ("Updated", '<time datetime="%s">%s</time>' % (updated_iso, updated_text)),
+    ]
+    rows = []
+    for index, (label, detail) in enumerate(rows_data):
+        border = ' class="border-b border-gray-100"' if index < len(rows_data) - 1 else ""
+        rows.append(
+            '                        <tr%s>\n'
+            '                            <th scope="row" class="text-left px-5 py-4 font-semibold text-navy-900">%s</th>\n'
+            '                            <td class="px-5 py-4 text-gray-700 leading-relaxed">%s</td>\n'
+            '                        </tr>' % (border, html.escape(label), detail)
+        )
+    return (
+        START
+        + '    <section class="py-10 md:py-14 bg-white" aria-labelledby="key-facts">\n'
+        + '        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">\n'
+        + '            <div class="rounded-3xl border border-navy-100 bg-navy-50 p-6 sm:p-8 lg:p-10">\n'
+        + '                <h2 id="key-facts" class="text-2xl sm:text-3xl font-black text-navy-900">%s</h2>\n' % data["title"]
+        + '                <p class="mt-3 max-w-3xl text-gray-600 leading-relaxed">%s</p>\n' % data["intro"]
+        + '                <div class="table-wrap mt-8 bg-white rounded-2xl shadow-sm border border-gray-100">\n'
+        + '                    <table class="compare-table w-full text-sm">\n'
+        + '                        <thead>\n'
+        + '                            <tr class="border-b border-gray-100 bg-navy-50">\n'
+        + '                                <th scope="col" class="text-left px-5 py-4 font-bold text-navy-900">Fact</th>\n'
+        + '                                <th scope="col" class="text-left px-5 py-4 font-bold text-navy-900">Detail</th>\n'
+        + '                            </tr>\n'
+        + '                        </thead>\n'
+        + '                        <tbody>\n'
+        + "\n".join(rows) + "\n"
+        + '                        </tbody>\n'
+        + '                    </table>\n'
+        + '                </div>\n'
+        + '                <p class="mt-8 text-sm text-gray-600">Prices are in Australian dollars and exclude GST. '
+          'Prices checked <time datetime="%s">%s</time>. Updated <time datetime="%s">%s</time>. '
+          '<a href="/pricing-adelaide.html" class="font-semibold text-fire-600 underline hover:text-fire-700">See the full price list</a>.</p>\n'
+          % (iso, text, updated_iso, updated_text)
+        + "            </div>\n"
+        + "        </div>\n"
+        + "    </section>\n"
+        + END
+    )
 
 
 def panel(page):
@@ -253,7 +323,7 @@ def panel(page):
 def main():
     for page in FACTS:
         html = open(page, encoding="utf-8").read()
-        block = panel(page)
+        block = table_panel(page) if FACTS[page].get("layout") == "table" else panel(page)
         if START in html:
             html = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, html, flags=re.S)
             action = "refreshed"
