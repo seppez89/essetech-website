@@ -83,18 +83,30 @@ FACTS = {
             ("Where", "Brooklyn Park, Adelaide", "Onsite across metro Adelaide. Remote security work for businesses anywhere in Australia."),
         ],
     },
+    # Cloud services page. Prices come from pricing-adelaide.html and llms.txt.
+    # layout "table" matches the Australia AI automation page: an HTML table is
+    # what answer engines extract. Dates are page-specific so a later rebuild
+    # of the other panels does not move this page back to 11 December 2026.
     "cloud-solutions-adelaide.html": {
-        "title": "Cloud solutions in Adelaide: key facts",
-        "intro": "Essetech moves Adelaide businesses onto Microsoft 365, Azure, AWS or Google Workspace, then looks after the setup day to day. Essetech is a Microsoft AI Cloud Partner.",
+        "layout": "table",
+        "title": "Cloud services in Adelaide: key facts",
+        "intro": "Essetech provides cloud services for Adelaide businesses from Brooklyn Park, SA. The work covers Microsoft 365, Azure, AWS and Google Workspace, cloud backup, and ongoing management. Essetech is a Microsoft AI Cloud Partner.",
+        "checked_iso": "2026-12-25",
+        "checked_text": "25 December 2026",
+        "updated_iso": "2026-12-25",
+        "updated_text": "25 December 2026",
         "facts": [
-            ("Microsoft 365 migration", "Fixed fee, quoted first", "Simple email and file migrations are priced before work starts."),
-            ("Larger migrations", "Quoted per project", "Based on users, data volume and the systems involved."),
-            ("Ongoing management", "$175 per user per month + GST", "Cloud management is part of the Fully Managed IT plan."),
-            ("First step", "A free cloud assessment", "We look at what you run now and recommend the platform that fits."),
-            ("Platforms", "Microsoft 365, Azure, AWS, Google Workspace", "Microsoft 365 suits most businesses."),
-            ("During the move", "Old and new systems run side by side", "We test before switching so your team can keep working."),
-            ("Security", "Set up as part of the move", "Multi-factor authentication, encryption, access controls and regular reviews."),
-            ("Where", "Onsite across metro Adelaide", "Remote migrations for businesses anywhere in Australia."),
+            ("Service", "Cloud services for Adelaide businesses: Microsoft 365, Azure and cloud backup, plus migration and ongoing management. Day to day Microsoft 365 help is <a href=\"/microsoft-365-support-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">Microsoft 365 support in Adelaide</a>."),
+            ("Platforms", "Microsoft 365, Azure, AWS and Google Workspace. Microsoft 365 suits most businesses."),
+            ("Cloud backup", "Included in managed IT, or set up at $150 an hour + GST. Automated cloud backups with tested recovery. Managed IT plans start from $99 per user per month + GST."),
+            ("Microsoft 365 migration", "Fixed fee, quoted before work starts. Simple email and file migrations. Larger migrations are quoted per project, based on users, data volume and the systems involved."),
+            ("Ongoing cloud management", "$175 per user per month + GST. Cloud management is part of the Fully Managed IT plan. Published prices are on the <a href=\"/pricing-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">Adelaide pricing page</a>."),
+            ("24/7 monitoring", "$15 per device per month + GST. Servers, PCs and Microsoft 365, with alerts acted on. Included in managed IT tiers."),
+            ("Managed IT", "From $99 per user per month + GST. Three plans. 24/7 monitoring is included in each."),
+            ("First step", "A free cloud assessment. We look at what you run now and recommend the platform that fits."),
+            ("Security", "Set up as part of the move: multi-factor authentication, encryption, access controls and regular reviews. Broader protection is <a href=\"/cybersecurity-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">cybersecurity in Adelaide</a>."),
+            ("IT support", "Pay as you go <a href=\"/adelaide-it-support.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">IT support in Adelaide</a> is $150 an hour + GST in business hours."),
+            ("Location", "Brooklyn Park, Adelaide SA. Onsite across metro Adelaide. Remote migrations for businesses anywhere in Australia."),
         ],
     },
     "fractional-it-manager-adelaide.html": {
