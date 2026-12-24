@@ -71,7 +71,7 @@ FACTS = {
     },
     "cybersecurity-adelaide.html": {
         "title": "Cybersecurity in Adelaide: key facts",
-        "intro": "Essetech is based in Brooklyn Park and secures businesses in Adelaide. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
+        "intro": "Essetech provides cybersecurity Adelaide businesses can use onsite across metro Adelaide, from Brooklyn Park, SA. The work follows the Australian Cyber Security Centre's Essential Eight and covers Microsoft 365, devices, email, backups and staff training.",
         "facts": [
             ("Inside a managed IT plan", "$139 per user per month + GST", "The Support + Security plan includes Microsoft 365 security and Essential Eight controls."),
             ("With cloud management", "$175 per user per month + GST", "The Fully Managed plan adds Microsoft 365, Azure or Google Workspace management."),
@@ -207,7 +207,7 @@ FACTS = {
     },
     "it-consulting-adelaide.html": {
         "title": "IT consulting in Adelaide: key facts",
-        "intro": "Essetech provides IT consulting to businesses in Adelaide. It is run by its founder, Jonathon Battifuoco, from Brooklyn Park.",
+        "intro": "Essetech provides IT consulting Adelaide businesses use for reviews, planning and vendor advice. It is run by its founder, Jonathon Battifuoco, from Brooklyn Park, SA.",
         "facts": [
             ("One-off advice", "$150 an hour + GST", "In business hours, billed only for the time spent."),
             ("Ongoing IT leadership", "$2,200 a month + GST", "A fractional IT manager for 2 days a month. 4 days is $4,400."),

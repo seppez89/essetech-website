@@ -168,6 +168,11 @@
       "permanent": true
     },
     {
+      "source": "/case-studies/deidentified-network-remediation",
+      "destination": "/case-studies/deidentified-network-remediation/",
+      "permanent": true
+    },
+    {
       "source": "/cyber-security/",
       "destination": "/cybersecurity-adelaide.html",
       "permanent": true
