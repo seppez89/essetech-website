@@ -31,6 +31,11 @@
       "permanent": true
     },
     {
+      "source": "/ai-email-assistant-for-builders-adelaide",
+      "destination": "/ai-email-assistant-for-builders-adelaide.html",
+      "permanent": true
+    },
+    {
       "source": "/ai-for-construction-adelaide",
       "destination": "/ai-for-construction-adelaide.html",
       "permanent": true

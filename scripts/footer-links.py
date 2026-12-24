@@ -19,6 +19,7 @@ import sys
 
 LINKS = [
     ("/ai-for-construction-adelaide.html", "AI for Construction"),
+    ("/ai-email-assistant-for-builders-adelaide.html", "AI Email Assistant for Builders"),
     ("/managed-ai-employees-adelaide.html", "Managed AI Employees"),
     ("/fractional-ai-operator-adelaide.html", "Fractional AI Operator"),
     ("/custom-ai-models-adelaide.html", "Custom AI Models"),
