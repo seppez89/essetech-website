@@ -257,7 +257,7 @@
         @media (min-width:640px){.ctas{flex-direction:row;flex-wrap:wrap;align-items:center}}
         .lnk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#d23c1f;transition:gap .3s cubic-bezier(.34,1.56,.64,1)}
         .lnk:hover{gap:10px;text-decoration:underline;text-underline-offset:3px}
-        .sec-navy .lnk{color:#ff8a62}
+        .sec-navy .lnk,.card-dark .lnk{color:#ff8a62}
 
         /* Chips and pill links */
         .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -492,10 +492,11 @@
         @media (min-width:1024px){.founder-copy p{font-size:18px}}
 
         /* Key facts (generated block): restyle the wrapper only */
-        section[aria-labelledby="key-facts"]{background:#f7f5f0;padding:0 0 88px}
-        section[aria-labelledby="key-facts"]>div>div{background:#fff;border:1px solid rgba(13,21,48,.08);border-radius:24px;box-shadow:inset 0 1px 0 #fff,0 6px 0 -1px #e4ddcf,0 34px 56px -30px rgba(13,21,48,.38)}
-        section[aria-labelledby="key-facts"] h2{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;letter-spacing:-.03em;color:#0b1226}
-        @media (min-width:768px){section[aria-labelledby="key-facts"]{padding-bottom:120px}}
+        section[aria-labelledby="key-facts"],section[aria-labelledby="core-it-pages"]{background:#f7f5f0;padding:0 0 88px}
+        section[aria-labelledby="key-facts"]{padding-bottom:24px}
+        section[aria-labelledby="key-facts"]>div>div,section[aria-labelledby="core-it-pages"]>div>div{background:#fff;border:1px solid rgba(13,21,48,.08);border-radius:24px;box-shadow:inset 0 1px 0 #fff,0 6px 0 -1px #e4ddcf,0 34px 56px -30px rgba(13,21,48,.38)}
+        section[aria-labelledby="key-facts"] h2,section[aria-labelledby="core-it-pages"] h2{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;letter-spacing:-.03em;color:#0b1226}
+        @media (min-width:768px){section[aria-labelledby="key-facts"]{padding-bottom:28px}section[aria-labelledby="core-it-pages"]{padding-bottom:120px}}
 
         /* FAQ on navy */
         .faq-list{display:grid;gap:12px}
@@ -776,7 +777,7 @@
                     <div>
                         <span class="eyebrow">Two services, one Adelaide team</span>
                         <h2 class="h2x">Managed IT <span class="gradient-text nowrap">+ AI Enablement</span></h2>
-                        <p class="lede">We run your helpdesk, security and Microsoft 365 every day. And we roll AI out across your whole business <span class="hi">so the work gets faster and your client data stays put</span>. Take one or both. Either way it is one team and one number to call, onsite in Adelaide and remote Australia-wide.</p>
+                        <p class="lede">We run your helpdesk, security and <a href="/microsoft-365-support-adelaide.html" class="lnk">Microsoft 365 support</a> every day. And we roll AI out across your whole business <span class="hi">so the work gets faster and your client data stays put</span>. Take one or both. Either way it is one team and one number to call, onsite in Adelaide and remote Australia-wide.</p>
                         <div class="chips"><span class="chip">Helpdesk</span><span class="chip">Cybersecurity</span><span class="chip">Microsoft 365 &amp; Cloud</span><span class="chip">Secure AI Rollout</span><span class="chip">Staff AI Training</span><span class="chip">Managed AI Service</span></div>
                         <div class="ctas">
                             <a href="/adelaide-managed-it-services.html" class="btn btn-fire">See managed IT <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
@@ -815,10 +816,10 @@
                 <div class="card svc rv" data-view data-tilt style="--d:0.12s">
                     <div class="ico"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div>
                     <h3 class="h3x">Managed IT &mdash; the whole lot</h3>
-                    <p class="body">One plan, one monthly bill, one number to call. Your helpdesk, your security and your cloud all looked after by the same team. See our <a href="/adelaide-managed-it-services.html" class="lnk">managed IT services Adelaide</a> page, or book <a href="/adelaide-it-support.html" class="lnk">IT support Adelaide</a> when you only need a fix.</p>
-                    <ul class="ticks"><li style="--i:0"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>A helpdesk your staff can actually ring</span></li><li style="--i:1"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>Cybersecurity built in, not bolted on</span></li><li style="--i:2"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>Microsoft 365 and cloud kept running</span></li><li style="--i:3"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>Most problems fixed before you notice</span></li></ul>
+                    <p class="body">One plan, one monthly bill, one number to call. Your helpdesk, your security and your cloud all looked after by the same team. See our <a href="/adelaide-managed-it-services.html" class="lnk">managed IT services Adelaide</a> page, or book <a href="/adelaide-it-support.html" class="lnk">IT support Adelaide</a> when you only need a fix. Day to day Outlook, Teams and SharePoint help is on our <a href="/microsoft-365-support-adelaide.html" class="lnk">Microsoft 365 support Adelaide</a> page.</p>
+                    <ul class="ticks"><li style="--i:0"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>A helpdesk your staff can actually ring</span></li><li style="--i:1"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>Cybersecurity built in, not bolted on</span></li><li style="--i:2"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span><a href="/microsoft-365-support-adelaide.html" class="lnk">Microsoft 365</a> and cloud kept running</span></li><li style="--i:3"><span class="tick"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" d="M5 13l4 4L19 7"/></svg></span><span>Most problems fixed before you notice</span></li></ul>
                     <div class="svc-links"><a href="/adelaide-managed-it-services.html" class="lnk">See the plan &rarr;</a>
-                        <p class="svc-also">Or on its own: <a href="/adelaide-it-support.html">IT Support</a> &middot; <a href="/cybersecurity-adelaide.html">Cybersecurity</a> &middot; <a href="/cloud-solutions-adelaide.html">Cloud</a></p>
+                        <p class="svc-also">Or on its own: <a href="/adelaide-it-support.html">IT Support</a> &middot; <a href="/cybersecurity-adelaide.html">Cybersecurity</a> &middot; <a href="/microsoft-365-support-adelaide.html">Microsoft 365</a> &middot; <a href="/cloud-solutions-adelaide.html">Cloud</a></p>
                     </div>
                 </div>
                 <div class="card svc rv" data-view data-tilt style="--d:0.24s">
@@ -833,9 +834,15 @@
             <!-- MORE SERVICES START -->
             <div class="rv" data-view style="margin-top:64px">
                 <p class="pills-label">More ways we help</p>
-                <div class="pills"><a href="/ai-consultant-adelaide.html" class="pill-link">AI Consultant</a><a href="/microsoft-copilot-consultant-adelaide.html" class="pill-link">Microsoft Copilot Setup</a><a href="/microsoft-365-support-adelaide.html" class="pill-link">Microsoft 365 Support</a><a href="/essential-eight-adelaide.html" class="pill-link">Essential Eight</a><a href="/it-consulting-adelaide.html" class="pill-link">IT consulting Adelaide</a><a href="/cybersecurity-adelaide.html" class="pill-link">Cybersecurity Adelaide</a><a href="/pricing-adelaide.html" class="pill-link">Pricing</a></div>
+                <div class="pills"><a href="/ai-consultant-adelaide.html" class="pill-link">AI Consultant</a><a href="/microsoft-copilot-consultant-adelaide.html" class="pill-link">Microsoft Copilot Setup</a><a href="/microsoft-365-support-adelaide.html" class="pill-link">Microsoft 365 Support</a><a href="/essential-eight-adelaide.html" class="pill-link">Essential Eight</a><a href="/it-consulting-adelaide.html" class="pill-link">IT consulting Adelaide</a><a href="/cybersecurity-adelaide.html" class="pill-link">Cybersecurity Adelaide</a><a href="/pricing-adelaide.html" class="pill-link">Pricing</a><a href="/blog/it-support-cost-adelaide-2027.html" class="pill-link">IT support costs in Adelaide</a></div>
             </div>
             <!-- MORE SERVICES END -->
+            <!-- CORE PAGES START -->
+            <div class="rv" data-view style="margin-top:40px">
+                <p class="pills-label">Adelaide IT, in more detail</p>
+                <div class="pills"><a href="/adelaide-managed-it-services.html" class="pill-link">Managed IT services Adelaide</a><a href="/adelaide-it-support.html" class="pill-link">IT support Adelaide</a><a href="/microsoft-365-support-adelaide.html" class="pill-link">Microsoft 365 support Adelaide</a><a href="/blog/it-support-cost-adelaide-2027.html" class="pill-link">What IT support costs in Adelaide</a></div>
+            </div>
+            <!-- CORE PAGES END -->
         </div>
     </section>
 
@@ -1067,6 +1074,15 @@
         </div>
     </section>
     <!-- KEY FACTS END -->
+
+    <section class="py-10 md:py-14 bg-white" aria-labelledby="core-it-pages">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl border border-navy-100 bg-navy-50 p-6 sm:p-8 lg:p-10">
+                <h2 id="core-it-pages" class="text-2xl sm:text-3xl font-black text-navy-900">Adelaide IT pages</h2>
+                <p class="mt-3 max-w-3xl text-gray-600 leading-relaxed">For the detail behind those figures, see <a href="/adelaide-managed-it-services.html" class="font-semibold text-fire-600 underline hover:text-fire-700">managed IT services in Adelaide</a>, <a href="/adelaide-it-support.html" class="font-semibold text-fire-600 underline hover:text-fire-700">IT support in Adelaide</a> and <a href="/microsoft-365-support-adelaide.html" class="font-semibold text-fire-600 underline hover:text-fire-700">Microsoft 365 support in Adelaide</a>. For how hourly, monthly and fractional IT compare, read <a href="/blog/it-support-cost-adelaide-2027.html" class="font-semibold text-fire-600 underline hover:text-fire-700">what IT support costs in Adelaide</a>.</p>
+            </div>
+        </div>
+    </section>
 
     <!-- ===== FAQ ===== -->
     <section id="faq" class="sec sec-navy" style="--px:100%;--py:10%;--qx:0%;--qy:80%">
