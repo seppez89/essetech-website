@@ -1172,6 +1172,9 @@ PAGES.append({
                 ("/how-remote-delivery-works.html", "How we work with clients")],
 })
 
+# The motion pages (3D hero, film, chat scene) live in their own file.
+import motion_pages
+PAGES += motion_pages.pages(pick, WHERE)
 
 
 def attr(text):
@@ -1202,6 +1205,10 @@ def head(page):
     ]
     if "minPrice" not in offer:
         blocks[1]["offers"] = {"@type": "Offer", "url": url, "description": offer["description"]}
+    if "video" in page:
+        v = page["video"]
+        blocks.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["name"], "description": v["description"], "thumbnailUrl": BASE + v["thumb"],
+                       "contentUrl": BASE + v["src"], "uploadDate": v["date"], "duration": "PT%dS" % v["seconds"], "publisher": {"@id": BASE + "/#business"}})
     ld = "\n".join('    <script type="application/ld+json">%s</script>' % json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in blocks)
     title, desc = attr(page["title"]), attr(page["description"])
     return f'''<!DOCTYPE html>
@@ -1232,7 +1239,7 @@ def head(page):
 
 {ld}
 
-'''
+{page.get("extra", "")}'''
 
 
 NATIONAL_FILE = "ai-automation-consultant-australia.html"
@@ -1426,7 +1433,7 @@ def main():
         cta_h2, cta_text, cta_button = page["cta"]
         out = (head(page) + styles + '<main id="main">\n' + body
                + faq(page["faq_title"], page["faq_intro"], page["faq"])
-               + cta(cta_h2, cta_text, cta_button)
+               + (cta(cta_h2, cta_text, cta_button).replace("https://www.essetech.com.au/#contact", page["cta_url"]) if "cta_url" in page else cta(cta_h2, cta_text, cta_button))
                + explore(page["explore"]) + related(page["related"]) + "\n" + tail)
         if page["file"] in ["ai-consultant-adelaide.html", "microsoft-copilot-consultant-adelaide.html", "fractional-ai-operator-adelaide.html"]:
             out = out.replace("https://www.essetech.com.au/#contact", "/contact.html?service=ai#contactForm")

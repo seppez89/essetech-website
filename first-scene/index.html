@@ -35,7 +35,9 @@
         header img{height:42px;width:auto;filter:brightness(0) invert(1);display:block}
         header a.tel{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
         main{display:grid;gap:36px 72px;padding:36px 0 72px}
-        h1{font-size:clamp(2.6rem,10.5vw,4.6rem);font-weight:700;text-wrap:balance}
+        main .big{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700;text-wrap:balance}
+        main{scroll-margin-top:10px}
+        body{overflow-x:clip}
         .lead{margin-top:18px;font-size:1.13rem;max-width:36ch}
         .film{position:relative;border:10px solid var(--frame);border-radius:26px;overflow:hidden;background:#2b4cbf;aspect-ratio:4/5;box-shadow:0 18px 40px -18px rgba(15,27,61,.45)}
         .film video{width:100%;height:100%;object-fit:cover;display:block}
@@ -68,6 +70,9 @@
         @media(prefers-reduced-motion:reduce){.send{transition:none}}
     </style>
     <script defer src="/site.js"></script>
+    <link rel="stylesheet" href="/motion/motion.css?v=1">
+    <script type="module" src="/motion/page.js?v=1"></script>
+    <noscript><style>.mx-card img,.mx-steps li,.mx-do li,.mx-frame{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
     <header>
@@ -77,9 +82,42 @@
         </div>
     </header>
 
-    <main id="main" class="wrap">
+        <section style="--mx-head:72px" class="mx mx-hero" data-arc aria-label="Characters we could make for your ad">
+        <div class="paint"></div>
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1>Your first ad scene is free.</h1>
+        <div class="mx-stage"><picture><source media="(max-width:760px)" srcset="/motion/cast-phone.webp?v=1"><img class="poster" src="/motion/cast-wide.webp?v=1" alt="A row of 3D sign characters, each dressed for a different trade" fetchpriority="high"></picture></div>
+        <ul class="mx-words" aria-hidden="true">
+                <li data-bg="#8fa9ff" class=on>YOU</li>
+                <li data-bg="#ffd166">PLUMBERS</li>
+                <li data-bg="#f6cfa0">CAFES</li>
+                <li data-bg="#ffb8cb">FLORISTS</li>
+                <li data-bg="#ff7a55">BUILDERS</li>
+                <li data-bg="#c3b1ff">GYMS</li>
+                <li data-bg="#96e6d3">DENTISTS</li>
+        </ul>
+        <div class="mx-foot">
+            <ul class="mx-ideas">
+                    <li class=on>Tell us what you sell. We'll turn it into a character people stop to watch.</li>
+                    <li>A drip keeps the whole street awake, right up until you knock on the door.</li>
+                    <li>A coffee bean is running late for work, so it dives straight into the cup.</li>
+                    <li>One bunch of flowers crosses Adelaide on its own to say sorry.</li>
+                    <li>A pile of bricks wakes up, looks around and builds itself a home.</li>
+                    <li>A couch does everything it can to stop its owner leaving the house.</li>
+                    <li>A nervous tooth gets all dressed up for its six month check.</li>
+            </ul>
+            <a class="mx-btn" href="#yours">Get my free scene</a>
+            <div class="mx-ctl" hidden>
+                <button type="button" class="prev" aria-label="Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button type="button" class="toggle" aria-label="Pause the characters"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+                <button type="button" class="fwd" aria-label="Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+        </div>
+    </section>
+
+    <main id="yours" class="wrap">
         <div>
-            <h1>Your first ad scene is free.</h1>
+            <h2 class="big">Tell us about your business.</h2>
             <p class="lead">Fill in the form and we'll make a 10 second ad scene starring your business.</p>
         </div>
 
