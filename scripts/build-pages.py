@@ -343,7 +343,7 @@ PAGES = []
 PAGES.append({
     "file": "microsoft-copilot-consultant-adelaide.html",
     "crumb": "Microsoft Copilot Setup Adelaide",
-    "title": "Microsoft Copilot for Business Adelaide | From $2,500 | Essetech",
+    "title": "Microsoft Copilot Adelaide | Setup From $2,500 | Essetech",
     "description": "Microsoft Copilot for business in Adelaide, set up safely: licences, a file permissions clean-up, an AI use policy and staff training. From $2,500 + GST.",
     "service": {
         "name": "Microsoft Copilot Setup and Training Adelaide",
@@ -418,7 +418,7 @@ PAGES.append({
 PAGES.append({
     "file": "ai-consultant-adelaide.html",
     "crumb": "AI Automation Consultant Adelaide",
-    "title": "AI Consultant Adelaide | AI Automation for Businesses | Essetech",
+    "title": "AI Consultant Adelaide | Automation and Security | Essetech",
     "description": "AI consultant for Adelaide businesses, run by an IT and cybersecurity firm: managed AI employees, a fractional AI operator, custom AI models and AI security.",
     "service": {
         "name": "AI Automation Consultant Adelaide",
@@ -507,7 +507,8 @@ PAGES.append({
                 ("/ai-capability-pilot-alternative-sa.html", "SA AI Capability Pilot Program full? How to start AI now"),
                 ("/ai-automation-consultant-australia.html", "AI automation consultant across Australia"),
                 ("/secure-ai-copilot-rollout-australia.html", "Secure Copilot and AI rollout across Australia"),
-                ("/how-remote-delivery-works.html", "How we work with clients")],
+                ("/how-remote-delivery-works.html", "How we work with clients"),
+                ("/automated-decision-transparency-adelaide", "Automated decision transparency upkeep in Adelaide")],
 })
 
 # ---- Essential Eight -------------------------------------------------------
