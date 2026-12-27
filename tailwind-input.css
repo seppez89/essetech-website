@@ -19,3 +19,28 @@ section.hero-mesh .orb-2 { --orb: rgba(78,106,175,.34); width: 520px; height: 52
 section.hero-mesh .orb-3, section.hero-mesh .orb-4, section.hero-mesh .orb-5 { display: none }
 section.hero-mesh .particle { box-shadow: none !important }
 section.hero-mesh .particle:nth-child(n+19) { display: none }
+
+/* Room for the screen stack motion.js adds to page heroes, held from first paint
+   so nothing jumps when it arrives. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @media (max-width: 1279px) {
+        section.hero-mesh > .relative:has(> .max-w-3xl:first-child .btn-shimmer)::after { content: ''; display: block; width: min(86%, 400px); aspect-ratio: 1.42; margin: 44px auto 0 }
+    }
+    @media (min-width: 1280px) {
+        section.hero-mesh > .relative:has(> .max-w-3xl:first-child .btn-shimmer) { min-height: 330px }
+    }
+}
+
+/* Stand-ins sized to match the web fonts, so text doesn't re-wrap when they load. */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 106.5%; ascent-override: 90.96%; descent-override: 22.65%; line-gap-override: 0% }
+@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial Bold'), local('Arial'), local('Roboto'); size-adjust: 101%; ascent-override: 97.4%; descent-override: 28.9%; line-gap-override: 0% }
+
+/* Background glows sit at fixed spots and the blurred extras go: they moved with
+   the hero's height, and the painted background above already gives the glow. */
+section.hero-mesh > .blur-3xl { display: none }
+section.hero-mesh .orb-1 { top: 60px }
+section.hero-mesh .orb-2 { top: 420px; bottom: auto }
+
+/* The site's own copies of its fonts (both SIL Open Font Licence). */
+@font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap }

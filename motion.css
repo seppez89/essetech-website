@@ -3,15 +3,14 @@
    Everything plays once as it comes into view; nothing is tied to scrolling. */
 
 /* Page heroes: a small stack of screens that go from boring to done */
-.mo-deck{position:relative;z-index:1;width:min(100%,440px);aspect-ratio:1.42;margin:44px auto 0;perspective:1100px;pointer-events:none}
+.mo-deck{position:absolute;z-index:1;left:0;right:0;bottom:0;width:min(80%,400px);aspect-ratio:1.42;margin:0 auto;perspective:1100px;pointer-events:none}
 .mo-deck canvas{position:absolute;left:4%;top:9%;width:88%;aspect-ratio:1.6;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 34px 60px -24px rgba(0,0,0,.75);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease;opacity:0;transform:rotateY(-24deg) rotateX(7deg) translate3d(30%,0,-420px)}
 .mo-deck.in canvas{opacity:1}
 .mo-deck.in .p0{z-index:3;transform:rotateY(-15deg) rotateX(5deg)}
 .mo-deck.in .p1{z-index:2;opacity:.8;transform:rotateY(-15deg) rotateX(5deg) translate3d(9%,-9%,-110px)}
 .mo-deck.in .p2{z-index:1;opacity:.45;transform:rotateY(-15deg) rotateX(5deg) translate3d(18%,-18%,-220px)}
 .mo-deck.in .out{z-index:4;opacity:0;transform:rotateY(-30deg) rotateX(5deg) translate3d(-22%,14%,160px)}
-@media (min-width:1280px){.mo-deck{position:absolute;right:32px;top:50%;width:430px;margin:0;translate:0 -46%}.mo-host{min-height:330px}}
-@media (max-width:1279px){.mo-host .mo-deck{width:min(86%,400px)}}
+@media (min-width:1280px){.mo-deck{left:auto;right:32px;bottom:auto;top:50%;width:430px;margin:0;translate:0 -46%}}
 
 /* Cards and lists arrive one after another instead of as one block */
 .mo .reveal.mo-seq{opacity:1;transform:none}
