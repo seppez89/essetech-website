@@ -36,6 +36,7 @@ LINKS = [
     ("/disp-cyber-support-adelaide.html", "DISP Cyber Support"),
     ("/asd-essentials-microsoft-365-adelaide.html", "ASD Essentials"),
     ("/iso-42001-ai-governance-adelaide.html", "ISO 42001 AI Governance"),
+    ("/automated-decision-transparency-adelaide", "Automated Decision Transparency"),
     ("/government-defence-ict-security-adelaide.html", "Government and Defence ICT"),
     ("/didg-quality-security-grant-cyber-uplift-sa.html", "DIDG Security Grant"),
     ("/it-consulting-adelaide.html", "IT Consulting"),

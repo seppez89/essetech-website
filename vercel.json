@@ -331,6 +331,21 @@
       "source": "/social-media-ads-adelaide/",
       "destination": "/social-media-ads-adelaide",
       "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide.html",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide.html/",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide/",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -353,6 +368,10 @@
     {
       "source": "/social-media-ads-adelaide",
       "destination": "/social-media-ads-adelaide.html"
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide",
+      "destination": "/automated-decision-transparency-adelaide.html"
     }
   ],
   "headers": [
