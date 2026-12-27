@@ -240,8 +240,8 @@ FACTS = {
         "intro": "Essetech is an AI automation consultant for Australian businesses. It is based in Brooklyn Park, South Australia, and run by its founder, Jonathon Battifuoco. The work is delivered remotely across Australia, with a written scope and a fixed price before anything is built.",
         "checked_iso": "2026-11-11",
         "checked_text": "11 November 2026",
-        "updated_iso": "2026-11-11",
-        "updated_text": "11 November 2026",
+        "updated_iso": "2026-12-28",
+        "updated_text": "28 December 2026",
         "facts": [
             ("Service", "AI automation consulting for Australian businesses. Typical first workflows are quotes, follow-ups, shared inboxes and reports. Businesses in Adelaide can start with the <a href=\"/ai-consultant-adelaide.html\" class=\"font-semibold text-fire-600 underline hover:text-fire-700\">AI consultant in Adelaide</a>."),
             ("Coverage", "Remote across Australia, based in Brooklyn Park, SA."),
