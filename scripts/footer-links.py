@@ -23,6 +23,8 @@ LINKS = [
     ("/managed-ai-employees-adelaide.html", "Managed AI Employees"),
     ("/fractional-ai-operator-adelaide.html", "Fractional AI Operator"),
     ("/custom-ai-models-adelaide.html", "Custom AI Models"),
+    ("/ad-agency-adelaide.html", "Ad Agency Adelaide"),
+    ("/show-up-in-chatgpt.html", "Show Up in ChatGPT"),
     ("/ai-consultant-adelaide.html", "AI Consultant"),
     ("/microsoft-copilot-consultant-adelaide.html", "Microsoft Copilot Setup"),
     ("/microsoft-365-support-adelaide.html", "Microsoft 365 Support"),

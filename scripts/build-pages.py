@@ -1439,6 +1439,8 @@ def main():
             out = out.replace("https://www.essetech.com.au/#contact", "/contact.html?service=ai#contactForm")
         if page.get("contact_url"):
             out = out.replace("https://www.essetech.com.au/#contact", html.escape(page["contact_url"], quote=True))
+        if "extra" in page:
+            out = motion_pages.agency(out)
         result = write_page(page["file"], out, page["file"] in overwrite)
         if result is None:
             stuck.append(page["file"])

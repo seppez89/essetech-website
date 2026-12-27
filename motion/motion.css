@@ -123,5 +123,5 @@ main>.mx-hero:first-child{margin-top:var(--mx-head,80px)}
 @media(prefers-reduced-motion:reduce){.mx *,.mx *::before,.mx *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.mx-hero .rings i{opacity:0}}
 .no-js .mx-card img,.no-js .mx-steps li,.no-js .mx-do li,.no-js .mx-frame{opacity:1;transform:none}
 .mx-ctl[hidden]{display:flex;visibility:hidden}
-@media(min-width:900px){.mx-hero[data-arc] h1{max-width:none;white-space:nowrap}}
+@media(min-width:900px){.mx-hero[data-arc] h1{max-width:none;white-space:nowrap;font-size:clamp(1.9rem,2.95vw,2.8rem)}}
 @media(max-width:760px){.mx-card{min-height:372px;padding:26px 26px 0}}

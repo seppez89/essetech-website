@@ -4,10 +4,12 @@ Used by build-pages.py. The moving parts live in /motion (motion.css, page.js, c
 cast.js is built from scripts/motion by scripts/motion/build.sh.
 Same rules as every page here: no made-up numbers, no invented client results.
 """
-V = "1"  # bump when anything in /motion changes, it is cached
+import re
+
+V = "2"  # bump when anything in /motion changes, it is cached
 
 TRADES = [  # big word, background, the ad idea
-    ("YOU", "#8fa9ff", "Tell us what you sell. We'll turn it into a character people stop to watch."),
+    ("YOU", "#8fa9ff", "We make your ads, run them, and work on getting you found on Google and ChatGPT."),
     ("PLUMBERS", "#ffd166", "A drip keeps the whole street awake, right up until you knock on the door."),
     ("CAFES", "#f6cfa0", "A coffee bean is running late for work, so it dives straight into the cup."),
     ("FLORISTS", "#ffb8cb", "One bunch of flowers crosses Adelaide on its own to say sorry."),
@@ -23,6 +25,24 @@ def head_extra():
     <script type="module" src="/motion/page.js?v={V}"></script>
     <noscript><style>.mx-card img,.mx-steps li,.mx-do li,.mx-frame{{opacity:1!important;transform:none!important}}</style></noscript>
 '''
+
+
+MENU = [("/ad-agency-adelaide.html", "Ad agency"), ("/show-up-in-chatgpt.html", "Show up in ChatGPT"), ("https://www.essetech.com.au/#services", "IT and AI services"), ("/contact.html?service=ai#contactForm", "Contact")]
+
+
+def agency(page):
+    """Swap the IT menu, button and footer line for the ad agency ones."""
+    def nav(cls, link, button):
+        items = "".join(f'\n                    <a href="{h}" class="{link}">{t}</a>' for h, t in MENU)
+        return f'<nav class="{cls}">{items}\n                    <a href="/first-scene" class="{button}">Get a free ad scene</a>\n                </nav>'
+    def swap(text, pattern, new):
+        text, n = re.subn(pattern, lambda _: new, text, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit("agency menu: could not find " + pattern)
+        return text
+    page = swap(page, r'<nav class="hidden md:flex.*?</nav>', nav("hidden md:flex items-center gap-8", "text-sm font-medium text-white/70 hover:text-white transition-all duration-300", "btn-shimmer inline-flex items-center gap-2 bg-fire-500 text-white px-6 py-2.5 rounded-full text-sm font-semibold"))
+    page = swap(page, r'<nav class="flex flex-col gap-6">.*?</nav>', nav("flex flex-col gap-6", "mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors", "mobile-link btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-6 py-3 rounded-full text-base font-semibold mt-4"))
+    return swap(page, r"Adelaide-based IT support and managed services\..*?</p>", "An Adelaide ad agency that makes ads with AI, runs them on Meta and Google, and helps your business show up in ChatGPT. We look after IT too.</p>")
 
 
 def arc_hero(h1, button, href):
@@ -95,7 +115,7 @@ NAME_IT = '''
 
 
 def cards(h2, lede, items):
-    out = "\n".join(f'''                <article class="mx-card{' wide' if i > 2 else ''}" style="--c:{c};--d:{(i % 3) * .1:.1f}s">
+    out = "\n".join(f'''                <article class="mx-card{' wide' if len(items) == 5 and i > 2 else ''}" style="--c:{c};--d:{(i % 3) * .1:.1f}s">
                     <h3>{t}</h3>
                     <p>{p}</p>
                     <img src="/motion/{img}.webp?v={V}" width="720" height="600" loading="lazy" alt="">
@@ -183,28 +203,29 @@ CONTACT = "/contact.html?service=ai#contactForm"
 
 def pages(pick, where):
     motion = {
-        "file": "motion-graphics-ai-video-ads-adelaide.html",
-        "crumb": "Motion graphics and AI video ads",
-        "title": "Motion Graphics & AI Video Ads Adelaide | Essetech",
-        "description": "Motion graphics and AI video ads, made in Adelaide. We turn your business into a character people stop to watch. Your first ad scene is free.",
+        "file": "ad-agency-adelaide.html",
+        "crumb": "Ad agency Adelaide",
+        "title": "Ad Agency Adelaide: AI Video, Motion & Google Ads | Essetech",
+        "description": "Essetech is an Adelaide ad agency. We make AI video ads, run your Meta and Google ads, and work on getting you found on Google and ChatGPT. First scene free.",
         "extra": head_extra(),
-        "service": {"name": "Motion graphics and AI video ads in Adelaide", "alternateName": ["Motion graphics Adelaide", "AI video ads", "Animated ads"], "type": "Motion graphics and video advertising",
-                    "description": "Short 3D and motion graphics ads made with AI for Adelaide businesses, plus set-up and running of Meta and Google ads.",
+        "service": {"name": "Ad agency in Adelaide", "alternateName": ["AI ad agency", "Motion graphics Adelaide", "AI video ads", "Google Ads agency Adelaide"], "type": "Advertising agency",
+                    "description": "AI video ads and motion graphics, set-up and running of Meta and Google ads, and search work for Google and ChatGPT, for Adelaide businesses.",
                     "offer": {"description": "The first ad scene, about 10 seconds, is free. Finished ads are priced in writing before work starts."}},
         "contact_url": CONTACT,
         "video": {"name": "First Scene Free: an Essetech short film", "description": "A 25 second 3D short film by Essetech. A grey sign that people ignore turns into a bright character everyone watches.",
                   "thumb": "/first-scene/poster.jpg", "src": "/first-scene/film.mp4", "seconds": 25, "date": "2026-12-27"},
         "body": lambda: "".join([
-            arc_hero("Motion graphics and AI video ads in Adelaide", "Get my first scene free", "/first-scene"),
+            arc_hero("The Adelaide ad agency for ads people actually watch", "Get my first scene free", "/first-scene"),
             FILM, NAME_IT,
-            cards("What we make", "Short ads for phones, mostly. Every one is built around your business, so it can't be mistaken for anybody else's.", [
-                ("3D characters", "Your product, your van or your sign, brought to life with its own personality.", "florist", "#ffb8cb"),
-                ("Motion graphics", "Your logo, offer and prices, moving in a way people actually read.", "builder", "#ff7a55"),
-                ("AI video ads", "Scenes that would cost a fortune to film, made on a computer.", "gym", "#c3b1ff"),
-                ("Meta and Google ads", "We can set your ads up on Facebook, Instagram and Google, run them, and tell you in plain words how they're going.", "plumber", "#ffd166"),
-                ("Every size you need", "Tall for Reels and Stories, square for the feed, wide for YouTube or the TV in your shop.", "dentist", "#96e6d3"),
+            cards("What we do", "The idea, the ad, the ad account and the search results, all from the one team.", [
+                ("AI video ads", "Short films starring your business, made with AI. Scenes that would cost a fortune to shoot the old way.", "gym", "#c3b1ff"),
+                ("We run your ads", "Facebook, Instagram and Google. We set them up, look after them, and tell you in plain words how they're going.", "plumber", "#ffd166"),
+                ("Your best work, shown off", "Got a job you're proud of? We turn your photos and videos into ads and pages that make people want the same.", "builder", "#ff7a55"),
+                ("Higher on Google", "We work on getting you near the top when people nearby search for what you do.", "you", "#8fa9ff"),
+                ("In ChatGPT's answers", "People ask AI who to call now. <a href=\"/show-up-in-chatgpt.html\" style=\"text-decoration:underline\">We work on making it your business</a>.", "cafe", "#f6cfa0"),
+                ("Motion graphics", "Your logo, offer and prices, moving. In every size, from Reels to the TV in your shop.", "florist", "#ffb8cb"),
             ]),
-            strip(["Facebook", "Instagram", "Google", "YouTube", "LinkedIn", "TikTok", "Your shop window", "Your website"]),
+            strip(["AI video ads", "Google ads", "Facebook ads", "Instagram ads", "Google rankings", "ChatGPT", "Motion graphics", "Your best work"]),
             steps("How it goes", [
                 ("Tell us about it", "Fill in a short form: what you sell, who buys it, and anything you'd love to see move."),
                 ("Watch your free scene", "We make about 10 seconds starring your business and send it to you."),
@@ -213,13 +234,15 @@ def pages(pick, where):
             read("price", "What it costs", [
                 "<strong>The first scene is free, and you don't have to buy anything after it.</strong>",
                 "A full ad depends on how long it runs, how many scenes it has and how many sizes you need. We work that out with you and give you the price in writing before we start.",
-                "If you'd like us to run the ads as well, that's quoted separately. You pay Facebook or Google directly for the ad space, from your own account.",
+                "Running your ads, and the Google and ChatGPT work, are quoted separately. You pay Facebook or Google directly for the ad space, from your own account.",
             ], tint=True),
         ]),
-        "faq_title": 'Motion graphics and AI ads: <span class="text-fire-500">FAQs</span>',
+        "faq_title": 'Our ad agency: <span class="text-fire-500">FAQs</span>',
         "faq_intro": "What people ask us before they fill in the form.",
         "faq": [
-            ("How much do motion graphics cost in Adelaide?", "It depends on the length, the number of scenes and the number of sizes. At Essetech the first scene is free, and you get a written price for the full ad before any work starts."),
+            ("Is Essetech an ad agency?", "Yes. We come up with the idea, make the ad, and can run it on Facebook, Instagram and Google. Essetech also does IT and AI work, so the same team can fix the website or enquiry form your ad sends people to."),
+            ("How much do video ads and motion graphics cost in Adelaide?", "It depends on the length, the number of scenes and the number of sizes. At Essetech the first scene is free, and you get a written price for the full ad before any work starts."),
+            ("Can you get us to the top of Google and ChatGPT?", "That's what we work towards, and nobody can honestly guarantee it. Google and ChatGPT decide what they show. We fix what's holding your website back, build pages that answer what customers search for, and show you where you turn up as we go."),
             ("What exactly is free?", "One ad scene of about 10 seconds, starring your business. You don't have to buy anything."),
             ("Do you use AI to make the ads?", "Yes. AI does a lot of the heavy work. People still come up with the idea, steer it, and check every shot before you see it."),
             ("Can you use our logo, photos and colours?", "Yes. Send us what you have and we'll build the ad around it. The logo you send is the logo we use."),
@@ -284,6 +307,6 @@ def pages(pick, where):
         ],
         "cta": ("Want us to check yours?", "Send us your website and we'll have a look at what AI says about your business.", "Ask us to check"),
         "explore": pick("ai", "employees", "enablement", "pricing"),
-        "related": [("/motion-graphics-ai-video-ads-adelaide.html", "Motion graphics and AI video ads in Adelaide"), ("/web-design-adelaide.html", "Web design in Adelaide, from $1,990")],
+        "related": [("/ad-agency-adelaide.html", "Our Adelaide ad agency"), ("/web-design-adelaide.html", "Web design in Adelaide, from $1,990")],
     }
     return [motion, chat]
