@@ -1,0 +1,59 @@
+/* Shared motion for every page except the homepage. Loaded by site.js together
+   with motion.js, and only when the visitor hasn't asked for reduced motion.
+   Everything plays once as it comes into view; nothing is tied to scrolling. */
+
+/* Page heroes: a small stack of screens that go from boring to done */
+.mo-deck{position:relative;z-index:1;width:min(100%,440px);aspect-ratio:1.42;margin:44px auto 0;perspective:1100px;pointer-events:none}
+.mo-deck canvas{position:absolute;left:4%;top:9%;width:88%;aspect-ratio:1.6;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 34px 60px -24px rgba(0,0,0,.75);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease;opacity:0;transform:rotateY(-24deg) rotateX(7deg) translate3d(30%,0,-420px)}
+.mo-deck.in canvas{opacity:1}
+.mo-deck.in .p0{z-index:3;transform:rotateY(-15deg) rotateX(5deg)}
+.mo-deck.in .p1{z-index:2;opacity:.8;transform:rotateY(-15deg) rotateX(5deg) translate3d(9%,-9%,-110px)}
+.mo-deck.in .p2{z-index:1;opacity:.45;transform:rotateY(-15deg) rotateX(5deg) translate3d(18%,-18%,-220px)}
+.mo-deck.in .out{z-index:4;opacity:0;transform:rotateY(-30deg) rotateX(5deg) translate3d(-22%,14%,160px)}
+@media (min-width:1280px){.mo-deck{position:absolute;right:32px;top:50%;width:430px;margin:0;translate:0 -46%}.mo-host{min-height:330px}}
+@media (max-width:1279px){.mo-host .mo-deck{width:min(86%,400px)}}
+
+/* Cards and lists arrive one after another instead of as one block */
+.mo .reveal.mo-seq{opacity:1;transform:none}
+.mo .mo-seq>*{opacity:0;translate:0 30px;transition:opacity .6s ease calc(var(--i)*75ms),translate .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*75ms),transform .4s ease,box-shadow .4s ease!important}
+.mo .mo-seq.visible>*{opacity:1;translate:none}
+
+/* Numbered steps: the number pops and a line runs down to the next one */
+.mo ol.mo-steps>li{position:relative}
+.mo ol.mo-steps>li>span:first-child{scale:0;transition:scale .55s cubic-bezier(.34,1.7,.6,1) calc(var(--i)*260ms + .2s)}
+.mo ol.mo-steps.visible>li>span:first-child{scale:1}
+.mo ol.mo-steps>li:not(:last-child)::after{content:'';position:absolute;z-index:1;left:43px;top:70px;bottom:-34px;width:3px;border-radius:3px;background:linear-gradient(#E84425,#f89075);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s ease-out calc(var(--i)*260ms + .45s)}
+.mo ol.mo-steps.visible>li:not(:last-child)::after{transform:none}
+@media (min-width:640px){.mo ol.mo-steps>li:not(:last-child)::after{left:51px;top:78px;bottom:-42px}}
+
+/* Ticks pop, table rows slide in */
+.mo .reveal li>svg{scale:0;transition:scale .5s cubic-bezier(.34,1.8,.6,1) calc(var(--i,0)*80ms + .25s)}
+.mo .reveal.visible li>svg,.mo .visible .reveal li>svg{scale:1}
+.mo .table-wrap.reveal tbody tr>*{opacity:0;translate:-16px 0;transition:opacity .5s ease calc(var(--i,0)*90ms + .15s),translate .6s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*90ms + .15s)}
+.mo .table-wrap.visible tbody tr>*{opacity:1;translate:none}
+
+/* Blog */
+.mo .mo-rise{opacity:0;translate:0 24px;transition:opacity .6s ease,translate .8s cubic-bezier(.22,1,.36,1)}
+.mo .mo-rise.visible{opacity:1;translate:none}
+
+/* The orange words in headings get underlined by hand */
+.mo h2 .mo-ink{background:linear-gradient(#E84425,#f89075) 0 100%/0 3px no-repeat;padding-bottom:3px;transition:background-size .8s cubic-bezier(.65,0,.2,1) .35s}
+.mo h2 .mo-ink.in{background-size:100% 3px}
+
+/* Key facts: one pass of light, then still */
+.mo .mo-facts{position:relative;overflow:hidden}
+.mo .mo-facts::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);transform:translateX(-100%)}
+.mo .mo-facts.visible::after{transform:translateX(100%);transition:transform 1.3s ease-in-out .3s}
+
+/* Warm glow follows the pointer across cards */
+.mo .mo-glow:hover{background-image:radial-gradient(280px circle at var(--gx,50%) var(--gy,50%),rgba(244,99,63,.16),transparent 70%)}
+
+/* Closing call to action: the rocket lifts off once */
+.mo-rocket{position:absolute;z-index:0;left:9%;bottom:0;width:74px;height:auto;opacity:0;pointer-events:none}
+.mo-rocket img{display:block;width:100%;height:auto}
+.mo-rocket::after{content:'';position:absolute;left:50%;top:97%;width:16px;height:230px;margin-left:-8px;border-radius:8px;background:linear-gradient(#ffd0a8,#f4633f 22%,transparent)}
+.mo-rocket.go{animation:moLift 2.6s cubic-bezier(.6,0,.75,.4) .25s both}
+@keyframes moLift{0%{opacity:0;transform:translateY(60%)}14%{opacity:1;transform:translateY(0) rotate(-1deg)}22%{transform:translateY(0) rotate(1deg)}30%{transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(-900px)}}
+@media (max-width:1023px){.mo-rocket{left:5%;width:48px;}}
+
+@media (prefers-reduced-motion:reduce){.mo-deck,.mo-rocket{display:none}}

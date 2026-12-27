@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Soft cross-fade between pages (ignored by browsers that don't support it). */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto }
+}
+
+/* Light version of the service page hero background: same colours, but painted
+   once instead of spinning a blurred layer on every frame. */
+section.hero-mesh::before {
+    inset: 0; width: 100%; height: 100%; animation: none; opacity: 1; will-change: auto;
+    background: radial-gradient(48% 80% at 88% 22%, rgba(232,68,37,.42), transparent 72%), radial-gradient(46% 90% at 52% 60%, rgba(78,106,175,.36), transparent 74%), radial-gradient(40% 70% at 4% 96%, rgba(62,85,144,.4), transparent 72%);
+}
+section.hero-mesh .orb { filter: none; background: radial-gradient(closest-side, var(--orb), transparent); will-change: auto }
+section.hero-mesh .orb-1 { --orb: rgba(232,68,37,.3); width: 620px; height: 620px }
+section.hero-mesh .orb-2 { --orb: rgba(78,106,175,.34); width: 520px; height: 520px }
+section.hero-mesh .orb-3, section.hero-mesh .orb-4, section.hero-mesh .orb-5 { display: none }
+section.hero-mesh .particle { box-shadow: none !important }
+section.hero-mesh .particle:nth-child(n+19) { display: none }
