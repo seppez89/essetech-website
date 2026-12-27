@@ -303,6 +303,11 @@
       "permanent": true
     },
     {
+      "source": "/social-media-ads-adelaide.html",
+      "destination": "/social-media-ads-adelaide",
+      "permanent": true
+    },
+    {
       "source": "/ad-agency-adelaide/",
       "destination": "/ad-agency-adelaide",
       "permanent": true
@@ -320,6 +325,11 @@
     {
       "source": "/aeo-chatgpt-visibility-adelaide/",
       "destination": "/aeo-chatgpt-visibility-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-ads-adelaide/",
+      "destination": "/social-media-ads-adelaide",
       "permanent": true
     }
   ],
@@ -339,6 +349,10 @@
     {
       "source": "/aeo-chatgpt-visibility-adelaide",
       "destination": "/aeo-chatgpt-visibility-adelaide.html"
+    },
+    {
+      "source": "/social-media-ads-adelaide",
+      "destination": "/social-media-ads-adelaide.html"
     }
   ],
   "headers": [

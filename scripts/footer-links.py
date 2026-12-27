@@ -25,6 +25,7 @@ LINKS = [
     ("/custom-ai-models-adelaide.html", "Custom AI Models"),
     ("/ad-agency-adelaide", "Ad Agency Adelaide"),
     ("/ai-video-ads-adelaide", "AI Video Ads Adelaide"),
+    ("/social-media-ads-adelaide", "Social Media Ads Adelaide"),
     ("/meta-google-ads-adelaide", "Meta and Google Ads"),
     ("/aeo-chatgpt-visibility-adelaide", "ChatGPT Visibility Adelaide"),
     ("/show-up-in-chatgpt.html", "Show Up in ChatGPT"),
