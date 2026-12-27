@@ -30,8 +30,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"Ad agency Adelaide","item":"https://www.essetech.com.au/ad-agency-adelaide.html"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"First Scene Free: an Essetech short film","description":"A 25 second 3D short film by Essetech. A grey sign that people ignore turns into a bright character everyone watches.","thumbnailUrl":"https://www.essetech.com.au/first-scene/poster.jpg","contentUrl":"https://www.essetech.com.au/first-scene/film.mp4","uploadDate":"2026-12-27","duration":"PT25S","publisher":{"@id":"https://www.essetech.com.au/#business"}}</script>
 
-    <link rel="stylesheet" href="/motion/motion.css?v=2">
-    <script type="module" src="/motion/page.js?v=2"></script>
+    <link rel="stylesheet" href="/motion/motion.css?v=3">
+    <script type="module" src="/motion/page.js?v=3"></script>
     <noscript><style>.mx-card img,.mx-steps li,.mx-do li,.mx-frame{opacity:1!important;transform:none!important}</style></noscript>
     <link rel="stylesheet" href="/tailwind.css?v=2">
     <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -118,7 +118,7 @@
         <div class="paint"></div>
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <h1>The Adelaide ad agency for ads people actually watch</h1>
-        <div class="mx-stage"><picture><source media="(max-width:760px)" srcset="/motion/cast-phone.webp?v=2"><img class="poster" src="/motion/cast-wide.webp?v=2" alt="A row of 3D sign characters, each dressed for a different trade" fetchpriority="high"></picture></div>
+        <div class="mx-stage"><picture><source media="(max-width:760px)" srcset="/motion/cast-phone.webp?v=3"><img class="poster" src="/motion/cast-wide.webp?v=3" alt="A row of 3D sign characters, each dressed for a different trade" fetchpriority="high"></picture></div>
         <ul class="mx-words" aria-hidden="true">
                 <li data-bg="#8fa9ff" class=on>YOU</li>
                 <li data-bg="#ffd166">PLUMBERS</li>
@@ -192,32 +192,32 @@
                 <article class="mx-card" style="--c:#c3b1ff;--d:0.0s">
                     <h3>AI video ads</h3>
                     <p>Short films starring your business, made with AI. Scenes that would cost a fortune to shoot the old way.</p>
-                    <img src="/motion/gym.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/gym.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
                 <article class="mx-card" style="--c:#ffd166;--d:0.1s">
                     <h3>We run your ads</h3>
                     <p>Facebook, Instagram and Google. We set them up, look after them, and tell you in plain words how they're going.</p>
-                    <img src="/motion/plumber.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/plumber.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
                 <article class="mx-card" style="--c:#ff7a55;--d:0.2s">
                     <h3>Your best work, shown off</h3>
                     <p>Got a job you're proud of? We turn your photos and videos into ads and pages that make people want the same.</p>
-                    <img src="/motion/builder.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/builder.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
                 <article class="mx-card" style="--c:#8fa9ff;--d:0.0s">
                     <h3>Higher on Google</h3>
                     <p>We work on getting you near the top when people nearby search for what you do.</p>
-                    <img src="/motion/you.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/you.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
                 <article class="mx-card" style="--c:#f6cfa0;--d:0.1s">
                     <h3>In ChatGPT's answers</h3>
                     <p>People ask AI who to call now. <a href="/show-up-in-chatgpt.html" style="text-decoration:underline">We work on making it your business</a>.</p>
-                    <img src="/motion/cafe.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/cafe.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
                 <article class="mx-card" style="--c:#ffb8cb;--d:0.2s">
                     <h3>Motion graphics</h3>
                     <p>Your logo, offer and prices, moving. In every size, from Reels to the TV in your shop.</p>
-                    <img src="/motion/florist.webp?v=2" width="720" height="600" loading="lazy" alt="">
+                    <img src="/motion/florist.webp?v=3" width="720" height="600" loading="lazy" alt="">
                 </article>
             </div>
         </div>

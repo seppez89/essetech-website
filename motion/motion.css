@@ -125,3 +125,21 @@ main>.mx-hero:first-child{margin-top:var(--mx-head,80px)}
 .mx-ctl[hidden]{display:flex;visibility:hidden}
 @media(min-width:900px){.mx-hero[data-arc] h1{max-width:none;white-space:nowrap;font-size:clamp(1.9rem,2.95vw,2.8rem)}}
 @media(max-width:760px){.mx-card{min-height:372px;padding:26px 26px 0}}
+/* one ads section on the homepage */
+.mx-ads{position:relative;overflow:hidden;isolation:isolate;background:#8fa9ff;padding:clamp(64px,8vw,112px) 0 0}
+.mx-ads .paint{position:absolute;inset:0;z-index:-1;clip-path:circle(0 at 50% 74%)}
+.mx-ads .paint.go{animation:mx-paint-low .95s cubic-bezier(.6,.05,.15,1) forwards}
+@keyframes mx-paint-low{to{clip-path:circle(150% at 50% 74%)}}
+.mx-ads .top{display:grid;gap:32px 80px;align-items:start}
+.mx-ads h2{font-size:clamp(2.5rem,6.4vw,5.4rem)}
+.mx-ads .top p{margin-top:20px;font-size:1.13rem;line-height:1.55;max-width:30em}
+.mx-ads .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mx-ads .mx-btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.mx-ads .mx-btn.line:hover{background:var(--ink);color:#fff}
+.mx-ads ul{list-style:none;margin:0;padding:0}
+.mx-ads li{padding:17px 0;border-top:2px solid var(--ink);line-height:1.5}
+.mx-ads li strong{display:block;font:700 1.32rem/1.2 var(--display);letter-spacing:-.025em;margin-bottom:3px}
+.mx-ads .mx-stage{position:relative;top:auto;height:clamp(330px,42vw,560px);margin-top:12px}
+.mx-ads .mx-stage canvas{top:-45%;bottom:auto;height:145%!important;pointer-events:none}
+.mx-ads .top{position:relative;z-index:2}
+.mx-ads .mx-ctl{position:absolute;right:clamp(20px,4vw,64px);bottom:22px;z-index:3}
+@media(min-width:960px){.mx-ads .top{grid-template-columns:1.1fr .9fr}}

@@ -36,6 +36,13 @@ if (film) {
 
 // load a stage just before it is needed
 const near = (el, fn) => { if (!gl || !el) return; const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); fn().catch((x) => console.warn('3D did not start', x)); } }, { rootMargin: '500px' }); o.observe(el); };
+const ads = $('[data-ads]');
+near(ads, async () => {
+  const { arc } = await cast(), stage = $('.mx-stage', ads), paint = $('.paint', ads), bgs = ads.dataset.ads.split(' '), b = $('.toggle', ads); let old = 0;
+  const c = arc(stage, { onReady: () => stage.classList.add('ready'), onChange: (i) => { if (i === old) return; ads.style.background = bgs[old]; paint.style.background = bgs[i]; paint.classList.remove('go'); void paint.offsetWidth; paint.classList.add('go'); old = i; } });
+  const set = (on) => { c.auto = on; b.classList.toggle('paused', !on); b.setAttribute('aria-label', on ? 'Pause the characters' : 'Play the characters'); };
+  set(!quiet); b.onclick = () => set(!c.auto); $('.fwd', ads).onclick = () => c.next(); $('.prev', ads).onclick = () => c.prev(); $('.mx-ctl', ads).hidden = false;
+});
 const nameIt = $('[data-name]');
 near(nameIt, async () => {
   const { wake } = await cast(), w = wake($('.stage', nameIt)), input = $('input', nameIt); let t;

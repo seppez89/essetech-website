@@ -6,7 +6,7 @@ Same rules as every page here: no made-up numbers, no invented client results.
 """
 import re
 
-V = "2"  # bump when anything in /motion changes, it is cached
+V = "3"  # bump when anything in /motion changes, it is cached
 
 TRADES = [  # big word, background, the ad idea
     ("YOU", "#8fa9ff", "We make your ads, run them, and work on getting you found on Google and ChatGPT."),
