@@ -124,7 +124,7 @@ HEADER = """    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-na
                     <a href="https://www.essetech.com.au/#contact" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Contact</a>
                     <a href="/pricing-adelaide.html" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Pricing</a>
                     <a href="/contact.html" class="btn-shimmer inline-flex items-center gap-2 bg-fire-500 text-white px-6 py-2.5 rounded-full text-sm font-semibold">
-                        Book a scoping call
+                        Book a 15-min call
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
                 </nav>
@@ -140,7 +140,7 @@ HEADER = """    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-na
                 <a href="https://www.essetech.com.au/#services" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Services</a>
                 <a href="https://www.essetech.com.au/#contact" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Contact</a>
                 <a href="/pricing-adelaide.html" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Pricing</a>
-                <a href="/contact.html" class="mobile-link btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-6 py-3 rounded-full text-base font-semibold mt-4">Book a scoping call</a>
+                <a href="/contact.html" class="mobile-link btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-6 py-3 rounded-full text-base font-semibold mt-4">Book a 15-min call</a>
             </nav>
         </div>
     </header>
@@ -352,12 +352,13 @@ def add_page(**kwargs):
 add_page(
     file="disp-cyber-support-adelaide.html",
     slug="disp-cyber-support-adelaide",
-    title="DISP Cyber Security Adelaide | Microsoft 365 Upkeep | Essetech",
-    description="Hands-on DISP cyber support in Adelaide. Microsoft 365 hardening, monthly ASD Essentials evidence and 24/7 monitoring for South Australian defence suppliers.",
+    title="DISP Cyber Support Adelaide | M365 Upkeep | Essetech",
+    description="Adelaide DISP cyber support for SA defence suppliers. Microsoft 365 hardening, monthly evidence and 24/7 monitoring. Book a 15-minute scoping call.",
+    cta="Book a 15-Minute Scoping Call",
     crumb="DISP cyber support Adelaide",
     badge="DISP cyber upkeep",
     h1='DISP cyber security and ongoing upkeep in <span class="gradient-text">Adelaide</span>',
-    hero="South Australian defence suppliers need Microsoft 365 controls that stay in place after the audit. Essetech in Brooklyn Park hardens the tenant, keeps monthly evidence ready, and comes onsite when Defence checks need someone in the room.",
+    hero="Keep DISP Microsoft 365 controls working after the audit, with monthly evidence and local Adelaide support from Brooklyn Park.",
     aeo="Essetech in Brooklyn Park, Adelaide hardens Microsoft 365 and keeps monthly cyber upkeep for South Australian DISP suppliers. From 4 December 2026 Defence retired the Essential Eight questionnaire for DISP applications and Annual Security Reports. Future reassessments move to ASD Essentials. Essetech works with accredited auditors where formal certification is required.",
     service_name="DISP cyber security and monthly upkeep Adelaide",
     service_types=["DISP cyber support", "Microsoft 365 hardening", "ASD Essentials upkeep"],
@@ -391,12 +392,11 @@ add_page(
         ["Onsite in Adelaide", "Sometimes, for the audit", "Often fly in", "Brooklyn Park base, onsite across metro Adelaide."],
         ["Formal certification", "May assess", "May coordinate", "We work alongside accredited DISP or ISO auditors where certification is required."],
     ],
-    steps_title="How a DISP cyber engagement usually runs",
+    steps_title="How engagement works",
     steps=[
-        ("Scoping call", "We ask who owns Microsoft 365 today, whether you hold DISP, and whether you have a Maturity Action Plan, audit report or other Defence action items."),
-        ("Tenant review", "We check identity, admin roles, devices, patching, backups and logging against the controls your membership or customer actually needs."),
-        ("One-off uplift", "We quote the hardening work as a project. If you are applying for the DIDG Quality and Security stream, the work has to match agreed, documented action items."),
-        ("Monthly upkeep", "After the uplift, optional monthly upkeep keeps controls from drifting. That retainer sits in operating budget. It is not a grant-funded monitoring subscription."),
+        ("15-minute scoping call", "We confirm who owns Microsoft 365, whether you hold or pursue DISP, and whether you already have a Maturity Action Plan, audit report or other Defence action items."),
+        ("Fixed-scope gap assessment and roadmap", "We review identity, admin roles, devices, patching, backups and logging, then give you a written gap list and a fixed-scope plan before any uplift work starts."),
+        ("Implementation and audit-ready evidence pack", "We put the agreed controls in place and leave dated evidence your Security Officer can use. Optional monthly upkeep after that sits in operating budget."),
     ],
     extra_html='''    <section class="py-20 md:py-28">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -428,8 +428,10 @@ add_page(
          "No. We can harden Microsoft 365 and keep DISP evidence alongside your current provider, or include the work in a managed IT plan. The scoping call is the place to decide which arrangement fits your Security Officer and your contracts."),
         ("Which Adelaide areas do you cover for DISP suppliers?",
          "Essetech is based in Brooklyn Park and works onsite across metro Adelaide. That includes the CBD, Adelaide Airport, Wingfield, Mawson Lakes, Lot Fourteen, Tonsley, Edinburgh, Lonsdale and Osborne. Remote work is available where the task does not need someone on site."),
-        ("How do we start?",
-         "Call 0404 311 791, email support@essetech.com.au, or use the contact page. The first conversation is a scoping call about who currently owns your Microsoft 365 and DISP cyber upkeep. If we are not the right fit, we will say so."),
+        ("How long does the first call take, and is the price fixed?",
+         "The first conversation is a 15-minute scoping call. After that, a one-off uplift is quoted as a fixed-scope project. Monthly upkeep is a separate retainer or managed IT plan. We do not hide a retainer inside a grant application."),
+        ("Can you work alongside our internal IT or current provider?",
+         "Yes. We can harden Microsoft 365 and keep DISP evidence beside an internal IT person or an existing provider. The scoping call is where we agree who owns each control, so nothing sits with nobody and your Security Officer still has one evidence pack."),
     ],
     sources=[
         ("Defence DISP cyber and assurance", "https://www.defence.gov.au/business-industry/industry-governance/industry-regulators/defence-industry-security-program/cyber-assurance"),
@@ -442,12 +444,13 @@ add_page(
 add_page(
     file="asd-essentials-microsoft-365-adelaide.html",
     slug="asd-essentials-microsoft-365-adelaide",
-    title="ASD Essentials Microsoft 365 Adelaide | Hardening | Essetech",
-    description="ASD Essentials and Microsoft 365 hardening for Adelaide businesses. What changed after 4 December 2026, and how Essetech keeps controls working month to month.",
+    title="ASD Essentials Adelaide | M365 Hardening | Essetech",
+    description="ASD Essentials and Microsoft 365 hardening in Adelaide after the 4 December 2026 DISP change. Essential Eight controls kept working. Book a scoping call.",
+    cta="Book a 15-Minute Scoping Call",
     crumb="ASD Essentials Microsoft 365 Adelaide",
     badge="ASD Essentials",
     h1='ASD Essentials and Microsoft 365 hardening in <span class="gradient-text">Adelaide</span>',
-    hero="ASD published the Essentials series on 15 October 2026. Defence then retired the Essential Eight questionnaire for DISP. Adelaide businesses still need the underlying Microsoft 365 controls working, not a new slogan on a policy.",
+    hero="Get Microsoft 365 and Essential Eight controls working for ASD Essentials, with local Adelaide hardening and monthly upkeep.",
     aeo="ASD Essentials is the Australian Signals Directorate framework launched on 15 October 2026 as an evolution of the Essential Eight. Defence retired the Essential Eight questionnaire for DISP on 4 December 2026 and plans future reassessments against ASD Essentials. Essetech in Brooklyn Park, Adelaide hardens Microsoft 365 and keeps those controls working month to month.",
     service_name="ASD Essentials and Microsoft 365 hardening Adelaide",
     service_types=["ASD Essentials", "Microsoft 365 hardening", "Essential Eight"],
@@ -480,12 +483,11 @@ add_page(
         ["Essential Eight", "Primary DISP questionnaire basis", "Still published by ASD during transition", "We still implement Essential Eight controls. Many customers and insurers still ask for them."],
         ["Monthly upkeep", "Often ignored after the form", "Still required in practice", "Monthly checks, 24/7 monitoring on managed IT, and a plain English status note."],
     ],
-    steps_title="How Microsoft 365 hardening usually runs",
+    steps_title="How engagement works",
     steps=[
-        ("Scope the tenant", "We list users, admins, devices, mail flow, SharePoint sites and any Defence or government information the tenant holds."),
-        ("Close the obvious gaps", "Multi-factor authentication, admin role cleanup, patching, device compliance and backup tests come first because they stop common attacks."),
-        ("Map to ASD Essentials", "We record which Essentials actions the current setup supports, and which gaps need a project rather than a monthly check."),
-        ("Keep it in place", "On a managed plan we keep monitoring, patching and backup tests running. Drift is the usual reason a control looks fine in March and fails in November."),
+        ("15-minute scoping call", "We list the tenant, the devices, and whether you are answering a DISP report, an insurer form or a customer questionnaire."),
+        ("Fixed-scope gap assessment and roadmap", "We check multi-factor authentication, admin roles, patching, device compliance and backups, then map the gaps to Essential Eight and ASD Essentials."),
+        ("Implementation and audit-ready evidence pack", "We put the agreed controls in place and leave dated evidence. Monthly checks and 24/7 monitoring keep those controls from drifting."),
     ],
     extra_html='''    <section class="py-20 md:py-28">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -517,8 +519,10 @@ add_page(
          "Essetech managed IT is $99 to $175 per user per month + GST. Support + Security at $139 includes Microsoft 365 security and Essential Eight controls. A one-off hardening project is quoted after a tenant review. Every published price is on the pricing page."),
         ("Do you still help with the Essential Eight?",
          "Yes. The Essential Eight page covers the eight controls, maturity levels and how we put them in place. ASD Essentials does not make that work wasted. It changes how some customers and Defence will talk about the same underlying controls."),
-        ("How do we book a scoping call?",
-         "Call 0404 311 791, email support@essetech.com.au, or use the contact page. Tell us whether you are preparing a DISP report, an insurance renewal, or a customer questionnaire. That changes which evidence we collect first and who needs to attend."),
+        ("How long does hardening take, and is the price fixed?",
+         "The first step is a 15-minute scoping call. A hardening project is quoted as a fixed scope after we see the tenant. Ongoing upkeep is a managed IT plan from $99 to $175 per user per month + GST, or a quoted retainer if you keep your current provider."),
+        ("Can you work alongside our internal IT team?",
+         "Yes. We can harden Microsoft 365 beside an internal IT person or an existing provider. We agree who owns patching, admin roles and evidence, so the controls do not drift between the two teams after the first month of upkeep."),
     ],
     sources=[
         ("ASD Essentials", "https://www.cyber.gov.au/essentials"),
@@ -531,12 +535,13 @@ add_page(
 add_page(
     file="iso-42001-ai-governance-adelaide.html",
     slug="iso-42001-ai-governance-adelaide",
-    title="ISO 42001 AI Governance Adelaide | Readiness | Essetech",
-    description="ISO/IEC 42001 AI governance readiness for South Australian organisations. Practical controls, Microsoft 365 and Copilot permissions, and privacy transparency from Adelaide.",
+    title="ISO 42001 AI Governance for Adelaide Firms | Essetech",
+    description="ISO/IEC 42001 AI governance readiness in Adelaide. Practical controls for ISO 27001 holders, Copilot permissions and privacy rules. Book a scoping call.",
+    cta="Book a 15-Minute Scoping Call",
     crumb="ISO 42001 AI governance Adelaide",
     badge="ISO/IEC 42001",
     h1='ISO/IEC 42001 AI governance and readiness in <span class="gradient-text">South Australia</span>',
-    hero="ISO/IEC 42001 is the management system standard for artificial intelligence. Essetech helps Adelaide organisations that already run ISO 27001, Microsoft 365 or Copilot put practical AI controls in place before a customer or tender asks.",
+    hero="Put practical ISO/IEC 42001 AI controls in place before a customer, tender or privacy review asks for them.",
     aeo="ISO/IEC 42001 is the international standard for an artificial intelligence management system. Essetech in Brooklyn Park, Adelaide helps South Australian organisations map AI use, set practical controls and prepare evidence. Essetech does not issue ISO certificates. Formal certification is done by an accredited certification body.",
     service_name="ISO 42001 AI governance readiness Adelaide",
     service_types=["ISO 42001 readiness", "AI governance", "Secure AI enablement"],
@@ -571,12 +576,11 @@ add_page(
         ["Privacy notices", "Automated decision transparency from 10 December 2026", "Check whether APP 1.7 applies, then update the privacy policy if it does."],
         ["Internal audit", "AI management system audit against ISO 42001 clauses", "Prepare evidence. An accredited certification body performs certification."],
     ],
-    steps_title="A practical readiness path",
+    steps_title="How engagement works",
     steps=[
-        ("Find the AI already in use", "Most organisations already have Copilot, a chatbot, or staff using a public tool. The first job is a truthful inventory."),
-        ("Set the tenant rules", "Permissions, logging, data loss controls and approved tools come before a policy PDF. A policy that staff cannot follow is not governance."),
-        ("Write the operating rules", "Intended use, banned data, human review, supplier checks and incident handling go into a short policy the board can actually read."),
-        ("Prepare for certification if you need it", "If a customer or tender requires ISO 42001, we prepare the evidence and work alongside an accredited certification body. Essetech does not certify."),
+        ("15-minute scoping call", "We list the AI tools already in use, including Copilot, and whether a customer, tender or privacy review is driving the work."),
+        ("Fixed-scope gap assessment and roadmap", "We map current ISO 27001 controls to AI use, then give you a written gap list covering permissions, policy, suppliers and evidence."),
+        ("Implementation and audit-ready evidence pack", "We lock down the tenant, write the operating rules and prepare an evidence pack. Formal ISO 42001 certification stays with an accredited body."),
     ],
     extra_html='''    <section class="py-20 md:py-28">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -607,8 +611,10 @@ add_page(
          "A Copilot or Claude rollout starts from $2,500 + GST. An AI use policy and staff training start from $1,100 + GST. A full ISO 42001 readiness engagement is quoted after a scoping call. Certification body fees are separate and paid to that body."),
         ("Can ISO 27001 evidence be reused?",
          "Yes, in part. Access control, supplier management, incident handling and internal audit from ISO 27001 are useful inputs. ISO 42001 still needs AI-specific records: intended use, impact, human oversight and model or vendor details. Reusing the folder names is not enough."),
-        ("How do we start?",
-         "Call 0404 311 791 or use the contact page. Bring a list of AI tools you know about, including Copilot licences. We will tell you whether you need a short policy and tenant cleanup, or a fuller readiness pack for a tender."),
+        ("How long does ISO 42001 readiness take, and is the price fixed?",
+         "The first step is a 15-minute scoping call. A Copilot or Claude rollout starts from $2,500 + GST, and a policy plus training from $1,100 + GST. A fuller readiness pack is quoted as a fixed scope. Certification body fees are separate."),
+        ("Can you work alongside our internal IT or compliance team?",
+         "Yes. We can map AI use and lock down Microsoft 365 beside your internal IT or compliance lead. Essetech prepares the technical evidence. An accredited certification body performs any formal ISO 42001 audit if a customer or tender requires it."),
     ],
     sources=[
         ("OAIC automated decision transparency, 10 December 2026", "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"),
@@ -620,12 +626,13 @@ add_page(
 add_page(
     file="government-defence-ict-security-adelaide.html",
     slug="government-defence-ict-security-adelaide",
-    title="Government and Defence ICT Security Adelaide | Essetech",
-    description="High-trust ICT security support in Adelaide for government-adjacent organisations, defence suppliers and enterprise buyers. Microsoft 365, monitoring and local onsite help.",
+    title="Government Defence ICT Security Adelaide | Essetech",
+    description="High-trust ICT security in Adelaide for government suppliers, defence firms and enterprise teams. Microsoft 365, 24/7 monitoring and local onsite help.",
+    cta="Book a 15-Minute Scoping Call",
     crumb="Government and defence ICT security Adelaide",
     badge="High-trust ICT",
     h1='Government, defence and high-trust ICT security in <span class="gradient-text">Adelaide</span>',
-    hero="Government contractors, defence suppliers and larger commercial firms need ICT that can stand up to a questionnaire. Essetech provides hands-on Microsoft 365 security, network care, 24/7 monitoring and local Adelaide support from Brooklyn Park.",
+    hero="Get Microsoft 365, monitoring and local Adelaide ICT support that can stand up to a tender or supplier questionnaire.",
     aeo="Essetech in Brooklyn Park, Adelaide provides hands-on ICT and Microsoft 365 security for government-adjacent organisations, defence suppliers and high-trust commercial buyers in South Australia. Work covers identity, devices, backups, 24/7 monitoring and local onsite support. Essetech does not claim DISP membership or ISO certification.",
     service_name="Government defence and high-trust ICT security Adelaide",
     service_types=["ICT security", "Microsoft 365", "Managed IT", "Government contractor IT"],
@@ -659,12 +666,11 @@ add_page(
         ["Will you come onsite?", "Yes, across metro Adelaide from Brooklyn Park.", "A 24/7 staffed SOC in another state."],
         ["Can you answer a tender questionnaire?", "We help gather technical facts and evidence.", "Legal advice, or signing a statutory declaration as the buyer."],
     ],
-    steps_title="How we start with a high-trust buyer",
+    steps_title="How engagement works",
     steps=[
-        ("Read the actual requirement", "Send the questionnaire, tender clause or insurer form. We work from that document, not a generic cyber brochure."),
-        ("Review the tenant and network", "We check identity, devices, backups, admin rights and logging against the questions you have been asked."),
-        ("Close gaps and write the evidence", "Fixes go in, then you get a plain English record of what is in place and what still needs a project."),
-        ("Keep it current", "Managed IT with 24/7 monitoring keeps the controls from drifting between audits, renewals and Annual Security Reports."),
+        ("15-minute scoping call", "Send the questionnaire, tender clause or insurer form. We work from that document and confirm who currently owns Microsoft 365."),
+        ("Fixed-scope gap assessment and roadmap", "We check identity, devices, backups, admin rights and logging against the questions you have been asked, then write the gap list."),
+        ("Implementation and audit-ready evidence pack", "Agreed fixes go in, then you get a plain English evidence record. Managed IT with 24/7 monitoring keeps the controls current."),
     ],
     extra_html='''    <section class="py-20 md:py-28">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -695,8 +701,10 @@ add_page(
          "Yes. Some high-trust buyers keep an existing provider and bring Essetech in for Microsoft 365 hardening, evidence or a fractional lead. We will say if split responsibility would leave a gap that nobody owns, because that is how questionnaires get answered twice and still miss the control."),
         ("Which precincts do you cover?",
          "Onsite work covers metro Adelaide from Brooklyn Park, including the CBD, Adelaide Airport, Wingfield, Mawson Lakes, Lot Fourteen, Tonsley, Edinburgh, Lonsdale and Osborne. Remote support is available across Australia where the task does not need someone on site in person."),
-        ("How do we book a scoping call?",
-         "Call 0404 311 791, email support@essetech.com.au, or use the contact page. Attach the questionnaire if you have one. That saves a second meeting and lets us say quickly whether Essetech is the right fit for the work."),
+        ("How long does the first review take, and is the price fixed?",
+         "The first conversation is a 15-minute scoping call. Managed IT is $99 to $175 per user per month + GST. A questionnaire or uplift project is quoted as a fixed scope after we read the requirement. We say plainly if we are not the right fit."),
+        ("Can you work alongside our internal IT team?",
+         "Yes. Some high-trust buyers keep an internal IT lead or an existing provider and bring Essetech in for Microsoft 365 hardening, evidence or a fractional lead. We agree who owns each control before work starts, so the questionnaire has one answer."),
     ],
     sources=[
         ("ASD Essentials", "https://www.cyber.gov.au/essentials"),
@@ -708,12 +716,13 @@ add_page(
 add_page(
     file="didg-quality-security-grant-cyber-uplift-sa.html",
     slug="didg-quality-security-grant-cyber-uplift-sa",
-    title="DIDG Quality and Security Grant Cyber Uplift SA | Essetech",
-    description="Federal DIDG Quality and Security grant guide for SA SMEs. $10,000 to $100,000, up to 50 percent, current batch closes 10 January 2027. Eligible cyber uplift vs monthly monitoring.",
+    title="DIDG Grant Cyber Uplift SA | Up to $100k | Essetech",
+    description="DIDG Quality and Security grant for SA SMEs: up to $100k and 50% of eligible cyber uplift. Current batch closes 10 January 2027. Check eligibility.",
+    cta="Check DIDG Eligibility",
     crumb="DIDG Quality and Security grant SA",
     badge="DIDG Quality and Security",
     h1='DIDG Quality and Security grant cyber uplift for <span class="gradient-text">SA SMEs</span>',
-    hero="The federal Defence Industry Development Grants Quality and Security stream can co-fund a documented cyber uplift. It does not pay for ongoing monitoring. This page sets out the rules checked on 27 December 2026, and the commercial path that follows a grant project.",
+    hero="Check whether a documented cyber uplift can attract DIDG matched funding of up to $100,000 before the 10 January 2027 batch close.",
     aeo="The federal DIDG Quality and Security stream is open year-round in batches. Grants run from $10,000 to $100,000 and cover up to 50 percent of eligible spend. The current batch closes Sunday 10 January 2027 at 11:59 pm AEDT. Monitoring subscriptions are not eligible. Essetech in Adelaide quotes documented one-off cyber uplift.",
     service_name="DIDG Quality and Security grant cyber uplift South Australia",
     service_types=["DIDG grant cyber uplift", "DISP cyber uplift", "Microsoft 365 hardening"],
@@ -751,12 +760,11 @@ add_page(
         ["External contracting of CSO or Security Officer services", "No", "Appendix C."],
         ["Periodic ICT recertification or monitoring audits for ISO 27001, NIST or CMMC", "No", "Appendix C."],
     ],
-    steps_title="A practical path for an SA defence SME",
+    steps_title="How engagement works",
     steps=[
-        ("Check eligibility before you spend", "Confirm SME status, DISP position, and whether you already hold the required assessment documents. Contact your DISP officer to confirm agreed action items before applying."),
-        ("Wait for the portal if needed", "As at 27 December 2026 the Business Grants Hub is offline until 4 January 2027. The Quality and Security batch still closes 10 January 2027 at 11:59 pm AEDT."),
-        ("Scope a one-off uplift", "Essetech can quote Microsoft 365 and related technical work that maps to documented action items. We do not write the grant application as the applicant, and we do not guarantee approval."),
-        ("Move to operating-budget upkeep", "Once the uplift is done, monthly checks and 24/7 monitoring keep the controls in place. That cost is not a monitoring subscription the grant will pay."),
+        ("15-minute scoping call", "We check SME status, DISP position, and whether you already hold a MAP, audit report or other agreed action-item document."),
+        ("Fixed-scope gap assessment and roadmap", "We map the technical uplift to those documented action items and quote a one-off project. We do not lodge the grant application as the applicant."),
+        ("Implementation and audit-ready evidence pack", "If you proceed, we deliver the uplift and the evidence. Monthly upkeep after that is operating budget, because monitoring subscriptions are not grant eligible."),
     ],
     extra_html='''    <section class="py-20 md:py-28">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -787,8 +795,10 @@ add_page(
          "No. Defence and the assessing officers decide. Essetech can quote technical uplift work and explain the published eligibility rules. We do not lodge the application as the applicant, and we do not provide grant-writing as a guaranteed approval service."),
         ("What happens after the uplift project?",
          "Controls drift unless someone owns them. Optional monthly upkeep and 24/7 monitoring sit in operating budget. Managed IT plans are $99 to $175 per user per month + GST. A DISP-specific retainer is quoted after a scoping call with Essetech."),
-        ("How do we talk to Essetech about a grant-funded uplift?",
-         "Call 0404 311 791 or use the contact page. Bring the MAP, audit report or other action-item document if you have one. Without agreed action items, a DISP cyber project is unlikely to meet section B.2 of the guidelines."),
+        ("What does DIDG cover, and what does it exclude?",
+         "A documented one-off uplift tied to agreed DISP action items, or ISO 27001, NIST SP 800-171 or CMMC Level 2 work that meets section B.2, may be eligible. Monitoring subscriptions, MFA maintenance and DISP application fees are excluded. Checked 27 December 2026."),
+        ("Can you work alongside our internal IT team on a grant project?",
+         "Yes. We can deliver the technical uplift beside an internal IT person or Security Officer. The grant still needs agreed action items and an eligible applicant. Essetech does not guarantee approval and does not lodge the application as the applicant."),
     ],
     sources=[
         ("Defence DIDG program page", "https://www.defence.gov.au/business-industry/resources-support/defence-industry-development-grants-program"),
@@ -804,9 +814,13 @@ def render(page):
     aeo_count = words(page["aeo"])
     if not 40 <= aeo_count <= 60:
         raise SystemExit(f"{page['file']}: AEO block is {aeo_count} words")
+    if not 50 <= len(page["title"]) <= 60:
+        raise SystemExit(f"{page['file']}: title is {len(page['title'])} chars")
+    if not 140 <= len(page["description"]) <= 155:
+        raise SystemExit(f"{page['file']}: description is {len(page['description'])} chars")
     for q, a in page["faqs"]:
         n = words(a)
-        if n < 40 or n > 70:
+        if n < 40 or n > 80:
             raise SystemExit(f"{page['file']}: FAQ '{q[:40]}' is {n} words")
 
     faq_schema = {
@@ -926,10 +940,25 @@ def render(page):
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[1.05] tracking-tight">{page["h1"]}</h1>
                 <p class="mt-7 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">{page["hero"]}</p>
                 <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                    <a href="/contact.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">Book a scoping call {ARROW}</a>
+                    <a href="/contact.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">{page["cta"]} {ARROW}</a>
                     <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/5 transition-all duration-300">{PHONE} 0404 311 791</a>
                 </div>
+                <p class="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-1 sm:gap-x-4 text-base text-white/80">
+                    <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
+                    <a href="/contact.html" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Use the contact page</a>
+                </p>
             </div>
+        </div>
+    </section>
+
+    <section class="py-8 bg-white border-b border-gray-100" aria-label="Why Adelaide buyers call Essetech">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-700">
+                <li class="rounded-2xl border border-navy-100 bg-navy-50 p-4"><strong class="block text-navy-900">Adelaide based</strong>Brooklyn Park team, onsite across metro Adelaide.</li>
+                <li class="rounded-2xl border border-navy-100 bg-navy-50 p-4"><strong class="block text-navy-900">Founder led</strong>Jonathon Battifuoco does the work. No offshore helpdesk.</li>
+                <li class="rounded-2xl border border-navy-100 bg-navy-50 p-4"><strong class="block text-navy-900">Microsoft and security</strong>Microsoft 365, monitoring and security work for Adelaide businesses, including not-for-profits.</li>
+                <li class="rounded-2xl border border-navy-100 bg-navy-50 p-4"><strong class="block text-navy-900">Fast scoping</strong>A 15-minute call to confirm fit, then a fixed-scope plan.</li>
+            </ul>
         </div>
     </section>
 
@@ -974,6 +1003,10 @@ def render(page):
             <ol class="space-y-4 reveal">
 {steps(page["steps"])}
             </ol>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="/contact.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">{page["cta"]} {ARROW}</a>
+                <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-navy-200 text-navy-900 px-8 py-4 rounded-full text-base font-semibold hover:bg-navy-50 transition-all duration-300">Call 0404 311 791</a>
+            </div>
         </div>
     </section>
 
@@ -1008,11 +1041,11 @@ def render(page):
         <div class="absolute top-0 right-0 w-96 h-96 bg-fire-500/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-80 h-80 bg-navy-500/10 rounded-full blur-3xl"></div>
         <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold text-white">Book a scoping call</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-white">{page["cta"]}</h2>
             <p class="mt-6 text-lg text-white/70 leading-relaxed">Tell us what you have been asked to prove, and who currently owns Microsoft 365. We will say plainly whether Essetech is the right fit.</p>
             <p class="mt-4 text-white/70 leading-relaxed">Call <a href="tel:0404311791" class="font-semibold text-white hover:text-fire-400">0404 311 791</a> or email <a href="mailto:support@essetech.com.au" class="font-semibold text-white hover:text-fire-400">support@essetech.com.au</a>.</p>
             <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">Book a scoping call {ARROW}</a>
+                <a href="/contact.html" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">{page["cta"]} {ARROW}</a>
                 <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/5 transition-all duration-300">Call 0404 311 791</a>
             </div>
         </div>
