@@ -71,7 +71,9 @@
         @keyframes particleRise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20vh) scale(1);opacity:0}}
         .hero-mesh>.relative{z-index:1}
     </style>
+    <link rel="stylesheet" href="/service-motion.css?v=1">
     <script defer src="/site.js"></script>
+    <script defer src="/service-motion.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
@@ -107,7 +109,7 @@
 
     <main id="main">
 
-    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section class="hero-mesh lp-hero bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -116,7 +118,8 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="sm-hero-grid">
+            <div class="max-w-3xl sm-hero-copy">
                 <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
                     <span class="text-sm text-white/80 font-medium">Social media ads</span>
@@ -131,6 +134,24 @@
                     <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
                     <a href="/ad-agency-adelaide" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">See the Adelaide ad agency</a>
                 </p>
+            </div>
+                <aside class="sm-widget sm-w--social" data-sm-widget data-sm-auto="4500" aria-label="Short-form ad creative studio preview">
+                    <div class="sm-w-head" aria-hidden="true"><span class="sm-dots"><i></i><i></i><i></i></span><span>Short-form ad studio</span><span class="sm-live">Playing</span></div>
+                    <div class="sm-studio" aria-hidden="true"><div class="sm-phone"><div class="sm-screen"><span class="sm-footage"></span><div class="sm-beat sm-b1"><b>The hook</b><span>The offer, easy to see in a few seconds</span></div><div class="sm-beat sm-b2"><span>Your phone or site footage</span></div><div class="sm-beat sm-b3"><i>AI</i> <i>editing</i> <i>and</i> <i>motion</i></div><div class="sm-beat sm-b4"><span class="sm-logo">Your logo</span><span class="sm-cta">Your offer</span></div><span class="sm-rail"><i></i><i></i><i></i></span><span class="sm-plat"></span><span class="sm-square"></span></div></div><ol class="sm-beats"><li>Hook</li><li>Site footage</li><li>Motion captions</li><li>Call to action</li></ol></div>
+                    <div class="sm-tabs" role="tablist" aria-label="Short-form ad creative studio preview">
+                        <button type="button" role="tab" class="sm-tab is-current" id="smw-social-t0" aria-controls="smw-social-p0" aria-selected="true" tabindex="0" data-sm-i="0">Instagram Reels</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-social-t1" aria-controls="smw-social-p1" aria-selected="false" tabindex="-1" data-sm-i="1">Facebook</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-social-t2" aria-controls="smw-social-p2" aria-selected="false" tabindex="-1" data-sm-i="2">TikTok</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-social-t3" aria-controls="smw-social-p3" aria-selected="false" tabindex="-1" data-sm-i="3">YouTube Shorts</button>
+                    </div>
+                    
+                    <div class="sm-panel" role="tabpanel" id="smw-social-p0" aria-labelledby="smw-social-t0"><p class="sm-k">Instagram Reels</p><p>Vertical cuts for Reels, with your offer, logo and a clear next step.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-social-p1" aria-labelledby="smw-social-t1" hidden><p class="sm-k">Facebook</p><p>Vertical and square cuts for Facebook, with your offer, logo and a clear next step.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-social-p2" aria-labelledby="smw-social-t2" hidden><p class="sm-k">TikTok</p><p>Short ads sized for TikTok, so the same idea can run where people already scroll.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-social-p3" aria-labelledby="smw-social-t3" hidden><p class="sm-k">YouTube Shorts</p><p>Short ads sized for YouTube Shorts, built from your own phone or site footage.</p></div>
+                    <p class="sm-w-foot">Your first scene is free.</p>
+                    <div class="sm-w-bar" aria-hidden="true"><i></i></div>
+                </aside>
             </div>
         </div>
     </section>

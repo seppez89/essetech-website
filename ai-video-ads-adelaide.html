@@ -77,7 +77,9 @@
         .hero-mesh>.relative{z-index:1}
 
     </style>
+    <link rel="stylesheet" href="/service-motion.css?v=1">
     <script defer src="/site.js"></script>
+    <script defer src="/service-motion.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
@@ -113,7 +115,7 @@
 
     <main id="main">
 
-    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section class="hero-mesh lp-hero bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -122,7 +124,8 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="sm-hero-grid">
+            <div class="max-w-3xl sm-hero-copy">
                 <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
                     <span class="text-sm text-white/80 font-medium">AI video ads</span>
@@ -137,6 +140,24 @@
                     <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
                     <a href="/ad-agency-adelaide" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">See the Adelaide ad agency</a>
                 </p>
+            </div>
+                <aside class="sm-widget sm-w--video" data-sm-widget data-sm-auto="3600" aria-label="First scene storyboard preview">
+                    <div class="sm-w-head" aria-hidden="true"><span class="sm-dots"><i></i><i></i><i></i></span><span>First scene storyboard</span><span class="sm-live">About 10 seconds</span></div>
+                    <div class="sm-film" aria-hidden="true"><div class="sm-sc sm-sc0 is-current" data-sm-i="0"><b>The idea</b></div><div class="sm-sc sm-sc1" data-sm-i="1"><span class="sm-ph"></span><span class="sm-ph"></span><span class="sm-ph"></span><em>Job photos and videos</em></div><div class="sm-sc sm-sc2" data-sm-i="2"><span class="sm-logo-c">Your logo</span><span class="sm-sw"><i></i><i></i><i></i></span></div><div class="sm-sc sm-sc3" data-sm-i="3"><span class="sm-offer">Your offer</span></div><span class="sm-rec">REC</span><span class="sm-corners"></span></div>
+                    <div class="sm-thumbs" role="tablist" aria-label="First scene storyboard preview">
+                        <button type="button" role="tab" class="sm-thumb is-current" id="smw-video-t0" aria-controls="smw-video-p0" aria-selected="true" tabindex="0" data-sm-i="0"><small>Beat 1</small><span>The hook</span></button>
+                        <button type="button" role="tab" class="sm-thumb" id="smw-video-t1" aria-controls="smw-video-p1" aria-selected="false" tabindex="-1" data-sm-i="1"><small>Beat 2</small><span>Your work</span></button>
+                        <button type="button" role="tab" class="sm-thumb" id="smw-video-t2" aria-controls="smw-video-p2" aria-selected="false" tabindex="-1" data-sm-i="2"><small>Beat 3</small><span>Your business</span></button>
+                        <button type="button" role="tab" class="sm-thumb" id="smw-video-t3" aria-controls="smw-video-p3" aria-selected="false" tabindex="-1" data-sm-i="3"><small>Beat 4</small><span>Your offer</span></button>
+                    </div>
+                    
+                    <div class="sm-panel" role="tabpanel" id="smw-video-p0" aria-labelledby="smw-video-t0"><p class="sm-k">The hook</p><p>We come up with the idea. AI does a lot of the heavy work, and people still check every shot.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-video-p1" aria-labelledby="smw-video-t1" hidden><p class="sm-k">Your work</p><p>Photos and videos of your best jobs, turned into ads that make people want the same work.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-video-p2" aria-labelledby="smw-video-t2" hidden><p class="sm-k">Your business</p><p>A short film starring your business, your colours and the thing you are known for. The logo you send is the logo we use.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-video-p3" aria-labelledby="smw-video-t3" hidden><p class="sm-k">Your offer</p><p>Your logo and offer to finish, then a written price for the full film and the sizes you need.</p></div>
+                    <p class="sm-w-foot">The first scene is free. You do not have to buy anything after that.</p>
+                    <div class="sm-w-bar" aria-hidden="true"><i></i></div>
+                </aside>
             </div>
         </div>
     </section>

@@ -76,7 +76,9 @@
         .hero-mesh>.relative{z-index:1}
 
     </style>
+    <link rel="stylesheet" href="/service-motion.css?v=1">
     <script defer src="/site.js"></script>
+    <script defer src="/service-motion.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
@@ -118,7 +120,7 @@
     
     <main id="main">
 
-    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section class="hero-mesh lp-hero bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
         <div class="absolute top-1/3 left-0 w-96 h-96 bg-navy-500/15 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 right-0 w-80 h-80 bg-fire-500/10 rounded-full blur-3xl"></div>
@@ -129,7 +131,8 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="sm-hero-grid">
+            <div class="max-w-3xl sm-hero-copy">
                 <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
                     <span class="text-sm text-white/80 font-medium">DMARC, BIMI and invoice fraud</span>
@@ -144,6 +147,26 @@
                     <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
                     <a href="/contact.html" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Use the contact page</a>
                 </p>
+            </div>
+                <aside class="sm-widget sm-w--dmarc" data-sm-widget data-sm-auto="4500" aria-label="Email authentication and DMARC path preview">
+                    <div class="sm-w-head" aria-hidden="true"><span class="sm-dots"><i></i><i></i><i></i></span><span>Email authentication path</span><span class="sm-live">Checking</span></div>
+                    <div class="sm-mail" aria-hidden="true"><div class="sm-path"><span class="sm-pn">SPF</span><span class="sm-pl"><i></i></span><span class="sm-pn">DKIM</span><span class="sm-pl"><i></i></span><span class="sm-pn">DMARC</span><span class="sm-env"></span></div><div class="sm-policy"><div class="sm-track"><i></i><span class="sm-thumbwrap"><b></b></span></div><div class="sm-stops"><span>p=none</span><span>p=quarantine</span><span>p=reject</span></div></div></div>
+                    <div class="sm-tabs" role="tablist" aria-label="Email authentication and DMARC path preview">
+                        <button type="button" role="tab" class="sm-tab sm-mono is-current" id="smw-dmarc-t0" aria-controls="smw-dmarc-p0" aria-selected="true" tabindex="0" data-sm-i="0">SPF</button>
+                        <button type="button" role="tab" class="sm-tab sm-mono" id="smw-dmarc-t1" aria-controls="smw-dmarc-p1" aria-selected="false" tabindex="-1" data-sm-i="1">DKIM</button>
+                        <button type="button" role="tab" class="sm-tab sm-mono" id="smw-dmarc-t2" aria-controls="smw-dmarc-p2" aria-selected="false" tabindex="-1" data-sm-i="2">p=none</button>
+                        <button type="button" role="tab" class="sm-tab sm-mono" id="smw-dmarc-t3" aria-controls="smw-dmarc-p3" aria-selected="false" tabindex="-1" data-sm-i="3">p=quarantine</button>
+                        <button type="button" role="tab" class="sm-tab sm-mono" id="smw-dmarc-t4" aria-controls="smw-dmarc-p4" aria-selected="false" tabindex="-1" data-sm-i="4">p=reject</button>
+                    </div>
+                    
+                    <div class="sm-panel" role="tabpanel" id="smw-dmarc-p0" aria-labelledby="smw-dmarc-t0"><p class="sm-k">SPF</p><p>Every legitimate sender, including Microsoft 365, accounting software and marketing tools, needs to pass before the policy tightens.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-dmarc-p1" aria-labelledby="smw-dmarc-t1" hidden><p class="sm-k">DKIM</p><p>We list Microsoft 365 and any other service that sends as your domain, then fix SPF and DKIM so those messages align.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-dmarc-p2" aria-labelledby="smw-dmarc-t2" hidden><p class="sm-k">DMARC p=none</p><p>p=none means you are collecting reports but not asking receivers to quarantine or reject failing mail.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-dmarc-p3" aria-labelledby="smw-dmarc-t3" hidden><p class="sm-k">DMARC p=quarantine</p><p>If DMARC is missing, we publish a monitor record first, then move to quarantine and reject.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-dmarc-p4" aria-labelledby="smw-dmarc-t4" hidden><p class="sm-k">DMARC p=reject</p><p>Receiving servers are told to reject mail that fails alignment. A fake invoice copying your domain fails at the receiving server.</p></div>
+                    <p class="sm-w-foot">We tighten the policy in steps, then keep reading the reports.</p>
+                    <div class="sm-w-bar" aria-hidden="true"><i></i></div>
+                </aside>
             </div>
         </div>
     </section>
