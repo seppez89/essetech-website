@@ -10,13 +10,13 @@
     if(!hero||!cv)return;
     const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const phone=matchMedia('(max-width:767px)').matches;
-    const gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
-    if(!gl)return;                                   // the plain navy hero stays
+    const gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
+    if(!gl)return;   // no WebGL, or no graphics chip to run it on: the plain navy hero stays
 
     /* ---------- the screens (drawn by screens.js) ---------- */
     if(!window.EssetechScreens)return;
     const {SCENES,paint}=window.EssetechScreens,N=SCENES.length;
-    const TW=phone?448:640,TH=TW*.625;
+    const TW=phone?384:640,TH=TW*.625;
 
     /* ---------- WebGL ---------- */
     // Shared by the shader and by the hover test below. d = distance ahead.
@@ -57,8 +57,19 @@
     void main(){float fade=(1.-smoothstep(far*.5,far*.98,d))*smoothstep(lit,lit-3.,d);float r=d-wave,e=exp(-abs(r)*.7)*wmode;
     if(kind>.5){float q=length(gl_PointCoord-.5);float al=smoothstep(.5,.1,q)*fade*.6*smoothstep(0.,1.5,d);o=vec4(vec3(1.,.72,.55)*al,al*.4);}
     else{float al=(1.-abs(k))*fade*(.5+e*.9);al*=al;o=vec4(vec3(1.,.4,.2)*al*1.3,al*.5);}}`;
-    function prog(v,f){const p=gl.createProgram();[[35633,v],[35632,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,35713))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,35718);i<n;i++){const x=gl.getActiveUniform(p,i).name;u[x]=gl.getUniformLocation(p,x)}return {p,u}}
-    let P,L;try{P=prog(vs,fs);L=prog(ls,lf)}catch(e){console.warn('corridor',e);return}
+    // Compile in the background and only ask for results once they are ready,
+    // because asking early freezes the page until the graphics driver is done.
+    const quiet=gl.getExtension('KHR_parallel_shader_compile');
+    function prog(v,f){const p=gl.createProgram();[[35633,v],[35632,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h)});gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);return {p,u:{}}}
+    const P=prog(vs,fs),L=prog(ls,lf);
+    function linked(cb,tries){
+        if(quiet&&tries<200&&![P,L].every(o=>gl.getProgramParameter(o.p,quiet.COMPLETION_STATUS_KHR)))return setTimeout(linked,25,cb,tries+1);
+        for(const o of [P,L]){
+            if(!gl.getProgramParameter(o.p,35714)){console.warn('corridor',gl.getProgramInfoLog(o.p));return}
+            for(let i=0,n=gl.getProgramParameter(o.p,35718);i<n;i++){const x=gl.getActiveUniform(o.p,i).name;o.u[x]=gl.getUniformLocation(o.p,x)}
+        }
+        cb();
+    }
     function vao(data,n){const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array(data),35044);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,n,5126,false,0,0);return v}
     const SEG=10,quad=[];for(let i=0;i<=SEG;i++)quad.push(i/SEG,0,i/SEG,1);
     const Q=vao(quad,2),strips=[];
@@ -67,18 +78,27 @@
     const DV=vao(dd,4);
     const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
     const work=document.createElement('canvas');work.width=TW;work.height=TH;
-    const g2=work.getContext('2d',{alpha:false});g2.scale(TW/768,TW/768);
+    const g2=work.getContext('2d',{alpha:false,willReadFrequently:phone});g2.scale(TW/768,TW/768);
     function tex(){const t=gl.createTexture();gl.bindTexture(3553,t);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);if(aniso)gl.texParameterf(3553,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t}
     function upload(t,s,time,done){paint(g2,s,time,done);gl.bindTexture(3553,t);gl.texImage2D(3553,0,32856,6408,5121,work);gl.generateMipmap(3553)}
+    let lost=false;
     const TA=SCENES.map(tex),TB=SCENES.map(tex);
-    function drawAll(){SCENES.forEach((s,i)=>{upload(TA[i],s,0,false);upload(TB[i],s,4+i*.7,true)})}
+    // One screen per frame, so a slow phone never freezes. Until its turn comes
+    // each screen is a plain navy (or cream) panel.
+    let loaded=0;
+    [TA,TB].forEach((T,k)=>T.forEach(t=>{gl.bindTexture(3553,t);gl.texImage2D(3553,0,32856,1,1,0,6408,5121,new Uint8Array(k?[246,241,231,255]:[24,34,66,255]));gl.generateMipmap(3553)}));
+    function drawAll(done){
+        if(lost)return;const i=loaded>>1,b=loaded&1;
+        gl.activeTexture(33984);upload((b?TB:TA)[i],SCENES[i],b?4+i*.7:0,!!b);
+        if(++loaded<N*2)setTimeout(drawAll,phone?24:4,done);else done&&done();
+    }
 
     /* ---------- camera, clock, loop ---------- */
     // Quality steps down by itself if frames run slow: sharpness first, then
     // reflections and distance, then how often the screens redraw.
     const low=phone||(navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency||8)<=4;
     let tier=low?1:0,slow=0,count=0;
-    const DPR=[1.5,1.15,1,.8],SHOW=[COLS,COLS,Math.min(COLS,12),Math.min(COLS,9)],EVERY=[1,2,4,10];
+    const DPR=[1.5,1.15,1,.8],SHOW=[COLS,COLS,Math.min(COLS,12),Math.min(COLS,9)],EVERY=phone?[3,3,6,12]:[1,2,4,10];
     let w=1,h=1,dpr=1,cam=[0,0],look=[0,0],ctr=[0,0],f=1;
     function size(force){
         const r=hero.getBoundingClientRect();
@@ -122,7 +142,7 @@
     }
     let scrolling=0;
     function judge(gap){
-        count++;if(gap>250||tier>2)return;
+        count++;if(gap>250||tier>2||loaded<N*2)return;
         slow+=gap>(phone?46:25)?1:-.35;slow=Math.max(0,slow);
         if(slow>14){slow=0;tier++;size(true)}
     }
@@ -137,11 +157,11 @@
         const sway=Math.sin(now*.00035);
         cam=[x*.34+sway*.07,.02-y*.16+Math.sin(now*.0021)*.012];look=[x*.075+sway*.012,-y*.03];
         gl.activeTexture(33984);
-        if(now-scrolling>140&&count%EVERY[tier]===0&&cycle()>.17){turn=(turn+1)%N;upload(TB[turn],SCENES[turn],now/1000+turn*1.7,true)}
+        if(loaded===N*2&&now-scrolling>140&&count%EVERY[tier]===0&&cycle()>.17){turn=(turn+1)%N;upload(TB[turn],SCENES[turn],now/1000+turn*1.7,true)}
         draw(now);
         if(pointer)pick();
     }
-    function run(on){on=on&&started&&!reduce;if(on===running)return;running=on;if(on){last=performance.now();raf=requestAnimationFrame(frame)}else cancelAnimationFrame(raf)}
+    function run(on){on=on&&started&&!reduce&&!lost;if(on===running)return;running=on;if(on){last=performance.now();raf=requestAnimationFrame(frame)}else cancelAnimationFrame(raf)}
     const sync=()=>run(inView&&!document.hidden&&!dlgOpen());
 
     /* ---------- hover and click a screen ---------- */
@@ -184,11 +204,11 @@
     addEventListener('resize',()=>{size();if(reduce&&started)draw(performance.now())});
     new IntersectionObserver(([e])=>{inView=e.isIntersecting;sync()}).observe(hero);
     document.addEventListener('visibilitychange',sync);
-    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run(false);cv.style.display='none'});
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;run(false);cv.style.display='none'});
     function begin(){if(started)return;started=true;t0=performance.now();size();cv.classList.add('on');if(reduce)draw(t0);else sync()}
     const fonts=document.fonts?Promise.race([document.fonts.load('700 40px "Space Grotesk"'),new Promise(r=>setTimeout(r,1200))]):Promise.resolve();
     fonts.catch(()=>{}).then(()=>{
-        size();drawAll();
-        if(document.documentElement.classList.contains('intro'))addEventListener('intro:open',begin,{once:true});else begin();
+        size();drawAll(()=>{if(reduce&&started)draw(performance.now())});
+        linked(()=>{const root=document.documentElement;if(root.classList.contains('intro')&&!root.dataset.opened)addEventListener('intro:open',begin,{once:true});else begin()},0);
     });
 })();

@@ -30,13 +30,11 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"Essential Eight Adelaide","item":"https://www.essetech.com.au/essential-eight-adelaide.html"}]}</script>
 
     <link rel="stylesheet" href="/tailwind.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        *{font-family:'Inter',system-ui,-apple-system,sans-serif}
-        h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-.02em;font-synthesis-weight:none}
+        *{font-family:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif}
+        h1,h2{font-family:'Space Grotesk','Space Grotesk Fallback','Inter','Inter Fallback',system-ui,sans-serif;letter-spacing:-.02em;font-synthesis-weight:none}
         h1,h2,h3{text-wrap:balance}
         .gradient-text{background:linear-gradient(135deg,#f4633f 0%,#E84425 50%,#f89075 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
         .btn-shimmer{position:relative;overflow:hidden;transition:all .3s ease;box-shadow:0 4px 20px rgba(232,68,37,0.3)}
