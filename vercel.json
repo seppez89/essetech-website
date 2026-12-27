@@ -346,6 +346,66 @@
       "source": "/automated-decision-transparency-adelaide/",
       "destination": "/automated-decision-transparency-adelaide",
       "permanent": true
+    },
+    {
+      "source": "/cyber-insurance-readiness-adelaide.html",
+      "destination": "/cyber-insurance-readiness-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/cyber-insurance-readiness-adelaide.html/",
+      "destination": "/cyber-insurance-readiness-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/cyber-insurance-readiness-adelaide/",
+      "destination": "/cyber-insurance-readiness-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/aml-tranche-2-it-setup-adelaide.html",
+      "destination": "/aml-tranche-2-it-setup-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/aml-tranche-2-it-setup-adelaide.html/",
+      "destination": "/aml-tranche-2-it-setup-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/aml-tranche-2-it-setup-adelaide/",
+      "destination": "/aml-tranche-2-it-setup-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/microsoft-365-licence-and-sharepoint-audit-adelaide.html",
+      "destination": "/microsoft-365-licence-and-sharepoint-audit-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/microsoft-365-licence-and-sharepoint-audit-adelaide.html/",
+      "destination": "/microsoft-365-licence-and-sharepoint-audit-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/microsoft-365-licence-and-sharepoint-audit-adelaide/",
+      "destination": "/microsoft-365-licence-and-sharepoint-audit-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/dmarc-email-security-adelaide.html",
+      "destination": "/dmarc-email-security-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/dmarc-email-security-adelaide.html/",
+      "destination": "/dmarc-email-security-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/dmarc-email-security-adelaide/",
+      "destination": "/dmarc-email-security-adelaide",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -372,6 +432,22 @@
     {
       "source": "/automated-decision-transparency-adelaide",
       "destination": "/automated-decision-transparency-adelaide.html"
+    },
+    {
+      "source": "/cyber-insurance-readiness-adelaide",
+      "destination": "/cyber-insurance-readiness-adelaide.html"
+    },
+    {
+      "source": "/aml-tranche-2-it-setup-adelaide",
+      "destination": "/aml-tranche-2-it-setup-adelaide.html"
+    },
+    {
+      "source": "/microsoft-365-licence-and-sharepoint-audit-adelaide",
+      "destination": "/microsoft-365-licence-and-sharepoint-audit-adelaide.html"
+    },
+    {
+      "source": "/dmarc-email-security-adelaide",
+      "destination": "/dmarc-email-security-adelaide.html"
     }
   ],
   "headers": [
