@@ -258,6 +258,16 @@
       "permanent": true
     },
     {
+      "source": "/book",
+      "destination": "/book.html",
+      "permanent": false
+    },
+    {
+      "source": "/book/",
+      "destination": "/book.html",
+      "permanent": false
+    },
+    {
       "source": "/pricing",
       "destination": "/pricing-adelaide.html",
       "permanent": true
@@ -311,7 +321,16 @@
       ]
     },
     {
-      "source": "/(email-signature|emma-email-signature|ai-services-new).html",
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(email-signature|emma-email-signature|ai-services-new|book).html",
       "headers": [
         {
           "key": "X-Robots-Tag",
