@@ -76,7 +76,9 @@
         .hero-mesh>.relative{z-index:1}
 
     </style>
+    <link rel="stylesheet" href="/service-motion.css?v=1">
     <script defer src="/site.js"></script>
+    <script defer src="/service-motion.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
@@ -118,7 +120,7 @@
     
     <main id="main">
 
-    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section class="hero-mesh lp-hero bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
         <div class="absolute top-1/3 left-0 w-96 h-96 bg-navy-500/15 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 right-0 w-80 h-80 bg-fire-500/10 rounded-full blur-3xl"></div>
@@ -129,7 +131,8 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="sm-hero-grid">
+            <div class="max-w-3xl sm-hero-copy">
                 <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
                     <span class="text-sm text-white/80 font-medium">Cyber insurance evidence</span>
@@ -144,6 +147,26 @@
                     <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
                     <a href="/contact.html" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Use the contact page</a>
                 </p>
+            </div>
+                <aside class="sm-widget sm-w--cyber" data-sm-widget data-sm-auto="4500" aria-label="Insurer evidence pack preview">
+                    <div class="sm-w-head" aria-hidden="true"><span class="sm-dots"><i></i><i></i><i></i></span><span>Insurer evidence pack</span><span class="sm-live">Preview</span></div>
+                    <div class="sm-pack" aria-hidden="true"><span class="sm-pack-doc"><i></i><i></i><i></i><i></i></span><span class="sm-pack-txt"><b>Dated evidence pack</b><small>Screenshots, exports and notes with dates</small></span><span class="sm-meter"><i></i></span></div>
+                    <div class="sm-rows" role="tablist" aria-label="Insurer evidence pack preview" aria-orientation="vertical">
+                        <button type="button" role="tab" class="sm-row is-current" id="smw-cyber-t0" aria-controls="smw-cyber-p0" aria-selected="true" tabindex="0" data-sm-i="0"><span class="sm-led" aria-hidden="true"></span><span>MFA</span><span class="sm-chip" aria-hidden="true">Dated evidence</span></button>
+                        <button type="button" role="tab" class="sm-row" id="smw-cyber-t1" aria-controls="smw-cyber-p1" aria-selected="false" tabindex="-1" data-sm-i="1"><span class="sm-led" aria-hidden="true"></span><span>Immutable backups</span><span class="sm-chip" aria-hidden="true">Dated evidence</span></button>
+                        <button type="button" role="tab" class="sm-row" id="smw-cyber-t2" aria-controls="smw-cyber-p2" aria-selected="false" tabindex="-1" data-sm-i="2"><span class="sm-led" aria-hidden="true"></span><span>EDR</span><span class="sm-chip" aria-hidden="true">Dated evidence</span></button>
+                        <button type="button" role="tab" class="sm-row" id="smw-cyber-t3" aria-controls="smw-cyber-p3" aria-selected="false" tabindex="-1" data-sm-i="3"><span class="sm-led" aria-hidden="true"></span><span>Phishing tests</span><span class="sm-chip" aria-hidden="true">Dated evidence</span></button>
+                        <button type="button" role="tab" class="sm-row" id="smw-cyber-t4" aria-controls="smw-cyber-p4" aria-selected="false" tabindex="-1" data-sm-i="4"><span class="sm-led" aria-hidden="true"></span><span>M365 Secure Score</span><span class="sm-chip" aria-hidden="true">Dated evidence</span></button>
+                    </div>
+                    
+                    <div class="sm-panel" role="tabpanel" id="smw-cyber-p0" aria-labelledby="smw-cyber-t0"><p class="sm-k">What insurers ask about</p><p>Staff, admin and remote access accounts actually prompt for a second factor, not just that MFA is switched on somewhere.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-cyber-p1" aria-labelledby="smw-cyber-t1" hidden><p class="sm-k">What insurers ask about</p><p>Whether backups can be changed or deleted by the same account that runs daily work, and whether a restore has been tested.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-cyber-p2" aria-labelledby="smw-cyber-t2" hidden><p class="sm-k">What insurers ask about</p><p>Endpoint detection and response needs to be installed, reporting, and covering the machines people actually use.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-cyber-p3" aria-labelledby="smw-cyber-t3" hidden><p class="sm-k">What insurers ask about</p><p>Phishing awareness checks, run or reviewed, so you can show staff have been tested.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-cyber-p4" aria-labelledby="smw-cyber-t4" hidden><p class="sm-k">What insurers ask about</p><p>Microsoft 365 Secure Score, read so the number has a plain-English explanation.</p></div>
+                    <p class="sm-w-foot">Technical controls and evidence, not insurance broking.</p>
+                    <div class="sm-w-bar" aria-hidden="true"><i></i></div>
+                </aside>
             </div>
         </div>
     </section>

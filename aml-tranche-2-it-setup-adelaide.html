@@ -76,7 +76,9 @@
         .hero-mesh>.relative{z-index:1}
 
     </style>
+    <link rel="stylesheet" href="/service-motion.css?v=1">
     <script defer src="/site.js"></script>
+    <script defer src="/service-motion.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
 
@@ -118,7 +120,7 @@
     
     <main id="main">
 
-    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section class="hero-mesh lp-hero bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
         <div class="absolute top-1/3 left-0 w-96 h-96 bg-navy-500/15 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 right-0 w-80 h-80 bg-fire-500/10 rounded-full blur-3xl"></div>
@@ -129,7 +131,8 @@
         <div class="orb orb-5"></div>
         <div class="particles" id="particles"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="sm-hero-grid">
+            <div class="max-w-3xl sm-hero-copy">
                 <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
                     <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
                     <span class="text-sm text-white/80 font-medium">AUSTRAC Tranche 2 IT setup</span>
@@ -144,6 +147,24 @@
                     <a href="mailto:support@essetech.com.au" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Email support@essetech.com.au</a>
                     <a href="/contact.html" class="inline-flex items-center min-h-11 font-semibold text-white underline hover:text-fire-400">Use the contact page</a>
                 </p>
+            </div>
+                <aside class="sm-widget sm-w--aml" data-sm-widget data-sm-auto="4500" aria-label="Tranche 2 IT readiness preview">
+                    <div class="sm-w-head" aria-hidden="true"><span class="sm-dots"><i></i><i></i><i></i></span><span>Tranche 2 IT readiness</span><span class="sm-live">Preview</span></div>
+                    <div class="sm-stack" aria-hidden="true"><div class="sm-iso"><div class="sm-layer is-current" data-sm-i="0" style="--l:0"><i></i><i></i><i></i></div><div class="sm-layer" data-sm-i="1" style="--l:1"><i></i><i></i><i></i></div><div class="sm-layer" data-sm-i="2" style="--l:2"><i></i><i></i><i></i></div><div class="sm-layer" data-sm-i="3" style="--l:3"><i></i><i></i><i></i></div></div><span class="sm-stack-cap">Locked, named, retained and exportable</span></div>
+                    <div class="sm-tabs" role="tablist" aria-label="Tranche 2 IT readiness preview">
+                        <button type="button" role="tab" class="sm-tab is-current" id="smw-aml-t0" aria-controls="smw-aml-p0" aria-selected="true" tabindex="0" data-sm-i="0">KYC intake</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-aml-t1" aria-controls="smw-aml-p1" aria-selected="false" tabindex="-1" data-sm-i="1">Locked library</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-aml-t2" aria-controls="smw-aml-p2" aria-selected="false" tabindex="-1" data-sm-i="2">7-year retention</button>
+                        <button type="button" role="tab" class="sm-tab" id="smw-aml-t3" aria-controls="smw-aml-p3" aria-selected="false" tabindex="-1" data-sm-i="3">Audit-ready export</button>
+                    </div>
+                    
+                    <div class="sm-panel" role="tabpanel" id="smw-aml-p0" aria-labelledby="smw-aml-t0"><p class="sm-k">Secure KYC document intake</p><p>Clients stop emailing passports and licences into a shared inbox. They upload through a controlled path, and staff file the document once.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-aml-p1" aria-labelledby="smw-aml-t1" hidden><p class="sm-k">Microsoft Purview locked SharePoint</p><p>A SharePoint library with restricted access, sensitivity labels where they help, and a clear owner for the AML records.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-aml-p2" aria-labelledby="smw-aml-t2" hidden><p class="sm-k">7-year retention</p><p>Retention labels and library settings keep the records for the period AUSTRAC expects, instead of relying on someone remembering to keep a folder.</p></div>
+                    <div class="sm-panel" role="tabpanel" id="smw-aml-p3" aria-labelledby="smw-aml-t3" hidden><p class="sm-k">Audit-ready export</p><p>When a reviewer asks, you can export the customer file, the dates and the access history without rebuilding it from email.</p></div>
+                    <p class="sm-w-foot">Technical IT setup. We do not write the AML/CTF program.</p>
+                    <div class="sm-w-bar" aria-hidden="true"><i></i></div>
+                </aside>
             </div>
         </div>
     </section>
