@@ -321,6 +321,21 @@
       "source": "/aeo-chatgpt-visibility-adelaide/",
       "destination": "/aeo-chatgpt-visibility-adelaide",
       "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide.html",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide.html/",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide/",
+      "destination": "/automated-decision-transparency-adelaide",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -339,6 +354,10 @@
     {
       "source": "/aeo-chatgpt-visibility-adelaide",
       "destination": "/aeo-chatgpt-visibility-adelaide.html"
+    },
+    {
+      "source": "/automated-decision-transparency-adelaide",
+      "destination": "/automated-decision-transparency-adelaide.html"
     }
   ],
   "headers": [
