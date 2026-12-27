@@ -15,17 +15,27 @@ Order to run things in (from the repo root):
     python3 scripts/schema-identity.py    # fills in the business details
     npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind-input.css -o tailwind.css --minify
 
+Editing a page's HTML directly is safe. scripts/page-base/ holds what this
+script last produced for each page, and a run merges in only what has changed
+here since then. If a change here and a direct edit touch the same lines, the
+page is left alone and the run fails so someone can look. To throw away the
+direct edits on one page: python3 scripts/build-pages.py --overwrite <file>.
+Commit scripts/page-base/ together with the pages.
+
 Prices must match pricing-adelaide.html. Don't add a claim here that isn't
 already true and published.
 """
 import html
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 BASE = "https://www.essetech.com.au"
 SHELL = "fractional-it-manager-adelaide.html"
+BASES = Path("scripts/page-base")
 ARROW = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>'
 PHONE = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>'
 TICK = '<svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
@@ -1377,7 +1387,35 @@ def apply_national_seo(content):
     return content
 
 
+def write_page(name, new, overwrite):
+    """Write a built page without losing direct edits. Returns what happened, or None if it needs a person."""
+    page, base = Path(name), BASES / (name + ".base")
+    if overwrite or not page.exists():
+        result, text = "written", new
+    elif not base.exists():
+        return None
+    elif base.read_text(encoding="utf-8") == new:
+        return "unchanged"
+    else:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".html") as f:
+            f.write(new)
+            f.flush()
+            merged = subprocess.run(["git", "merge-file", "-p", "-q", str(page), str(base), f.name], capture_output=True)
+        if merged.returncode != 0:
+            return None
+        result, text = "updated", merged.stdout.decode("utf-8")
+    page.write_text(text, encoding="utf-8")
+    BASES.mkdir(exist_ok=True)
+    base.write_text(new, encoding="utf-8")
+    return result
+
+
 def main():
+    overwrite = sys.argv[2:] if sys.argv[1:2] == ["--overwrite"] else []
+    unknown = set(overwrite) - {page["file"] for page in PAGES}
+    if unknown or (len(sys.argv) > 1 and not overwrite):
+        raise SystemExit("usage: build-pages.py [--overwrite <page.html> ...]  unknown: " + ", ".join(sorted(unknown) or sys.argv[1:]))
+    stuck = []
     shell = open(SHELL, encoding="utf-8").read()
     styles = shell[shell.index('    <link rel="stylesheet" href="/tailwind.css">'):shell.index("<main")]
     tail = shell[shell.index("    </main>"):]
@@ -1394,9 +1432,11 @@ def main():
             out = out.replace("https://www.essetech.com.au/#contact", "/contact.html?service=ai#contactForm")
         if page.get("contact_url"):
             out = out.replace("https://www.essetech.com.au/#contact", html.escape(page["contact_url"], quote=True))
-        open(page["file"], "w", encoding="utf-8").write(out)
+        result = write_page(page["file"], out, page["file"] in overwrite)
+        if result is None:
+            stuck.append(page["file"])
         words = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", body)))
-        print("built %-46s title %d, description %d, about %d words in the body" % (page["file"], len(page["title"]), len(page["description"]), words))
+        print("%-9s %-46s title %d, description %d, about %d words in the body" % (result or "STOPPED", page["file"], len(page["title"]), len(page["description"]), words))
 
     national = Path("ai-automation-consultant-australia.html")
     content = national.read_text(encoding="utf-8")
@@ -1407,6 +1447,9 @@ def main():
         content = content.replace('    <section id="what-to-automate-first"', component + '\n    <section id="what-to-automate-first"', 1)
     content = apply_national_seo(content)
     national.write_text(content, encoding="utf-8")
+    if stuck:
+        raise SystemExit("\nNot changed, because direct edits clash with a change in this script (or scripts/page-base is missing): "
+                         + ", ".join(stuck) + "\nMake the same edit in both places, or use --overwrite <file> to drop the direct edits.")
 
 
 if __name__ == "__main__":
