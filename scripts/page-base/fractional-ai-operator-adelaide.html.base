@@ -29,14 +29,12 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a fractional AI operator?","acceptedAnswer":{"@type":"Answer","text":"A part-time AI lead inside your business. They decide which jobs go to AI, run the AI employees doing them, keep them secure and report the results to leadership, for 2 or 4 days a month."}},{"@type":"Question","name":"How much does a fractional AI operator cost?","acceptedAnswer":{"@type":"Answer","text":"At Essetech, $2,200 a month + GST for 2 days a month, or $4,400 for 4. Extra days are $1,200 + GST. Managed AI employees are charged separately, from $1,250 a month + GST."}},{"@type":"Question","name":"Is this the same as a fractional IT manager?","acceptedAnswer":{"@type":"Answer","text":"It's the same kind of arrangement, focused on AI. If we already run your IT, one person can do both."}},{"@type":"Question","name":"Why not hire a full-time head of AI?","acceptedAnswer":{"@type":"Answer","text":"Most businesses don't have a full-time AI job yet. A fractional operator costs a fraction of a salary, and you can stop or scale it month to month."}},{"@type":"Question","name":"Do you work in person?","acceptedAnswer":{"@type":"Answer","text":"Yes, across metro Adelaide from Brooklyn Park, and remotely for businesses anywhere in Australia."}},{"@type":"Question","name":"Is there a lock-in contract?","acceptedAnswer":{"@type":"Answer","text":"No. It's month to month, and every account is in your business's name from day one."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"Fractional AI Operator Adelaide","item":"https://www.essetech.com.au/fractional-ai-operator-adelaide.html"}]}</script>
 
-    <link rel="stylesheet" href="/tailwind.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="/tailwind.css?v=2">
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        *{font-family:'Inter',system-ui,-apple-system,sans-serif}
-        h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-.02em;font-synthesis-weight:none}
+        *{font-family:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif}
+        h1,h2{font-family:'Space Grotesk','Space Grotesk Fallback','Inter','Inter Fallback',system-ui,sans-serif;letter-spacing:-.02em;font-synthesis-weight:none}
         h1,h2,h3{text-wrap:balance}
         .gradient-text{background:linear-gradient(135deg,#f4633f 0%,#E84425 50%,#f89075 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
         .btn-shimmer{position:relative;overflow:hidden;transition:all .3s ease;box-shadow:0 4px 20px rgba(232,68,37,0.3)}

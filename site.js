@@ -70,7 +70,7 @@
   if (document.querySelector('.lp-hero')) return; // the industry pages have their own motion
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/motion.css?v=1';
+  css.rel = 'stylesheet'; css.href = '/motion.css?v=2';
   css.onload = function () {
     var js = document.createElement('script');
     js.src = '/motion.js?v=1';
