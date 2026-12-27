@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-AU" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -68,23 +68,20 @@
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": "What does AI for accounting firms actually do?", "acceptedAnswer": {"@type": "Answer", "text": "Practical AI for accounting firms reads across the systems a partner already uses — email, Xero, Teams, the ATO portal — and does the repetitive thinking: triaging the inbox, drafting replies, surfacing overdue debtors and deadlines, prepping meetings and summarising long documents. Instead of logging into six systems each morning, the partner opens one ranked briefing of what actually needs them."}},
-            {"@type": "Question", "name": "Does it connect to Xero and Microsoft 365?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The command centre in the demo connects to the tools the firm already pays for — Xero for financials and debtors, Microsoft 365 for email and calendar, and Teams for meetings. Nothing is ripped out and replaced; the AI reads across the existing stack."}},
-            {"@type": "Question", "name": "Is client data safe with a system like this?", "acceptedAnswer": {"@type": "Answer", "text": "It has to be. Essetech is an Adelaide IT and cybersecurity firm, so these builds are deployed inside the firm's own secured environment with access controls, data governance and an AI use policy aligned to Australian privacy law. Client data is never used to train public AI models."}},
-            {"@type": "Question", "name": "How much time does it save?", "acceptedAnswer": {"@type": "Answer", "text": "In the demo, the system reclaims over 11 hours a week for one partner — email triage, meeting notes, document pre-reads, scheduling and reporting that used to be done by hand. The exact figure depends on the firm, which is what the free teardown estimates first."}},
-            {"@type": "Question", "name": "How do we get something like this built?", "acceptedAnswer": {"@type": "Answer", "text": "It starts with a free AI readiness briefing, then a fixed-price audit that maps where AI would save your firm the most time. A custom build like the command centre sits at the top of that roadmap — you start small and secure, and grow into it."}}
+            {"@type": "Question", "name": "What does AI for accounting firms actually do?", "acceptedAnswer": {"@type": "Answer", "text": "It reads across the systems you already use — email, Xero, Teams, the ATO portal — and does the repetitive thinking: triaging the inbox, drafting replies, surfacing overdue debtors and deadlines, prepping meetings and summarising long documents. You open one ranked briefing instead of six systems."}},
+            {"@type": "Question", "name": "Does it connect to Xero and Microsoft 365?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — it works with the tools you already pay for. Xero for financials and debtors, Microsoft 365 for email and calendar, Teams for meetings. Nothing is ripped out and replaced."}},
+            {"@type": "Question", "name": "Is our client data safe?", "acceptedAnswer": {"@type": "Answer", "text": "It's deployed inside your own secured environment with access controls, data governance and an AI use policy aligned to Australian privacy law. Client data is never used to train public models — we're an IT and cybersecurity firm first."}},
+            {"@type": "Question", "name": "How much time does it save?", "acceptedAnswer": {"@type": "Answer", "text": "In the demo, over 11 hours a week for one partner. Your real number is what the free teardown estimates before you commit to a build."}}
         ]
     }</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.essetech.com.au/blog/"},{"@type":"ListItem","position":3,"name":"AI for Accounting Firms: What a Custom AI Command Centre Actually Does","item":"https://www.essetech.com.au/blog/ai-for-accounting-firms.html"}]}</script>
 
-    <link rel="stylesheet" href="/tailwind.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="/tailwind.css?v=2">
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        *{font-family:'Inter',system-ui,-apple-system,sans-serif}
-        h1,h2,h3{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-.02em}
+        *{font-family:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif}
+        h1,h2,h3{font-family:'Space Grotesk','Space Grotesk Fallback','Inter','Inter Fallback',system-ui,sans-serif;letter-spacing:-.02em}
         h1,h2,h3{text-wrap:balance}
         .prose p{margin-bottom:1.15rem;line-height:1.75}
         .prose h2{margin-top:2.5rem;margin-bottom:1rem}

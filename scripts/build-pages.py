@@ -1417,7 +1417,7 @@ def main():
         raise SystemExit("usage: build-pages.py [--overwrite <page.html> ...]  unknown: " + ", ".join(sorted(unknown) or sys.argv[1:]))
     stuck = []
     shell = open(SHELL, encoding="utf-8").read()
-    styles = shell[shell.index('    <link rel="stylesheet" href="/tailwind.css">'):shell.index("<main")]
+    styles = shell[shell.index('    <link rel="stylesheet" href="/tailwind.css'):shell.index("<main")]
     tail = shell[shell.index("    </main>"):]
     for page in PAGES:
         if len(page["title"]) > 60 or len(page["description"]) > 158:
