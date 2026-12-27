@@ -12,7 +12,14 @@ def path_for(url):
     p = url[len(HOST):] or "/"
     if p.endswith("/"):
         return p.lstrip("/") + "index.html"
-    return p.lstrip("/")
+    rel = p.lstrip("/")
+    if os.path.isfile(rel):
+        return rel
+    if os.path.isfile(rel + ".html"):
+        return rel + ".html"
+    if os.path.isfile(rel.rstrip("/") + "/index.html"):
+        return rel.rstrip("/") + "/index.html"
+    return rel
 
 def sub(m):
     url = m.group(1)

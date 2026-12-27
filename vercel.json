@@ -276,6 +276,69 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/ad-agency-adelaide.html",
+      "destination": "/ad-agency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/ad-agency-adelaide.html/",
+      "destination": "/ad-agency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/ai-video-ads-adelaide.html",
+      "destination": "/ai-video-ads-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/meta-google-ads-adelaide.html",
+      "destination": "/meta-google-ads-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/aeo-chatgpt-visibility-adelaide.html",
+      "destination": "/aeo-chatgpt-visibility-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/ad-agency-adelaide/",
+      "destination": "/ad-agency-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/ai-video-ads-adelaide/",
+      "destination": "/ai-video-ads-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/meta-google-ads-adelaide/",
+      "destination": "/meta-google-ads-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/aeo-chatgpt-visibility-adelaide/",
+      "destination": "/aeo-chatgpt-visibility-adelaide",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ad-agency-adelaide",
+      "destination": "/ad-agency-adelaide.html"
+    },
+    {
+      "source": "/ai-video-ads-adelaide",
+      "destination": "/ai-video-ads-adelaide.html"
+    },
+    {
+      "source": "/meta-google-ads-adelaide",
+      "destination": "/meta-google-ads-adelaide.html"
+    },
+    {
+      "source": "/aeo-chatgpt-visibility-adelaide",
+      "destination": "/aeo-chatgpt-visibility-adelaide.html"
     }
   ],
   "headers": [

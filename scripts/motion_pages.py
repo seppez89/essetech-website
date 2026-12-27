@@ -27,7 +27,7 @@ def head_extra():
 '''
 
 
-MENU = [("/ad-agency-adelaide.html", "Ad agency"), ("/show-up-in-chatgpt.html", "Show up in ChatGPT"), ("https://www.essetech.com.au/#services", "IT and AI services"), ("/contact.html?service=ai#contactForm", "Contact")]
+MENU = [("/ad-agency-adelaide", "Ad agency"), ("/show-up-in-chatgpt.html", "Show up in ChatGPT"), ("https://www.essetech.com.au/#services", "IT and AI services"), ("/contact.html?service=ai#contactForm", "Contact")]
 
 
 def agency(page):
@@ -341,6 +341,6 @@ def pages(pick, where):
         ],
         "cta": ("Want us to check yours?", "Send us your website and we'll have a look at what AI says about your business.", "Ask us to check"),
         "explore": pick("ai", "employees", "enablement", "pricing"),
-        "related": [("/ad-agency-adelaide.html", "Our Adelaide ad agency"), ("/web-design-adelaide.html", "Web design in Adelaide, from $1,990")],
+        "related": [("/ad-agency-adelaide", "Our Adelaide ad agency"), ("/aeo-chatgpt-visibility-adelaide", "Google SEO and ChatGPT visibility in Adelaide"), ("/web-design-adelaide.html", "Web design in Adelaide, from $1,990")],
     }
     return [motion, chat]

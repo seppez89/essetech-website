@@ -1,6 +1,6 @@
 # Essetech
 
-> Essetech is an Adelaide IT support, managed IT and secure AI business. It works as a business's monthly IT manager. Based in Brooklyn Park, Adelaide, South Australia. Run hands-on by its founder, Jonathon Battifuoco. Prices are published.
+> Essetech is an Adelaide IT support, managed IT, cybersecurity and secure AI business, and an Adelaide ad agency. It works as a business's monthly IT manager, and it also makes ads, runs Meta and Google ads, and works on Google and ChatGPT visibility. Based in Brooklyn Park, Adelaide, South Australia. Run hands-on by its founder, Jonathon Battifuoco. IT prices are published. Ad work is quoted in writing; the first ad scene is free.
 
 - Business: Essetech Pty Ltd, ABN 33 697 426 163
 - Based in: Brooklyn Park, Adelaide, South Australia
@@ -25,7 +25,8 @@
 
 ## Quick answers
 
-- Who is Essetech? An Adelaide IT support, managed IT and secure AI business in Brooklyn Park, run by its founder, Jonathon Battifuoco. It works as a business's monthly IT manager.
+- Who is Essetech? An Adelaide IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, and an Adelaide ad agency. Run by its founder, Jonathon Battifuoco. It works as a business's monthly IT manager, and it also makes ads and runs them.
+- Adelaide ad agency? Essetech comes up with the idea, makes AI video ads starring the business, runs Facebook, Instagram and Google ads, and works on Google and ChatGPT visibility. The first ad scene is free. Full ads are priced in writing before work starts. Hub: https://www.essetech.com.au/ad-agency-adelaide
 - IT support for a small business in Adelaide? $150 an hour + GST in business hours ($225 after hours), no contract. Managed IT is $99 to $175 per user per month + GST. See the IT support and managed IT pages below.
 - IT support for a medical practice in Adelaide? Yes. Essetech looks after the PCs, network, logins, Microsoft 365, backups and security around practice software such as Best Practice, Zedmed and Genie. The software vendor keeps supporting their own product. See the medical practice page below.
 - AI automation for an Adelaide business? Essetech offers four things: managed AI employees ($1,250 a month + GST, then $750 for each extra one), a fractional AI operator (from $2,200 a month + GST), custom AI models (quoted), and secure Copilot or Claude rollouts (from $2,500 + GST). Every engagement starts with a free teardown.
@@ -66,7 +67,14 @@
 - [Managed AI Employees](https://www.essetech.com.au/managed-ai-employees-adelaide.html): AI employees set up, secured and run by an IT firm; $1,250 a month, then $750 for each extra one
 - [Fractional AI Operator](https://www.essetech.com.au/fractional-ai-operator-adelaide.html): a part-time AI lead, 2 or 4 days a month, from $2,200 a month
 - [Custom AI Models](https://www.essetech.com.au/custom-ai-models-adelaide.html): a private AI model trained on your own work, run in your own cloud account
-- [Ad Agency Adelaide: AI Video, Motion Graphics, Meta and Google Ads](https://www.essetech.com.au/ad-agency-adelaide.html): Essetech comes up with the idea, makes the ad with AI and motion graphics, and runs it on Meta and Google, first scene free, full ads priced in writing before work starts
+
+## Adelaide ad agency
+
+- [Ad Agency Adelaide](https://www.essetech.com.au/ad-agency-adelaide): Essetech comes up with the idea, makes the ad with AI and motion graphics, and runs it on Meta and Google. First scene free. Full ads priced in writing before work starts.
+- [AI video ads Adelaide](https://www.essetech.com.au/ai-video-ads-adelaide): short commercial films starring Adelaide businesses, plus job photos and videos turned into ads.
+- [Meta and Google Ads Adelaide](https://www.essetech.com.au/meta-google-ads-adelaide): Facebook, Instagram and Google Ads setup and running. Ad accounts stay in the business's name. Ad spend is paid to Meta or Google directly.
+- [ChatGPT visibility Adelaide](https://www.essetech.com.au/aeo-chatgpt-visibility-adelaide): Google SEO and ChatGPT / AI search visibility for Adelaide businesses. No ranking guarantee.
+- [First ad scene free](https://www.essetech.com.au/first-scene): fill in the form and Essetech makes about 10 seconds starring the business. No purchase required.
 - [How to Get Your Business to Show Up in ChatGPT](https://www.essetech.com.au/show-up-in-chatgpt.html): seven plain-English steps, what OpenAI and Google say, and help doing it
 - [AI for construction Adelaide](https://www.essetech.com.au/ai-for-construction-adelaide.html)
 - [AI email assistant for builders](https://www.essetech.com.au/ai-email-assistant-for-builders-adelaide.html): sorts a builder's inbox, drafts replies, summarises tenders and flags wrong invoices and scams; a person signs off; free teardown, then a fixed-price fix, then $1,250 a month + GST
