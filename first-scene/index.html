@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First Scene Free | Essetech motion design, Adelaide</title>
-    <meta name="description" content="Fill in the form and Essetech animates a scene of about 10 seconds starring your business. The first scene is free.">
+    <title>AI Ads: First Scene Free | Essetech Adelaide</title>
+    <meta name="description" content="Essetech makes scroll-stopping ads with AI, runs Meta and Google ads, and helps your business show up in ChatGPT. Your first ad scene is free.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://www.essetech.com.au/first-scene">
-    <meta property="og:title" content="Your first scene is free">
-    <meta property="og:description" content="Fill in the form and we animate a scene of about 10 seconds starring your business.">
+    <meta property="og:title" content="Your first ad scene is free">
+    <meta property="og:description" content="Fill in the form and we make a 10 second ad scene starring your business.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.essetech.com.au/first-scene">
     <meta property="og:image" content="https://www.essetech.com.au/first-scene/share.jpg">
@@ -43,8 +43,8 @@
         form{display:grid;gap:16px;margin-top:28px}
         label{display:block;font-weight:600;font-size:15px;color:var(--navy);margin-bottom:6px}
         label span{font-weight:400;color:#5b647b}
-        input,textarea{width:100%;font:inherit;font-size:16px;color:var(--navy);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
-        input:focus,textarea:focus{border-color:#2b4cbf;outline:3px solid rgba(43,76,191,.2)}
+        input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--navy);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+        input:focus,textarea:focus,select:focus{border-color:#2b4cbf;outline:3px solid rgba(43,76,191,.2)}
         textarea{resize:vertical;min-height:96px}
         .two{display:grid;gap:16px}
         .send{border:0;border-radius:14px;background:var(--fire);color:#fff;font-size:1.2rem;font-weight:700;padding:18px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s}
@@ -54,6 +54,7 @@
         .hp{position:absolute;left:-9999px}
         .next{background:#eef2fc;padding:56px 0}
         .next h2{font-size:clamp(1.7rem,5vw,2.4rem)}
+        .next .then{margin-top:52px}
         .next ul{list-style:none;padding:0;margin-top:24px;display:grid;gap:18px 48px}
         .next strong{display:block;color:var(--navy);font-size:1.08rem}
         footer{background:var(--navy);color:rgba(255,255,255,.75);padding:28px 0;font-size:14px}
@@ -78,12 +79,12 @@
 
     <main id="main" class="wrap">
         <div>
-            <h1>Your first scene is free.</h1>
-            <p class="lead">Fill in the form and we'll animate a scene of about 10 seconds starring your business.</p>
+            <h1>Your first ad scene is free.</h1>
+            <p class="lead">Fill in the form and we'll make a 10 second ad scene starring your business.</p>
         </div>
 
         <div class="film">
-            <video id="film" src="/first-scene/film.mp4" poster="/first-scene/poster.jpg" muted loop playsinline preload="metadata" aria-label="Animated short film. A grey billboard that nobody looks at comes to life and wins over a crowd."></video>
+            <video id="film" src="/first-scene/film.mp4" poster="/first-scene/poster.jpg" muted loop playsinline preload="metadata" aria-label="Animated short film. Jonathon and Emma make ads on their laptops at Essetech, and a grey billboard comes to life and wins over a crowd."></video>
             <button type="button" id="sound">Play with sound</button>
         </div>
 
@@ -102,6 +103,7 @@
                 <div><label for="phone">Phone <span>(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
             </div>
             <div><label for="website">Website or social page <span>(optional)</span></label><input id="website" name="website" autocomplete="url"></div>
+            <div><label for="interest">What do you need most?</label><select id="interest" name="interested_in"><option value="">Choose one (optional)</option><option>Ads that stop people scrolling</option><option>Meta or Google ads run for me</option><option>Showing up in ChatGPT and AI search</option><option>All of it</option></select></div>
             <div><label for="message">What should people know about your business?</label><textarea id="message" name="message" rows="3" placeholder="What you sell, who buys it, and anything you'd love to see move"></textarea></div>
             <button class="send" type="submit">Get my free scene</button>
             <p class="small">You don't have to buy anything. See our <a href="/privacy.html">Privacy Policy</a>.</p>
@@ -110,7 +112,13 @@
 
     <section class="next">
         <div class="wrap">
-            <h2>What happens next</h2>
+            <h2>What we do</h2>
+            <ul>
+                <li><strong>Ads that stop people scrolling</strong>We make them with AI, starring your business.</li>
+                <li><strong>Meta and Google ads</strong>We set them up and run them on Facebook, Instagram and Google.</li>
+                <li><strong>Showing up in AI</strong>We work on getting your business suggested when people ask ChatGPT who to call.</li>
+            </ul>
+            <h2 class="then">What happens next</h2>
             <ul>
                 <li><strong>We get back to you</strong>You'll hear from us within one business day.</li>
                 <li><strong>We agree on the idea</strong>We talk through what the scene should show before we make it.</li>
