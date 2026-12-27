@@ -20,7 +20,7 @@
         {top:'#d98a55',low:'#ffe2a8',sun:[.44,.46,'#fff6da',.07],hills:['#d99e78','#b3714f','#864a37','#56302a'],grass:['#8f5a24','#4a2a18'],fl:['#ffb02e','#ffe08a']}
     ];
     function scene(p,seed){
-        const c=document.createElement('canvas'),W=c.width=1500,H=c.height=860,g=c.getContext('2d');let r=seed*9973;
+        const c=document.createElement('canvas'),small=innerWidth<768,W=c.width=small?760:1400,H=c.height=small?860:800,g=c.getContext('2d');let r=seed*9973;
         const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
         let q=g.createLinearGradient(0,0,0,H*.62);q.addColorStop(0,p.top);q.addColorStop(1,p.low);g.fillStyle=q;g.fillRect(0,0,W,H);
         if(p.stars)for(let i=0;i<260;i++){g.globalAlpha=rnd()*.9;g.fillStyle='#fff';g.fillRect(rnd()*W,rnd()*H*.45,1.6,1.6)}
@@ -36,7 +36,7 @@
         q=g.createLinearGradient(0,H*.68,0,H);q.addColorStop(0,p.grass[0]);q.addColorStop(1,p.grass[1]);g.fillStyle=q;
         g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,H*.7-Math.sin(x/W*4+seed)*20);g.lineTo(W,H);g.fill();
         g.lineCap='round';
-        for(let i=0;i<5200;i++){const y=H*.69+Math.pow(rnd(),.8)*H*.33,k=(y/H-.66)*3,x=rnd()*W;g.strokeStyle=rnd()<.5?p.grass[0]:p.grass[1];g.globalAlpha=.35+rnd()*.5;g.lineWidth=.8+k*2.2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(rnd()-.5)*8,y-14*k-8,x+(rnd()-.4)*26*k,y-(20+rnd()*46)*k);g.stroke()}
+        for(let i=0;i<(small?1700:4200);i++){const y=H*.69+Math.pow(rnd(),.8)*H*.33,k=(y/H-.66)*3,x=rnd()*W;g.strokeStyle=rnd()<.5?p.grass[0]:p.grass[1];g.globalAlpha=.35+rnd()*.5;g.lineWidth=.8+k*2.2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(rnd()-.5)*8,y-14*k-8,x+(rnd()-.4)*26*k,y-(20+rnd()*46)*k);g.stroke()}
         for(let i=0;i<520;i++){const y=H*.71+rnd()*H*.29,k=(y/H-.66)*3,s=(1+rnd()*2.6)*k*1.7;g.globalAlpha=.5+rnd()*.45;g.fillStyle=p.fl[rnd()<.6?0:1];g.beginPath();g.arc(rnd()*W,y,s,0,7);g.fill()}
         g.globalAlpha=1;
         const n=document.createElement('canvas');n.width=n.height=256;const ng=n.getContext('2d'),d=ng.createImageData(256,256);
@@ -45,7 +45,8 @@
         return c;
     }
     let shots=[],shown=-1;
-    function show(i){i%=SKY.length;if(i===shown)return;if(!shots[i]){shots[i]=scene(SKY[i],i+3);land.append(shots[i]);shots[i].getBoundingClientRect()}shots.forEach((c,k)=>c&&c.classList.toggle('on',k===i));shown=i}
+    function show(i){i%=SKY.length;if(i===shown)return;if(!shots[i]){shots[i]=scene(SKY[i],i+3);land.append(shots[i]);shots[i].getBoundingClientRect()}shots.forEach((c,k)=>c&&c.classList.toggle('on',k===i));shown=i;
+        const n=(i+1)%SKY.length;if(!shots[n])(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>{if(!shots[n]){shots[n]=scene(SKY[n],n+3);land.append(shots[n])}},{timeout:2500})}   // draw the next one early, while idle
 
     /* ---------- the paper ---------- */
     function wrap(t){const m=MAX(),L=[];t.split('\n').forEach(p=>{let l='';p.split(/( )/).forEach(w=>{while(w.length>m){if(l){L.push(l);l=''}L.push(w.slice(0,m));w=w.slice(m)}if((l+w).length>m&&w!==' '){L.push(l);l=w}else l+=w});L.push(l)});return L}

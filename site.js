@@ -63,3 +63,18 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+// Shared page motion (motion.css, motion.js). The homepage has its own.
+(function () {
+  if (document.getElementById('hero') || !(document.querySelector('.reveal, .hero-mesh') || /^\/blog(\/|$)/.test(location.pathname))) return;
+  if (document.querySelector('.lp-hero')) return; // the industry pages have their own motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = '/motion.css?v=1';
+  css.onload = function () {
+    var js = document.createElement('script');
+    js.src = '/motion.js?v=1';
+    document.head.appendChild(js);
+  };
+  document.head.appendChild(css);
+})();
