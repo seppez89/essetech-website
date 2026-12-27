@@ -60,9 +60,9 @@
         .hd-display{--d:8px;order:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin:0;font-size:clamp(64px,23vw,150px);font-weight:700;line-height:.84;letter-spacing:-.045em;color:#f3f5fb;white-space:nowrap;pointer-events:none;user-select:none}
         .hd-slot,.hd-stuff{position:relative;display:inline-block;animation:hdUp 1s cubic-bezier(.22,1,.36,1) both}
         .hd-stuff{animation-delay:.12s}
-        .hd-boring{display:inline-block;opacity:.38;animation:hdDim 9s 1.6s infinite both}
-        .hd-strike{position:absolute;left:-.04em;right:-.02em;top:44%;height:.1em;border-radius:.05em;background:linear-gradient(90deg,#ff7a4f,#E84425);box-shadow:0 0 .24em rgba(232,68,37,.75);transform-origin:0 50%;animation:hdStrike 9s 1.6s infinite both}
-        .hd-stamp{position:absolute;left:.04em;bottom:84%;display:inline-flex;align-items:center;gap:.22em;padding:.18em .46em .16em;border-radius:.2em;font-size:.3em;line-height:1;letter-spacing:.01em;color:#fff;background:linear-gradient(135deg,#f4633f,#E84425 60%,#c2341b);box-shadow:0 .3em 1em -.2em rgba(232,68,37,.75),inset 0 1px 0 rgba(255,255,255,.35);rotate:-6deg;animation:hdStamp 9s 1.6s infinite both}
+        .hd-boring{display:inline-block;opacity:.38;animation:hdDim 9s .9s infinite both}
+        .hd-strike{position:absolute;left:-.04em;right:-.02em;top:44%;height:.1em;border-radius:.05em;background:linear-gradient(90deg,#ff7a4f,#E84425);box-shadow:0 0 .24em rgba(232,68,37,.75);transform-origin:0 50%;animation:hdStrike 9s .9s infinite both}
+        .hd-stamp{position:absolute;left:.04em;bottom:84%;display:inline-flex;align-items:center;gap:.22em;padding:.18em .46em .16em;border-radius:.2em;font-size:.3em;line-height:1;letter-spacing:.01em;color:#fff;background:linear-gradient(135deg,#f4633f,#E84425 60%,#c2341b);box-shadow:0 .3em 1em -.2em rgba(232,68,37,.75),inset 0 1px 0 rgba(255,255,255,.35);rotate:-6deg;animation:hdStamp 9s .9s infinite both}
         .hd-stamp svg{width:.78em;height:.78em}
         @keyframes hdDim{0%,12%{opacity:1}19%,87%{opacity:.38}94%,100%{opacity:1}}
         @keyframes hdStrike{0%,9%{transform:scaleX(0)}17%,87%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
@@ -180,6 +180,85 @@
             .hd *,.hd *::before,.hd *::after{animation:none!important;transition:none!important}
             .hd-cursor{display:none}
         }
+
+        /* ===== HERO CORRIDOR (hero-corridor.js) ===== */
+        .hd-corridor{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;pointer-events:none}
+        .hd-corridor.on{opacity:1}
+        .hd-shade{position:absolute;inset:0;background:radial-gradient(52% 44% at 50% 23%,rgba(9,14,31,.94),rgba(9,14,31,.74) 52%,transparent 100%),radial-gradient(48% 40% at 66% 100%,rgba(9,14,31,.8),transparent),linear-gradient(180deg,rgba(9,14,31,.6),transparent 16%)}
+        .hd-core{position:absolute;left:53%;top:49%;width:60vmin;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,150,105,.75),rgba(232,68,37,.32) 40%,transparent);animation:hdBreathe 6s ease-in-out infinite alternate}
+        .hd-fig{pointer-events:none}
+        .hd-display{text-shadow:0 .04em .3em rgba(5,9,21,.65)}
+        @media (max-width:1179px),(max-height:639px){.hd-core{left:50%;top:330px}.hd-shade{background:linear-gradient(180deg,rgba(9,14,31,.72),rgba(9,14,31,.3) 190px,transparent 330px,transparent 480px,#0b1226 760px)}}
+        @media (min-width:1180px) and (min-height:640px){
+            .hd{--trio-x:max(calc(50% - 22*var(--u)),calc(100% - 74*var(--u)));--card-x:clamp(24px,3vw,64px)}
+            .hd-card .hd-trust{display:none}
+            .hd-card .hd-ctas{flex-wrap:nowrap}
+            .hd-card .hd-btn{padding:13px 14px;font-size:14px}
+            .hd-card .hd-coverage{font-size:13px}
+            .hd-card{width:clamp(400px,31vw,450px);background:linear-gradient(160deg,rgba(24,35,68,.95),rgba(10,16,34,.96));-webkit-backdrop-filter:none;backdrop-filter:none}
+        }
+        .hd-look{width:min(92vw,820px);max-width:none;padding:0;border:0;border-radius:24px;overflow:hidden;background:#0f1833;color:#fff;box-shadow:0 60px 140px -30px #000}
+        .hd-look[open]{animation:hdLook .55s cubic-bezier(.22,1,.36,1)}
+        .hd-look::backdrop{background:rgba(5,9,21,.78)}
+        .hd-look canvas{display:block;width:100%;aspect-ratio:1.6}
+        .hd-look-body{display:grid;gap:12px;justify-items:start;padding:24px 26px 28px}
+        .hd-look h2{margin:0;font-size:28px;font-weight:700}
+        .hd-look p{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.82)}
+        .hd-look small{font-size:12px;color:rgba(255,255,255,.6)}
+        .hd-look button{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(11,18,38,.85);color:#fff;font-size:22px;line-height:1}
+        @keyframes hdLook{from{opacity:0;scale:.7;rotate:x 18deg}}
+
+        /* ===== OPENING: logo spins, faces orbit, then it opens. Once per visit. ===== */
+        @property --oa{syntax:'<angle>';inherits:true;initial-value:0deg}
+        @property --or{syntax:'<number>';inherits:true;initial-value:2.4}
+        @property --hole{syntax:'<length>';inherits:true;initial-value:0px}
+        .intro-ov{display:none}
+        html.intro{overflow:hidden}
+        html.intro .hd *,html.intro .hd *::before{animation-play-state:paused!important}
+        html.intro .intro-ov{--R:min(33vw,250px);position:fixed;inset:0;z-index:1000;display:block;cursor:pointer;background:radial-gradient(60vmax 60vmax at 50% 50%,#1d2a55,#0b1226 62%);-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 2px));mask:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 2px));animation:inHole .85s cubic-bezier(.7,0,.3,1) 2.45s both}
+        .in-stage{position:absolute;inset:0;perspective:1000px;transform-style:preserve-3d;animation:inOrbit 2.6s cubic-bezier(.3,.1,.35,1) both,inPull 2.6s both}
+        .in-stage>*{position:absolute;left:50%;top:50%}
+        .in-glow{width:min(90vw,640px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(244,99,63,.55),rgba(232,68,37,.16) 50%,transparent);transform:translateZ(-300px);animation:inGlow 2.6s both}
+        .in-mark{width:min(30vw,170px);aspect-ratio:312/420;translate:-50% -50%;transform-style:preserve-3d;animation:inSpin 2.95s cubic-bezier(.35,.05,.4,1) both}
+        .in-mark img{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(var(--z))}
+        .in-mark img:not(:first-child):not(:last-child){filter:brightness(.62)}
+        .in-face{width:min(23vw,132px);height:min(23vw,132px);margin:calc(min(23vw,132px)/-2);border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 25%,#33498c,#141f42);box-shadow:0 0 0 3px #E84425,0 0 34px rgba(244,99,63,.6);--a:calc(var(--oa) + var(--o));transform:rotateX(-16deg) rotateY(var(--a)) translateZ(calc(var(--R)*var(--or))) rotateY(calc(var(--a)*-1)) rotateX(16deg);animation:inFade 2.6s both}
+        .in-ring{position:fixed;left:50%;top:50%;width:200px;height:200px;margin:-100px;border-radius:50%;border:3px solid #ff9a70;box-shadow:0 0 50px 8px rgba(244,99,63,.9),inset 0 0 40px rgba(244,99,63,.8);opacity:0;animation:inRing .85s cubic-bezier(.7,0,.3,1) 2.45s}
+        @keyframes inHole{to{--hole:110vmax}}
+        @keyframes inOrbit{from{--oa:-90deg}to{--oa:560deg}}
+        @keyframes inPull{0%{--or:3.2}26%,74%{--or:1}100%{--or:0}}
+        @keyframes inSpin{0%{transform:rotateY(-200deg) scale(.2);opacity:0}16%{opacity:1}28%{transform:rotateY(180deg) scale(1)}80%{transform:rotateY(1080deg) scale(1);opacity:1}86%{transform:rotateY(1080deg) scale(.82);opacity:1}100%{transform:rotateY(1080deg) scale(7);opacity:0}}
+        @keyframes inFade{0%{opacity:0}18%,86%{opacity:1;scale:1}100%{opacity:0;scale:.2}}
+        @keyframes inGlow{0%{opacity:0;scale:.4}30%{opacity:.8;scale:1}88%{opacity:1;scale:.8}100%{opacity:1;scale:1.5}}
+        @keyframes inRing{0%{opacity:1;scale:.05}80%{opacity:1}100%{opacity:0;scale:14}}
+
+        /* ===== TYPEWRITER (typewriter.js) ===== */
+        .tw{--cw:clamp(12px,1.35vw,18px);--fs:calc(var(--cw)/.6);--lh:calc(var(--fs)*1.6);--cx:50%;--cy:66%;--pad:clamp(40px,7vw,110px);position:relative;height:clamp(600px,88vh,820px);overflow:hidden;background:#0a1130;isolation:isolate}
+        .tw-land,.tw-land canvas{position:absolute;inset:0;width:100%;height:100%}
+        .tw-land canvas{object-fit:cover;opacity:0;transition:opacity .9s ease}
+        .tw-land canvas.on{opacity:1}
+        .tw-head{position:absolute;z-index:3;left:clamp(16px,4vw,64px);top:104px;padding:16px 20px 18px;border-radius:18px;background:#0b1226;color:#fff;max-width:min(420px,calc(100% - 32px))}
+        .tw-head h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:700;line-height:1.05}
+        .tw-head p{margin:8px 0 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.8)}
+        .tw-paper{--col:0;--row:0;position:absolute;left:var(--cx);top:var(--cy);width:max(calc(28*var(--cw) + 2*var(--pad)),110vw);height:1500px;background:radial-gradient(50% 260px at 45% 130px,#fff7e0,transparent),#f4f3f0;box-shadow:0 0 40px rgba(5,9,21,.28);transform:translate(calc(var(--col)*var(--cw)*-1 - var(--pad)),calc(var(--row)*var(--lh)*-1 - var(--lh) - 48px));transition:transform .16s cubic-bezier(.2,.9,.3,1),opacity .3s ease,translate .4s cubic-bezier(.5,0,.2,1)}
+        .tw-paper.off{translate:0 -46vh;opacity:0}
+        .tw-text,.tw-text *{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace}
+        .tw-text{position:absolute;left:var(--pad);top:48px;color:#23262f;font-size:var(--fs);font-weight:500;line-height:var(--lh);white-space:pre}
+        .tw-text span{display:inline-block;width:var(--cw);text-align:center}
+        .tw-text .red{color:#d23c1f;font-weight:700}
+        .tw-caret{position:absolute;z-index:2;left:var(--cx);top:calc(var(--cy) - var(--lh)*.92);width:3px;height:calc(var(--lh)*.8);background:#0b1226}
+        .tw-caret.hit{animation:twHit .11s ease-out}
+        @keyframes twHit{0%{transform:translateY(70%)}100%{transform:none}}
+        .tw-rule{position:absolute;z-index:1;left:0;right:0;top:calc(var(--cy) + 8px);bottom:0;border-top:3px solid #0b1226;background:rgba(11,18,38,.09);pointer-events:none}
+        .tw textarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;opacity:0;cursor:text;resize:none;font-size:16px}
+        .tw:has(textarea:focus-visible) .tw-rule{border-top-color:#E84425}
+        .tw-bar{position:absolute;z-index:3;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;pointer-events:none}
+        .tw-bar>*{pointer-events:auto}
+        .tw-chip{min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#0b1226;font-size:14px;font-weight:700;box-shadow:0 8px 24px -10px rgba(5,9,21,.5)}
+        .tw-bar .btn{margin-left:auto}
+        .tw-bar [hidden]{display:none}
+        @media (max-width:640px){.tw-bar .btn{order:-1;width:100%;margin:0}.tw{--cy:62%;--pad:28px}}
+        @media (prefers-reduced-motion:reduce){.tw *{animation:none!important;transition:none!important}}
 
         /* ===== KEPT: shared bits the nav, hero and FAQ still use ===== */
         .gradient-text{background:linear-gradient(135deg,#f4633f 0%,#E84425 50%,#f89075 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -585,8 +664,26 @@
     </style>
     <script>document.documentElement.classList.add('js')</script>
     <script defer src="/site.js"></script>
+    <script>try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('essetech-intro')){sessionStorage.setItem('essetech-intro','1');document.documentElement.classList.add('intro')}}catch(e){}</script>
+    <script defer src="/hero-corridor.js"></script>
+    <script defer src="/typewriter.js"></script>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+    <div class="intro-ov" id="intro" aria-hidden="true">
+        <div class="in-stage"><div class="in-glow"></div><div class="in-mark"><img style="--z:-8px" src="/intro-mark.webp" width="312" height="420" alt=""><img style="--z:-5px" src="/intro-mark.webp" width="312" height="420" alt=""><img style="--z:-2px" src="/intro-mark.webp" width="312" height="420" alt=""><img style="--z:2px" src="/intro-mark.webp" width="312" height="420" alt=""><img style="--z:5px" src="/intro-mark.webp" width="312" height="420" alt=""><img style="--z:8px" src="/intro-mark.webp" width="312" height="420" alt=""></div><img class="in-face" style="--o:0deg" src="/intro-jonathon.webp" width="256" height="256" alt=""><img class="in-face" style="--o:120deg" src="/intro-kat.webp" width="256" height="256" alt=""><img class="in-face" style="--o:240deg" src="/intro-emma.webp" width="256" height="256" alt=""></div>
+        <div class="in-ring"></div>
+    </div>
+    <script>
+    // Opening: runs on its own timers so it always clears, even if nothing else loads.
+    (function(){
+        const root=document.documentElement;if(!root.classList.contains('intro'))return;
+        const ov=document.getElementById('intro');let opened=false;
+        const open=()=>{if(!opened){opened=true;dispatchEvent(new Event('intro:open'))}};
+        const end=()=>{open();root.classList.remove('intro');ov.remove();removeEventListener('keydown',end)};
+        setTimeout(open,2450);setTimeout(end,3350);
+        ov.addEventListener('click',end);addEventListener('keydown',end);
+    })();
+    </script>
 
     <!-- ===== HEADER ===== -->
     <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
@@ -712,7 +809,7 @@
 
     <!-- ===== HERO — JONATHON, KAT + EMMA ===== -->
     <section class="hd" id="hero" aria-labelledby="hd-h1">
-        <div class="hd-bg" aria-hidden="true"><div class="hd-cursor"></div></div>
+        <div class="hd-bg" aria-hidden="true"><div class="hd-core"></div><canvas id="hdCorridor" class="hd-corridor"></canvas><div class="hd-shade"></div><div class="hd-cursor"></div></div>
 
         <div class="hd-stage">
             <div class="hd-card hd-layer">
@@ -767,6 +864,7 @@
             </div>
         </div>
     </section>
+    <dialog class="hd-look" id="hdLook" aria-labelledby="hdLookT"><canvas aria-hidden="true"></canvas><button type="button" data-close aria-label="Close">&times;</button><div class="hd-look-body"><h2 id="hdLookT"></h2><p></p><a class="hd-btn hd-btn-fire" href="/managed-ai-employees-adelaide.html">See how it works</a><small>Example screen, not client data.</small></div></dialog>
 
     <!-- ===== FLAGSHIP: MANAGED IT + SECURE AI ENABLEMENT ===== -->
     <section class="sec sec-paper">
@@ -1120,6 +1218,16 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- ===== TYPEWRITER ===== -->
+    <section class="tw" id="typewriter" aria-labelledby="tw-h">
+        <div class="tw-land" aria-hidden="true"></div>
+        <div class="tw-paper" aria-hidden="true"><div class="tw-text"></div></div>
+        <div class="tw-caret" aria-hidden="true"></div><div class="tw-rule" aria-hidden="true"></div>
+        <textarea aria-label="What's eating your week? Type it here" maxlength="400" autocomplete="off" spellcheck="false"></textarea>
+        <div class="tw-head"><h2 id="tw-h">What's eating your week?</h2><p>Type it on the paper. We'll tell you if we can take it off your hands.</p></div>
+        <div class="tw-bar"><button type="button" class="tw-chip" data-new>New sheet</button><button type="button" class="tw-chip" data-sound aria-pressed="false">Sound off</button><button type="button" class="btn btn-fire" data-send hidden>Put this in my message</button></div>
     </section>
 
     <!-- ===== CONTACT ===== -->
