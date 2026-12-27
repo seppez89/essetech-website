@@ -5,7 +5,7 @@ let lib; const cast = () => lib ||= Promise.all([import('/motion/cast.js' + V), 
 
 // things that spring in when you reach them
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.22 });
-$$('.mx-card,.mx-steps li,.mx-do li,.mx-frame').forEach((e) => io.observe(e));
+$$('.mx-card,.mx-steps li,.mx-do li,.mx-msgs li,.mx-frame').forEach((e) => io.observe(e));
 
 // hero carousel
 const hero = $('[data-arc]');
@@ -66,6 +66,14 @@ if (talk) {
       await nap(320); box.classList.add('sent'); what.textContent = LINES[i][1]; await nap(1150); box.classList.add('done'); c.pick(); await nap(4600);
     }
   }; run();
+}
+
+// upkeep: say yes or no to this week's idea
+const up = $('[data-upkeep]');
+if (up) {
+  const SAY = { yes: "Done. It's live, and we've checked it works.", no: 'No worries. Nothing changed.' }, bs = $$('.mx-ask button', up);
+  $('.mx-ask', up).hidden = false;
+  bs.forEach((b) => b.onclick = () => { bs.forEach((o) => o.setAttribute('aria-pressed', o === b)); const s = document.createElement('span'); s.textContent = SAY[b.dataset.say]; $('.mx-reply', up).replaceChildren(s); });
 }
 
 // the name typed on the motion page fills in the form on the next page

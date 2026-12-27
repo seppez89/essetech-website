@@ -6,7 +6,7 @@ Same rules as every page here: no made-up numbers, no invented client results.
 """
 import re
 
-V = "3"  # bump when anything in /motion changes, it is cached
+V = "4"  # bump when anything in /motion changes, it is cached
 
 TRADES = [  # big word, background, the ad idea
     ("YOU", "#8fa9ff", "We make your ads, run them, and work on getting you found on Google and ChatGPT."),
@@ -23,7 +23,7 @@ ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>'
 def head_extra():
     return f'''    <link rel="stylesheet" href="/motion/motion.css?v={V}">
     <script type="module" src="/motion/page.js?v={V}"></script>
-    <noscript><style>.mx-card img,.mx-steps li,.mx-do li,.mx-frame{{opacity:1!important;transform:none!important}}</style></noscript>
+    <noscript><style>.mx-card img,.mx-steps li,.mx-do li,.mx-frame,.mx-msgs li{{opacity:1!important;transform:none!important}}</style></noscript>
 '''
 
 
@@ -183,6 +183,34 @@ def do_list(sid, h2, lede, items):
 '''
 
 
+UPKEEP = '''
+    <section id="upkeep" class="mx mx-sec mx-up">
+        <div class="mx-in">
+            <div>
+                <h2>We keep it working after that</h2>
+                <p class="mx-lede">Websites go stale. A form stops working, or ChatGPT starts naming someone else, and nobody notices for months. So we set up a helper that keeps an eye on yours.</p>
+                <dl>
+                    <div><dt>Every morning, it checks your website</dt><dd>Every page, every link and your enquiry form. If something breaks, you know that day.</dd></div>
+                    <div><dt>Every week, it asks ChatGPT about you</dt><dd>The questions your customers would ask. You see who got named, and whether it was you.</dd></div>
+                    <div><dt>Every week, it writes one improvement</dt><dd>A clearer answer or a missing section. You get to look at it first.</dd></div>
+                </dl>
+                <p class="mx-yes"><strong>Nothing goes live until you say yes.</strong> We use it on this website too.</p>
+            </div>
+            <div class="mx-phone" data-upkeep>
+                <p class="when">Monday, 8:30 am</p>
+                <ul class="mx-msgs">
+                    <li style="--d:.1s"><b>Website check</b>Every page and link is working. So is your enquiry form.</li>
+                    <li style="--d:.7s"><b>ChatGPT</b>We asked 8 questions your customers would ask. You were named in 3.</li>
+                    <li style="--d:1.3s"><b>This week's idea</b>People ask what a new hot water system costs, and your website doesn't say. Here's a section that answers it.
+                        <span class="mx-ask" hidden><button type="button" data-say="yes">Yes, put it live</button><button type="button" data-say="no">Not this one</button></span></li>
+                </ul>
+                <p class="mx-reply" role="status"></p>
+                <small>An example we made up, to show the idea.</small>
+            </div>
+        </div>
+    </section>
+'''
+
 CHAT_HERO = f'''
     <section class="mx mx-hero mx-chat" data-chat>
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -231,10 +259,14 @@ def pages(pick, where):
                 ("Watch your free scene", "We make about 10 seconds starring your business and send it to you."),
                 ("Decide", "If you love it, we give you a written price for the full ad. If you don't, that's the end of it."),
             ]),
+            read("upkeep", "We look after your website too", [
+                "<strong>Good ads need a website that works, so we set up a helper that checks yours every morning.</strong>",
+                "Each week it also asks ChatGPT the questions your customers would, and writes one improvement for your website. You look at it first, and nothing goes live until you say yes. <a href=\"/show-up-in-chatgpt.html#upkeep\" style=\"text-decoration:underline\">See how the upkeep works</a>.",
+            ]),
             read("price", "What it costs", [
                 "<strong>The first scene is free, and you don't have to buy anything after it.</strong>",
                 "A full ad depends on how long it runs, how many scenes it has and how many sizes you need. We work that out with you and give you the price in writing before we start.",
-                "Running your ads, and the Google and ChatGPT work, are quoted separately. You pay Facebook or Google directly for the ad space, from your own account.",
+                "Running your ads, the Google and ChatGPT work, and the website upkeep are quoted separately. You pay Facebook or Google directly for the ad space, from your own account.",
             ], tint=True),
         ]),
         "faq_title": 'Our ad agency: <span class="text-fire-500">FAQs</span>',
@@ -290,8 +322,9 @@ def pages(pick, where):
                 ("Fix", "We sort out anything stopping your site from being read, and make your details match.", "plumber", "#ffd166"),
                 ("Write", "We build the pages that answer your customers' questions, using your real prices and jobs.", "cafe", "#f6cfa0"),
             ]),
+            UPKEEP,
             read("price", "What it costs", [
-                "It depends on how many pages you need and what shape your website is in. We have a look first, then give you a written price before we start.",
+                "It depends on how many pages you need and what shape your website is in. Upkeep is priced separately. We have a look first, then give you a written price before we start.",
                 "Need a new website anyway? Those are from $1,990 + GST, and care plans are from $99 a month + GST. <a href=\"/pricing-adelaide.html\">See all our prices</a>.",
             ], tint=True),
         ]),
@@ -300,6 +333,7 @@ def pages(pick, where):
         "faq": [
             ("Can you guarantee my business will show up in ChatGPT?", "No, and nobody can. ChatGPT decides what it shows and the answers change. What we can do is remove whatever is stopping it from reading your site, and give it clear pages to use."),
             ("How long does it take?", "If your site was blocking ChatGPT's search crawler, OpenAI says a change to robots.txt takes about 24 hours to be picked up. New pages and mentions on other sites take longer, and there's no set time."),
+            ("Do you keep working on it after it's set up?", "Yes, if you'd like us to. Our upkeep checks your website every morning, asks ChatGPT your customers' questions every week, and writes one improvement a week for you to look at. Nothing goes live until you say yes."),
             ("Can I pay ChatGPT to recommend me?", "You can't buy a spot inside the answer itself. OpenAI says ads are kept separate from the answers."),
             ("Is it different from normal SEO?", "Mostly it's the same work: a site that can be read, clear pages and a good name elsewhere. The difference is that people ask AI whole questions, so pages that answer whole questions do better than pages stuffed with keywords."),
             ("Can I be in ChatGPT's search without letting it train on my website?", "Yes. OpenAI uses two separate crawlers. OAI-SearchBot is for search and GPTBot is for training. You can allow the first and block the second."),
