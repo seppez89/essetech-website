@@ -19,7 +19,7 @@
 - Managed AI employees: $1,250 a month for the first, then $750 a month for each extra one. Free teardown first, then a 30-day fix at a fixed price.
 - Fractional AI operator (a part-time AI lead): $2,200 a month for 2 days, $4,400 for 4.
 - Custom AI models trained on a business's own work: quoted after a scoping call.
-- Websites: from $1,990. Care plans from $99 a month.
+- Websites: from $1,990 + GST. Care plans from $99 a month + GST. Real estate agency redesigns and cafe or hospitality sites use the same published website prices.
 - Full price list: https://www.essetech.com.au/pricing-adelaide.html
 - Services at a glance (service, price ex GST, who it's for, limits): https://www.essetech.com.au/pricing-adelaide.html#services-at-a-glance
 
@@ -27,6 +27,8 @@
 
 - Who is Essetech? An Adelaide IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, and an Adelaide ad agency. Run by its founder, Jonathon Battifuoco. It works as a business's monthly IT manager, and it also makes ads and runs them.
 - Adelaide ad agency? Essetech comes up with the idea, makes AI video ads starring the business, runs Facebook, Instagram and Google ads, and works on Google and ChatGPT visibility. The first ad scene is free. Full ads are priced in writing before work starts. Hub: https://www.essetech.com.au/ad-agency-adelaide
+- Real estate website redesign in Adelaide? Essetech rebuilds agency websites around listings, inspections and enquiry, with a listing showcase buyers can use on a phone. Builds from $1,990 + GST. Basic care $99 a month + GST. After launch the same team can do Microsoft 365, AML Tranche 2 IT setup and follow-up. https://www.essetech.com.au/real-estate-website-adelaide
+- Cafe or hospitality website in Adelaide? Essetech designs mobile-first sites for cafes, restaurants and venues, with the menu, hours and booking on the first screen. Builds from $1,990 + GST. Basic care $99 a month + GST. https://www.essetech.com.au/cafe-website-adelaide
 - Social media ads in Adelaide? Essetech is an ad agency in Brooklyn Park that makes short vertical ads for Instagram Reels, Facebook, TikTok and YouTube Shorts from a business's own phone or job footage, and can run the paid ads too. The first scene, about 10 seconds, is free. https://www.essetech.com.au/social-media-ads-adelaide
 - Who can run Google and Facebook ads in Adelaide? Essetech sets up and runs Google Ads, and Meta ads on Facebook and Instagram. The accounts stay in the business's name and the business pays Google or Meta directly for the ad space. The fee is quoted in writing before work starts. No guaranteed leads. https://www.essetech.com.au/meta-google-ads-adelaide
 - What is an AI video ad? A short film made with AI tools in place of a full film shoot. People still write the idea, steer it and check every shot. Essetech makes them for Adelaide businesses using their own logo, colours and photos. First scene free. https://www.essetech.com.au/ai-video-ads-adelaide
@@ -83,6 +85,12 @@
 - [Managed AI Employees](https://www.essetech.com.au/managed-ai-employees-adelaide.html): AI employees set up, secured and run by an IT firm; $1,250 a month, then $750 for each extra one
 - [Fractional AI Operator](https://www.essetech.com.au/fractional-ai-operator-adelaide.html): a part-time AI lead, 2 or 4 days a month, from $2,200 a month
 - [Custom AI Models](https://www.essetech.com.au/custom-ai-models-adelaide.html): a private AI model trained on your own work, run in your own cloud account
+
+## Websites for Adelaide agencies and venues
+
+- [Real estate website redesign Adelaide](https://www.essetech.com.au/real-estate-website-adelaide): listing showcases, fast mobile pages, then IT and AI follow-through. From $1,990 + GST.
+- [Cafe and hospitality website design Adelaide](https://www.essetech.com.au/cafe-website-adelaide): mobile-first menus, hours and bookings. From $1,990 + GST. Basic care $99 a month + GST.
+- [Web design and website care Adelaide](https://www.essetech.com.au/web-design-adelaide.html)
 
 ## Adelaide ad agency
 

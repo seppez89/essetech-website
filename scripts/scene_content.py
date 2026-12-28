@@ -178,9 +178,9 @@ PAGES["aml"] = {
 PAGES["m365"] = {
     "slug": "microsoft-365-licence-and-sharepoint-audit-adelaide",
     "tone": "light",
-    "title": "Microsoft 365 Licence and SharePoint Audit Adelaide",
+    "title": "Microsoft 365 Licence Audit Adelaide | Essetech",
     "og": "Microsoft 365 licence audit in Adelaide: stop paying for empty chairs",
-    "desc": "Microsoft 365 licence and SharePoint audit for Adelaide businesses with 15 to 80 staff. Find unused licences and files shared too widely. Free renewal check.",
+    "desc": "Microsoft 365 licence and SharePoint audit for Adelaide firms with 15 to 80 staff. Find unused licences and files shared too widely. Free renewal check.",
     "service": ["Microsoft 365 licence audit", "SharePoint permissions audit", "Copilot readiness"],
     "card": ["Microsoft 365 licence audit", "Stop paying for empty chairs"],
     "cta": ["Book a free renewal check", "/contact.html"],
@@ -252,7 +252,7 @@ PAGES["m365"] = {
 PAGES["dmarc"] = {
     "slug": "dmarc-email-security-adelaide",
     "tone": "light",
-    "title": "DMARC Email Security Adelaide | Free Domain Check",
+    "title": "DMARC Email Security Adelaide | Essetech",
     "og": "DMARC in Adelaide: nobody else posts as you",
     "desc": "Can someone send fake invoices from your domain? Check yours free in seconds, then let Essetech set up DMARC, SPF and DKIM without losing real mail.",
     "service": ["Managed DMARC", "SPF and DKIM setup", "BIMI setup"],
@@ -332,7 +332,7 @@ def _q(i, text):
 PAGES["app17"] = {
     "slug": "automated-decision-transparency-adelaide",
     "tone": "dark",
-    "title": "Automated Decision Transparency (APP 1.7) Adelaide | Essetech",
+    "title": "APP 1.7 Decision Transparency Adelaide | Essetech",
     "og": "APP 1.7 in Adelaide: open the black box",
     "desc": "APP 1.7 has applied since 10 December 2026. We find the software that helps decide things about people and keep the list current. Adelaide based.",
     "service": ["Automated decision transparency", "APP 1.7 software inventory", "AI register upkeep"],
@@ -467,7 +467,7 @@ PAGES["social"] = {
     "call": {"h": "See yourself on it.", "p": "Tell us about your business and we’ll make about 10 seconds of it. You don’t have to buy anything after that."},
     "see_h": "Where the ad goes next",
     "see": ["video", "ads", "aeo", "m365"],
-    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Managed AI employees for follow-up", "/managed-ai-employees-adelaide.html"], ["Web design", "/web-design-adelaide.html"]],
+    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Managed AI employees for follow-up", "/managed-ai-employees-adelaide.html"], ["Web design", "/web-design-adelaide.html"], ["Real estate websites", "/real-estate-website-adelaide"], ["Cafe websites", "/cafe-website-adelaide"], ["Final Cut Pro rough-cut kit", "/kits/fcp-ai-rough-cut-kit/"], ["Remove silence in Final Cut Pro", "/kits/free/remove-silence-final-cut-pro/"]],
     "sources": [["Meta: Reels ads", "https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads"], ["TikTok: creative best practices", "https://ads.tiktok.com/resources/help/article/creative-best-practices"], ["TikTok: AI labels on ads", TIKTOK_AI], ["DataReportal: Digital 2027 Australia", REPORT]],
     "checked": CHECKED + " Reach figures are the platforms’ own advertising estimates.",
 }
@@ -478,7 +478,7 @@ PAGES["ads"] = {
     "tone": "dark",
     "title": "Meta and Google Ads Adelaide | Facebook Ads | Essetech",
     "og": "Meta and Google Ads in Adelaide: two ways in, one front door",
-    "desc": "Facebook, Instagram and Google Ads for Adelaide businesses, set up and run by Essetech. Your account, your name, plain-English reports.",
+    "desc": "Facebook, Instagram and Google Ads for Adelaide businesses, set up and run by Essetech. Your account stays in your name, with plain-English reports.",
     "service": ["Google Ads management", "Facebook Ads management", "Instagram Ads management"],
     "card": ["Meta and Google Ads", "Two ways in, one front door"],
     "cta": FIRST,
@@ -542,7 +542,7 @@ PAGES["ads"] = {
     "call": {"h": "Let’s fill the front room.", "p": "See a free 10 second scene starring your business first, or call and ask us anything about running ads."},
     "see_h": "Something to put in the window",
     "see": ["video", "social", "aeo", "dmarc"],
-    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Web design", "/web-design-adelaide.html"], ["Show up in ChatGPT", "/show-up-in-chatgpt.html"]],
+    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Web design", "/web-design-adelaide.html"], ["Show up in ChatGPT", "/show-up-in-chatgpt.html"], ["Real estate websites", "/real-estate-website-adelaide"], ["Cafe websites", "/cafe-website-adelaide"]],
     "sources": [["DataReportal: Digital 2027 Australia", REPORT], ["Google Ads: AI labels", "https://support.google.com/google-ads/answer/17140115?hl=en"], ["Google Ads policy: AI-made content", "https://support.google.com/adspolicy/answer/17257106?hl=en"]],
     "checked": CHECKED + " Reach figures are the platforms’ own advertising estimates.",
 }
@@ -553,7 +553,7 @@ PAGES["video"] = {
     "tone": "dark",
     "title": "AI Video Ads Adelaide | Short Business Films | Essetech",
     "og": "AI video ads in Adelaide: your business, on the big screen",
-    "desc": "AI video ads for Adelaide businesses. Short films starring your business, your logo and your best jobs. Your first 10 second scene is free.",
+    "desc": "AI video ads for Adelaide businesses. Short films starring your business, your logo and your best jobs. Your first 10-second scene is free to watch.",
     "service": ["AI video ads", "Short commercial films", "Job photo ads"],
     "card": ["AI video ads", "Your business, on the big screen"],
     "cta": FIRST,
@@ -618,7 +618,7 @@ PAGES["video"] = {
     "call": {"h": "Your scene is waiting.", "p": "Tell us about your business and we’ll make about 10 seconds of it. You don’t have to buy anything after that."},
     "see_h": "Now get it seen",
     "see": ["social", "ads", "aeo", "app17"],
-    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Show up in ChatGPT", "/show-up-in-chatgpt.html"], ["Web design", "/web-design-adelaide.html"]],
+    "also": [AGENCY, ["Get your first scene free", "/first-scene"], ["Show up in ChatGPT", "/show-up-in-chatgpt.html"], ["Web design", "/web-design-adelaide.html"], ["Real estate websites", "/real-estate-website-adelaide"], ["Cafe websites", "/cafe-website-adelaide"]],
     "sources": [["TikTok: AI labels on ads", TIKTOK_AI], ["TikTok: misleading and false content policy", "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content"], ["Google Ads: AI labels", "https://support.google.com/google-ads/answer/17140115?hl=en"], ["Meta: AI transparency in its ads products", "https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/"]],
     "checked": CHECKED + " Platforms change their AI rules often, so we check again before an ad runs.",
 }
@@ -693,7 +693,7 @@ PAGES["aeo"] = {
     "call": {"h": "Who does it name today?", "p": "Tell us what you do and where. We’ll ask the questions your customers would and show you who gets named."},
     "see_h": "More ways to be found",
     "see": ["ads", "social", "video", "cyber"],
-    "also": [["Free AEO audit checklist", "/kits/free/aeo-audit-checklist/"], ["Free llms.txt generator", "/kits/free/llms-txt-generator/"], ["Free robots.txt builder for AI crawlers", "/kits/free/robots-txt-for-ai-crawlers/"], ["Do it yourself: Claude SEO and AEO skills", "/kits/claude-seo-aeo-skills-pack/"], ["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
+    "also": [["Free AEO audit checklist", "/kits/free/aeo-audit-checklist/"], ["Free llms.txt generator", "/kits/free/llms-txt-generator/"], ["Free robots.txt builder for AI crawlers", "/kits/free/robots-txt-for-ai-crawlers/"], ["Do it yourself: Claude SEO and AEO skills", "/kits/claude-seo-aeo-skills-pack/"], ["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Real estate websites", "/real-estate-website-adelaide"], ["Cafe websites", "/cafe-website-adelaide"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
     "sources": [["Google: optimising for AI features in Search", GOOGLE_AI], ["OpenAI: crawlers and bots", OPENAI_BOTS], ["Perplexity: crawlers", "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"], ["OpenAI: ads in ChatGPT", "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"]],
     "checked": CHECKED + " AI tools change quickly, and their answers differ from one person to the next.",
 }

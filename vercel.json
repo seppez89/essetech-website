@@ -406,6 +406,36 @@
       "source": "/dmarc-email-security-adelaide/",
       "destination": "/dmarc-email-security-adelaide",
       "permanent": true
+    },
+    {
+      "source": "/real-estate-website-adelaide.html",
+      "destination": "/real-estate-website-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-website-adelaide.html/",
+      "destination": "/real-estate-website-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-website-adelaide/",
+      "destination": "/real-estate-website-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/cafe-website-adelaide.html",
+      "destination": "/cafe-website-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/cafe-website-adelaide.html/",
+      "destination": "/cafe-website-adelaide",
+      "permanent": true
+    },
+    {
+      "source": "/cafe-website-adelaide/",
+      "destination": "/cafe-website-adelaide",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -448,6 +478,14 @@
     {
       "source": "/dmarc-email-security-adelaide",
       "destination": "/dmarc-email-security-adelaide.html"
+    },
+    {
+      "source": "/real-estate-website-adelaide",
+      "destination": "/real-estate-website-adelaide.html"
+    },
+    {
+      "source": "/cafe-website-adelaide",
+      "destination": "/cafe-website-adelaide.html"
     }
   ],
   "headers": [
