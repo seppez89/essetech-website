@@ -14,7 +14,7 @@
         {k:'Inbox',b:'47 unread',a:'Inbox sorted',th:PAPER,d:rows,items:['New enquiry','Supplier invoice','Site change','Meeting request'],tags:['Booked','Filed','Flagged','Replied'],url:AI,say:'New emails are read, sorted and answered, and anything that needs a person is flagged.'},
         {k:'Security',b:'MFA off',a:'MFA on for all',th:BLUE,d:shield,url:SEC,say:'Multi-factor sign-in is switched on for every account, so a stolen password is not enough to get in.'},
         {k:'Invoices',b:'6 overdue',a:'Invoices paid',th:MINT,d:rows,items:['Invoice 1042','Invoice 1043','Invoice 1047','Invoice 1051'],tags:['Paid','Paid','Paid','Paid'],url:AI,say:'Invoices go out on time and polite reminders follow until they are paid.'},
-        {k:'2:14am call',b:'Missed call',a:'Call answered',th:FIRE,d:voice,url:AI,say:'After-hours enquiries get an answer straight away, and a time in your calendar.'},
+        {k:'Old quotes',b:'No one followed up',a:'Quotes followed up',th:FIRE,d:rows,items:['Quote 218','Quote 221','Quote 226','Quote 230'],tags:['Replied','Booked','Sent','Replied'],url:AI,say:'Quotes that went quiet get a friendly follow-up, and a person approves it before it goes out.'},
         {k:'Laptops',b:'14 need updates',a:'All patched',th:PAPER,d:grid,url:MSP,say:'Every laptop is kept up to date in the background, without interrupting your team.'},
         {k:'Quotes',b:'Quote not started',a:'Quote sent',th:PEACH,d:doc,url:AI,say:'Quotes are drafted from the enquiry, checked by a person and sent the same day.'},
         {k:'Backups',b:'Backup failed',a:'Backup verified',th:BLUE,d:ring,url:MSP,say:'Backups are checked as well as taken, so you know they will work when you need them.'},
@@ -60,13 +60,6 @@
         g.globalAlpha=1;g.save();g.translate(x,y);g.scale(b,b);
         g.fillStyle=done?c.hot:c.soft;g.beginPath();g.moveTo(0,-118);g.quadraticCurveTo(52,-84,100,-82);g.quadraticCurveTo(106,60,0,120);g.quadraticCurveTo(-106,60,-100,-82);g.quadraticCurveTo(-52,-84,0,-118);g.fill();
         done?tick(g,0,0,86,c.bg):cross(g,0,0,86,c.hot);g.restore();
-    }
-    function voice(g,s,c,t,done){
-        for(let i=0;i<30;i++){
-            const h=done?22+Math.abs(Math.sin(i*.8+t*4)*Math.sin(i*.31+t*2.1))*170:8;
-            g.fillStyle=done?(i/30<(t*.16)%1?c.ink:'rgba(255,255,255,.5)'):c.soft;rr(g,44+i*23,316-h/2,13,h,7);
-        }
-        g.font=F(600,27);g.fillStyle=done?c.ink:c.hot;g.fillText(done?'Booked: Tuesday 9:30am':'No voicemail left',44,446);
     }
     function grid(g,s,c,t,done){
         for(let i=0;i<14;i++){

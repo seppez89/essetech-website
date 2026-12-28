@@ -52,10 +52,10 @@
     const pick=/cyber|essential/.test(path)?['Security','Email threat','Backups','Laptops']
         :/construction/.test(path)?['Quotes','Meeting notes','Inbox','Weekly report']
         :/copilot|365|cloud|secure-ai/.test(path)?['Meeting notes','Security','Inbox','Backups']
-        :/(^|\/|-)ai-|automation/.test(path)?['Inbox','Quotes','2:14am call','Weekly report']
+        :/(^|\/|-)ai-|automation/.test(path)?['Inbox','Quotes','Old quotes','Weekly report']
         :/support|managed-it|fractional-it|consulting|remote/.test(path)?['Laptops','Backups','Email threat','Calendar']
         :['Inbox','Laptops','Quotes','Backups'];
-    const s=document.createElement('script');s.src='/screens.js?v=1';s.onload=deck;document.head.append(s);
+    const s=document.createElement('script');s.src='/screens.js?v=2';s.onload=deck;document.head.append(s);
     function deck(){
         const {SCENES,paint}=window.EssetechScreens,set=pick.map(k=>SCENES.find(x=>x.k===k));
         const host=copy.parentElement,box=document.createElement('div');box.className='mo-deck';box.setAttribute('aria-hidden','true');host.classList.add('mo-host');

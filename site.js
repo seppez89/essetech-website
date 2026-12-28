@@ -73,7 +73,7 @@
   css.rel = 'stylesheet'; css.href = '/motion.css?v=2';
   css.onload = function () {
     var js = document.createElement('script');
-    js.src = '/motion.js?v=1';
+    js.src = '/motion.js?v=2';
     document.head.appendChild(js);
   };
   document.head.appendChild(css);
