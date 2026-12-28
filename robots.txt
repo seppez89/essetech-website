@@ -12,6 +12,7 @@ User-agent: GPTBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: ClaudeBot
+User-agent: anthropic-ai
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: meta-webindexer

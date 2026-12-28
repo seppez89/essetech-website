@@ -87,7 +87,7 @@ def call_button(style="b-line"):
 
 
 def header():
-    links = [("Home", f"{SITE}/"), ("Services", f"{SITE}/#services"), ("Who We Help", f"{SITE}/#who-we-help"), ("FAQ", f"{SITE}/#faq"), ("Contact", f"{SITE}/#contact"), ("Pricing", "/pricing-adelaide.html")]
+    links = [("Home", f"{SITE}/"), ("Services", f"{SITE}/#services"), ("Who We Help", f"{SITE}/#who-we-help"), ("FAQ", f"{SITE}/#faq"), ("Contact", f"{SITE}/#contact"), ("Pricing", "/pricing-adelaide.html"), ("Kits", "/kits/")]
     desk = "".join(f'<a href="{h}" class="text-sm font-semibold inline-flex items-center" style="min-height:44px">{t}</a>' for t, h in links)
     phone = "".join(f'<a href="{h}">{t}</a>' for t, h in links)
     return f"""<header id="header" class="scene-head fixed top-0 left-0 right-0 z-50">
@@ -179,7 +179,7 @@ def faq(p):
 def call(p):
     c = p["call"]
     lit = p["key"] + "-lit" if has(p["key"] + "-lit-scene-1440.webp") else p["key"]
-    return f"""<section class="call band" id="start">{picture(lit, alt='')}<div class="wrap"><h2 class="rv">{c['h']}</h2><p class="sub rv" style="--d:1">{c['p']}</p><div class="acts rv" style="--d:2">{button(p['cta'][0], p['cta'][1])}{call_button()}</div><p class="direct">Prefer email? <a href="mailto:support@essetech.com.au">support@essetech.com.au</a></p></div></section>"""
+    return f"""<section class="call band" id="start">{picture(lit, alt=p['hero']['alt'])}<div class="wrap"><h2 class="rv">{c['h']}</h2><p class="sub rv" style="--d:1">{c['p']}</p><div class="acts rv" style="--d:2">{button(p['cta'][0], p['cta'][1])}{call_button()}</div><p class="direct">Prefer email? <a href="mailto:support@essetech.com.au">support@essetech.com.au</a></p></div></section>"""
 
 
 def gallery(p):
@@ -188,7 +188,7 @@ def gallery(p):
         o = PAGES.get(k)
         if not o:
             continue
-        cards += f'<a href="/{o["slug"]}"><img src="/scenes/img/{k}-card.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>{o["card"][0]}</b><small>{o["card"][1]}</small></span></a>'
+        cards += f'<a href="/{o["slug"]}"><img src="/scenes/img/{k}-card.webp" width="640" height="800" alt="{e(o["card"][0] + ": " + o["card"][1])}" loading="lazy" decoding="async"><span><b>{o["card"][0]}</b><small>{o["card"][1]}</small></span></a>'
     also = ", ".join(f'<a href="{h}">{t}</a>' for t, h in p["also"])
     src = "".join(f'<li><a href="{h}"{" rel=" + chr(34) + "noopener" + chr(34) if h.startswith("http") else ""}>{t}</a></li>' for t, h in p["sources"])
     return f"""<section class="band paper txt" id="more"><div class="wrap"><h2 class="rv">{p['see_h']}</h2><div class="gal rv">{cards}</div><p class="also">Also useful: {also}.</p>

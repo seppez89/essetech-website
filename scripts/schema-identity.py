@@ -51,21 +51,23 @@ HOURS = [{
 }]
 DESCRIPTION = (
     "Essetech is an IT support, managed IT, cybersecurity and secure AI business in Brooklyn Park, Adelaide, "
-    "South Australia. It works as a business's monthly IT manager. It is run hands-on by founder Jonathon "
-    "Battifuoco, publishes its prices and works with businesses across the Adelaide metro area and remotely "
-    "across Australia."
+    "South Australia, and an Adelaide ad agency. It works as a business's monthly IT manager, and it also "
+    "makes ads, runs Meta and Google ads, and works on Google and ChatGPT visibility. It is run hands-on by "
+    "founder Jonathon Battifuoco, publishes its prices and works with businesses across the Adelaide metro "
+    "area and remotely across Australia."
 )
 KNOWS = [
     "IT support", "Managed IT services", "Cybersecurity", "ACSC Essential Eight", "Microsoft 365",
     "Microsoft Copilot", "Claude", "AI automation", "AI use policy", "Cloud migration",
     "Fractional IT management", "Monthly IT manager", "AI consulting", "Web design",
+    "Ad agency", "Google Ads", "Meta ads", "AI video ads", "ChatGPT visibility",
 ]
 
 
 def org_slim():
     """The business as it appears on every page."""
     return {
-        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@type": ["LocalBusiness", "ProfessionalService", "AdvertisingAgency"],
         "@id": ORG_ID,
         "name": "Essetech",
         "legalName": "Essetech Pty Ltd",
@@ -118,7 +120,7 @@ def person():
         "url": BASE + "/about.html",
         "image": BASE + "/jonathon.webp",
         "worksFor": {"@id": ORG_ID},
-        "knowsAbout": ["IT support", "Managed IT services", "Cybersecurity", "Microsoft 365", "AI automation"],
+        "knowsAbout": ["IT support", "Managed IT services", "Cybersecurity", "Microsoft 365", "AI automation", "Ad agency", "Google Ads", "Meta ads"],
     }
 
 

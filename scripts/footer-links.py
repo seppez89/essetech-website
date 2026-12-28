@@ -47,6 +47,8 @@ LINKS = [
     ("/it-for-trades-adelaide.html", "IT for Trades"),
     ("/it-for-medical-clinics-adelaide.html", "IT for Medical Clinics"),
     ("/it-for-not-for-profits-adelaide.html", "IT for Not-for-Profits"),
+    ("/real-estate-website-adelaide", "Real Estate Websites"),
+    ("/cafe-website-adelaide", "Cafe and Hospitality Websites"),
     ("/kits/", "AI Kits and Templates"),
     ("/kits/free/", "Free Tools and Guides"),
 ]
