@@ -392,7 +392,7 @@
     <section class="py-10 bg-white" aria-labelledby="related-reading">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="related-reading" class="text-lg font-bold text-navy-900">Related reading</h2>
-            <ul class="mt-4 space-y-2 text-sm">
+            <ul class="mt-4 space-y-2 text-sm"><li><a href="/kits/fcp-ai-rough-cut-kit/" class="font-semibold text-fire-600 hover:underline">Do it yourself: the Final Cut Pro rough-cut kit</a></li><li><a href="/kits/claude-seo-aeo-skills-pack/" class="font-semibold text-fire-600 hover:underline">Do it yourself: Claude SEO and AEO skills</a></li><li><a href="/kits/free/claude-final-cut-pro/" class="font-semibold text-fire-600 hover:underline">Free guide: Claude with Final Cut Pro</a></li>
                 <li><a href="/show-up-in-chatgpt.html" class="font-semibold text-fire-600 hover:underline">How to get your business to show up in ChatGPT</a></li>
                 <li><a href="/first-scene" class="font-semibold text-fire-600 hover:underline">Get your first ad scene free</a></li>
             </ul>

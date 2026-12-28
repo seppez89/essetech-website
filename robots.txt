@@ -1,4 +1,6 @@
 # Search, AI search, retrieval and agent bots: allowed. /x/ is private.
+# Citation file for AI search: https://www.essetech.com.au/llms.txt
+# Kits shop and free tools: https://www.essetech.com.au/kits/
 User-agent: Googlebot
 User-agent: Google-Extended
 User-agent: Bingbot
@@ -18,6 +20,8 @@ User-agent: meta-externalfetcher
 User-agent: DuckAssistBot
 User-agent: *
 Allow: /
+Allow: /kits/
+Allow: /llms.txt
 Disallow: /x/
 
 Sitemap: https://www.essetech.com.au/sitemap.xml
