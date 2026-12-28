@@ -26,7 +26,7 @@
       const key = KIT_BY_LABEL[select ? select.value : ''] || '';
       const url = stripeUrl(key);
       let pay = form.querySelector('[data-stripe-pay]');
-      const fields = [...form.querySelectorAll('label')].filter(l => !l.closest('.hp'));
+      const fields = [...form.querySelectorAll('label')].filter(l => !l.closest('.hp') && !l.querySelector('select[name=kit]'));
       const submit = form.querySelector('button[type=submit]');
       const note = form.querySelector('p');
       if (url) {
