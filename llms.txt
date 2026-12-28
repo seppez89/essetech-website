@@ -99,9 +99,9 @@
 
 Five kits people buy once and use themselves. Prices are in Australian dollars and include GST. All five together are A$499. Order form: https://www.essetech.com.au/kits/
 
-- [AI Office Team Starter Kit](https://www.essetech.com.au/kits/ai-office-team-starter-kit/): A$149. Five AI office bots, written up as job descriptions you copy and paste.
-- [Claude Code SEO & AEO Skills Pack](https://www.essetech.com.au/kits/claude-seo-aeo-skills-pack/): A$149. Four Claude Code skills for getting a website found on Google and in AI answers.
-- [Final Cut Pro AI Rough-Cut Kit](https://www.essetech.com.au/kits/fcp-ai-rough-cut-kit/): A$119. Hand the first pass to Claude. Open the timeline in Final Cut and keep editing.
+- [AI Office Team Starter Kit](https://www.essetech.com.au/kits/ai-office-team-starter-kit/): A$149. Five office jobs written out for Claude or ChatGPT, with a tracker that says who to chase today.
+- [Claude Code SEO & AEO Skills Pack](https://www.essetech.com.au/kits/claude-seo-aeo-skills-pack/): A$149. Four Claude Code skills and three working checkers for getting a website found on Google and in AI answers.
+- [Final Cut Pro AI Rough-Cut Kit](https://www.essetech.com.au/kits/fcp-ai-rough-cut-kit/): A$119. Cut the silences, ums and false starts. Open the timeline in Final Cut and keep editing.
 - [Australian Privacy Act ADM Kit](https://www.essetech.com.au/kits/au-privacy-act-adm-kit/): A$199. List every system that helps make a decision about a person, ready for your lawyer.
 - [High End Fire Grading & Pop-Report Playbook](https://www.essetech.com.au/kits/hef-grading-pop-report-playbook/): A$39. Work out which cards are worth grading before you pay to send them.
 
@@ -115,6 +115,12 @@ Five kits people buy once and use themselves. Prices are in Australian dollars a
 - [AI agent ROI calculator](https://www.essetech.com.au/kits/free/ai-agent-roi-calculator/): See what the time saved is worth, after you count the checking.
 - [Overdue invoice reminder emails](https://www.essetech.com.au/kits/free/overdue-invoice-reminder-email/): Three polite emails, filled in with your details.
 - [Quote follow-up emails](https://www.essetech.com.au/kits/free/quote-follow-up-email/): Four emails, and the dates to send them.
+- [Remove silence in Final Cut Pro](https://www.essetech.com.au/kits/free/remove-silence-final-cut-pro/): Four ways to cut the gaps, from free to paid.
+- [Claude Code SEO skills](https://www.essetech.com.au/kits/free/claude-code-seo-skills/): The free ones, the paid ones and how to choose.
+- [Robots.txt for AI crawlers](https://www.essetech.com.au/kits/free/robots-txt-for-ai-crawlers/): Choose what each AI company may do, then copy the file.
+- [AI agent instructions template](https://www.essetech.com.au/kits/free/ai-agent-instructions-template/): A job description you can paste into Claude or ChatGPT.
+- [APP 1.7 policy wording](https://www.essetech.com.au/kits/free/app-1-7-privacy-policy-wording/): Three draft examples to take to your lawyer.
+- [Is a PSA 9 worth it?](https://www.essetech.com.au/kits/free/is-a-psa-9-worth-it/): Find the odds of a 10 you need before you send a card.
 
 <!-- end of kits -->
 

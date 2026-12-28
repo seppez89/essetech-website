@@ -693,7 +693,7 @@ PAGES["aeo"] = {
     "call": {"h": "Who does it name today?", "p": "Tell us what you do and where. We’ll ask the questions your customers would and show you who gets named."},
     "see_h": "More ways to be found",
     "see": ["ads", "social", "video", "cyber"],
-    "also": [["Free AEO audit checklist", "/kits/free/aeo-audit-checklist/"], ["Free llms.txt generator", "/kits/free/llms-txt-generator/"], ["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
+    "also": [["Free AEO audit checklist", "/kits/free/aeo-audit-checklist/"], ["Free llms.txt generator", "/kits/free/llms-txt-generator/"], ["Free robots.txt builder for AI crawlers", "/kits/free/robots-txt-for-ai-crawlers/"], ["Do it yourself: Claude SEO and AEO skills", "/kits/claude-seo-aeo-skills-pack/"], ["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
     "sources": [["Google: optimising for AI features in Search", GOOGLE_AI], ["OpenAI: crawlers and bots", OPENAI_BOTS], ["Perplexity: crawlers", "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"], ["OpenAI: ads in ChatGPT", "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"]],
     "checked": CHECKED + " AI tools change quickly, and their answers differ from one person to the next.",
 }

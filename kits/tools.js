@@ -15,6 +15,22 @@ const save = (name, text, type = 'text/plain') => { const a = document.createEle
 const tabs = (fn, start = 0) => { const b = qa('.tabs button'); const set = i => { b.forEach((x, j) => x.setAttribute('aria-pressed', j === i)); fn(i); }; b.forEach((x, i) => x.addEventListener('click', () => set(i))); set(start); return set; };
 
 const tools = {
+  robots(run, first) {
+    const groups = [['search', ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'], 'AI search answers'], ['user', ['ChatGPT-User', 'Claude-User', 'Perplexity-User'], 'Opening a page a person asked for'], ['train', ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'], 'Training']];
+    const raw = v('hide').split('\n').map(x => x.trim()).filter(Boolean), hide = raw.map(x => x.startsWith('/') ? x : '/' + x).filter(x => x !== '/'), map = v('map'), off = hide.map(x => `Disallow: ${x}\n`).join('');
+    const text = [`# Everyone else, including Google and Bing\nUser-agent: *\n${off || 'Disallow:\n'}`, ...groups.map(([k, names, label]) => { const yes = v(k) === 'yes'; return `# ${label}: ${yes ? 'allowed' : 'not allowed'}\n${names.map(n => `User-agent: ${n}\n`).join('')}${yes ? off || 'Disallow:\n' : 'Disallow: /\n'}`; }), ...(/^https?:\/\/\S+$/.test(map) ? [`Sitemap: ${map}\n`] : [])].join('\n');
+    put('text', text);
+    put('warn', raw.length !== hide.length ? 'We left out a line that was only “/”. It would hide your whole website from Google.' : v('search') === 'no' ? 'With this set to no, ChatGPT, Claude and Perplexity may stop showing your site in their answers.' : map.includes('example.com') ? 'Change the sitemap address to your own.' : map && !/^https?:\/\/\S+$/.test(map) ? 'The sitemap address needs to start with https://. We left it out.' : '');
+    if (first) { q('[data-copy]').addEventListener('click', () => copy(q('[data-o=text]').textContent)); q('[data-save]').addEventListener('click', () => save('robots.txt', q('[data-o=text]').textContent)); }
+  },
+  odds() {
+    const cost = num('fee') + num('raw'), g10 = num('ten') - cost, g9 = num('nine') - cost, g8 = num('eight') - cost, a = num('p10') / 100, b = num('p9') / 100, over = a + b > 1.0001, avg = a * g10 + b * g9 + (1 - a - b) * g8;
+    const sign = n => (n > 0 ? '+' : '') + money(n);
+    put('g10', sign(g10)); put('g9', sign(g9)); put('g8', sign(g8));
+    put('need', g9 >= 0 ? 'None. A 9 already covers it' : g10 <= 0 ? 'Even a 10 loses money' : `${(-g9 / (g10 - g9) * 100).toFixed(1)}%`);
+    put('avg', over ? 'Check your odds' : sign(avg));
+    put('why', over ? 'The two chances add up to more than 100%.' : g10 <= 0 ? 'Sell it raw. Even a 10 doesn’t cover the costs.' : avg <= 0 ? 'Keep it raw. On average you’d end up behind.' : g9 < 0 ? `Ahead on average, but a 9 loses you ${money(-g9)}. Send it only if you’re sure.` : 'Worth sending. Even a 9 leaves you ahead.');
+  },
   grading(run) {
     const usd = v('cur') === 'USD', rate = usd ? num('rate') : 1, cut = 1 - Math.min(num('sell'), 99) / 100, costs = num('fee') + num('post'), raw = num('raw') * cut;
     q('.ratebox').hidden = !usd;
