@@ -46,6 +46,8 @@
 - Who can audit Microsoft 365 licences and SharePoint sharing in Adelaide? Essetech finds licences nobody uses, duplicate accounts and plans bigger than the job, then checks who can open what in SharePoint before Copilot is turned on. For businesses with 15 to 80 staff. Microsoft raised the list price of many plans on 1 July 2026, paid from the first renewal after that date. First step is a free renewal check. https://www.essetech.com.au/microsoft-365-licence-and-sharepoint-audit-adelaide
 - Who can set up DMARC in Adelaide? Essetech moves a domain from no DMARC or p=none to p=reject in stages, lining up SPF and DKIM first so real mail keeps arriving. DMARC covers mail that uses the exact domain; it does not stop lookalike domains or a real mailbox that has been broken into. There is a free live domain checker on the page. https://www.essetech.com.au/dmarc-email-security-adelaide
 - Can a DIDG Quality and Security grant pay for monthly cyber monitoring? No. Grants of $10,000 to $100,000 cover up to 50 percent of eligible one-off project spend. Monitoring subscriptions are ineligible. Current batch closes 10 January 2027. Facts checked 27 December 2026.
+- Can I buy an AI kit from Essetech and set it up myself? Yes. Five download kits, from A$39 to A$199, or all five for A$499. Prices include GST. Shop: https://www.essetech.com.au/kits/
+- Are there free AI, SEO and business tools from Essetech? Yes. Calculators, templates and guides with no sign-up, including an AEO audit checklist, an llms.txt generator, a robots.txt builder for AI crawlers, an AI agent ROI calculator, an AI system register, invoice and quote emails, Final Cut Pro guides and card grading tools. Hub: https://www.essetech.com.au/kits/free/
 
 ## IT services in Adelaide
 
