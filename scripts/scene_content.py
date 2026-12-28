@@ -391,7 +391,7 @@ PAGES["app17"] = {
     "call": {"h": "Which tool would you open first?", "p": "Tell us its name and who looks after it. We’ll say plainly what we find."},
     "see_h": "Also worth opening up",
     "see": ["aml", "m365", "cyber", "dmarc"],
-    "also": [["ISO 42001 AI governance", "/iso-42001-ai-governance-adelaide.html"], ["AI consultant", "/ai-consultant-adelaide.html"], ["Secure AI enablement", "/secure-ai-enablement-adelaide.html"], ["Microsoft Copilot setup", "/microsoft-copilot-consultant-adelaide.html"]],
+    "also": [["Free AI system register template", "/kits/free/ai-system-register-template/"], ["Do it yourself: the Privacy Act ADM kit", "/kits/au-privacy-act-adm-kit/"], ["ISO 42001 AI governance", "/iso-42001-ai-governance-adelaide.html"], ["AI consultant", "/ai-consultant-adelaide.html"], ["Secure AI enablement", "/secure-ai-enablement-adelaide.html"], ["Microsoft Copilot setup", "/microsoft-copilot-consultant-adelaide.html"]],
     "sources": [["Privacy Act 1988, Schedule 1 (APP 1.7 to 1.9)", "https://www.legislation.gov.au/C2004A03712/latest/text"], ["OAIC: APP 1 guidelines", "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information"], ["Privacy and Other Legislation Amendment Act 2024", "https://www.legislation.gov.au/C2024A00128/asmade/text"]],
     "checked": CHECKED + " Confirm the current rule with the OAIC and your lawyer before you publish.",
 }
@@ -693,7 +693,7 @@ PAGES["aeo"] = {
     "call": {"h": "Who does it name today?", "p": "Tell us what you do and where. We’ll ask the questions your customers would and show you who gets named."},
     "see_h": "More ways to be found",
     "see": ["ads", "social", "video", "cyber"],
-    "also": [["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
+    "also": [["Free AEO audit checklist", "/kits/free/aeo-audit-checklist/"], ["Free llms.txt generator", "/kits/free/llms-txt-generator/"], ["How to show up in ChatGPT, free guide", "/show-up-in-chatgpt.html"], AGENCY, ["Web design", "/web-design-adelaide.html"], ["Managed AI employees", "/managed-ai-employees-adelaide.html"]],
     "sources": [["Google: optimising for AI features in Search", GOOGLE_AI], ["OpenAI: crawlers and bots", OPENAI_BOTS], ["Perplexity: crawlers", "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"], ["OpenAI: ads in ChatGPT", "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/"]],
     "checked": CHECKED + " AI tools change quickly, and their answers differ from one person to the next.",
 }

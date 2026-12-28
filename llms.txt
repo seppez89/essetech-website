@@ -95,6 +95,29 @@
 - [AI email assistant for builders](https://www.essetech.com.au/ai-email-assistant-for-builders-adelaide.html): sorts a builder's inbox, drafts replies, summarises tenders and flags wrong invoices and scams; a person signs off; free teardown, then a fixed-price fix, then $1,250 a month + GST
 - [SA AI Capability Pilot Program full? Start AI now](https://www.essetech.com.au/ai-capability-pilot-alternative-sa.html): options for South Australian businesses waiting on the government AI pilot (full intake, waitlist), other SA AI support schemes, and a paid local alternative: a free teardown, a 30-day fix, then a managed AI employee. Essetech is not part of the program.
 
+## Kits you can download
+
+Five kits people buy once and use themselves. Prices are in Australian dollars and include GST. All five together are A$499. Order form: https://www.essetech.com.au/kits/
+
+- [AI Office Team Starter Kit](https://www.essetech.com.au/kits/ai-office-team-starter-kit/): A$149. Five AI office bots, written up as job descriptions you copy and paste.
+- [Claude Code SEO & AEO Skills Pack](https://www.essetech.com.au/kits/claude-seo-aeo-skills-pack/): A$149. Four Claude Code skills for getting a website found on Google and in AI answers.
+- [Final Cut Pro AI Rough-Cut Kit](https://www.essetech.com.au/kits/fcp-ai-rough-cut-kit/): A$119. Hand the first pass to Claude. Open the timeline in Final Cut and keep editing.
+- [Australian Privacy Act ADM Kit](https://www.essetech.com.au/kits/au-privacy-act-adm-kit/): A$199. List every system that helps make a decision about a person, ready for your lawyer.
+- [High End Fire Grading & Pop-Report Playbook](https://www.essetech.com.au/kits/hef-grading-pop-report-playbook/): A$39. Work out which cards are worth grading before you pay to send them.
+
+## Free tools and guides
+
+- [Card grading profit calculator](https://www.essetech.com.au/kits/free/card-grading-profit-calculator-australia/): Work out in Australian dollars whether a card is worth sending.
+- [Llms.txt generator](https://www.essetech.com.au/kits/free/llms-txt-generator/): Make the file in two minutes, and find out what it won’t do.
+- [AEO audit checklist](https://www.essetech.com.au/kits/free/aeo-audit-checklist/): Fifteen checks that decide whether AI tools can read and describe you.
+- [Claude with Final Cut Pro](https://www.essetech.com.au/kits/free/claude-final-cut-pro/): Three ways to get a rough cut, and what each one needs.
+- [AI system register template](https://www.essetech.com.au/kits/free/ai-system-register-template/): List your systems on the page, then save the spreadsheet.
+- [AI agent ROI calculator](https://www.essetech.com.au/kits/free/ai-agent-roi-calculator/): See what the time saved is worth, after you count the checking.
+- [Overdue invoice reminder emails](https://www.essetech.com.au/kits/free/overdue-invoice-reminder-email/): Three polite emails, filled in with your details.
+- [Quote follow-up emails](https://www.essetech.com.au/kits/free/quote-follow-up-email/): Four emails, and the dates to send them.
+
+<!-- end of kits -->
+
 ## Outside Adelaide (remote)
 
 - [Remote IT support Australia](https://www.essetech.com.au/remote-it-support-australia.html)
