@@ -51,6 +51,7 @@ LINKS = [
     ("/cafe-website-adelaide", "Cafe and Hospitality Websites"),
     ("/kits/", "AI Kits and Templates"),
     ("/kits/free/", "Free Tools and Guides"),
+    ("https://tradeautomations.com.au/", "Free Playbooks for Tradies"),
 ]
 
 START = "<!-- SPECIALIST LINKS START (scripts/footer-links.py) -->"
