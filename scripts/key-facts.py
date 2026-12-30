@@ -217,6 +217,20 @@ FACTS = {
             ("Where", "Onsite across metro Adelaide", "Remote support for businesses anywhere in Australia."),
         ],
     },
+    "ai-automation-adelaide.html": {
+        "title": "AI automation in Adelaide: key facts",
+        "intro": "Essetech sets up and runs AI automation for Adelaide businesses. It is an IT and cybersecurity firm in Brooklyn Park, SA, run by its founder, Jonathon Battifuoco.",
+        "facts": [
+            ("First step", "A free teardown", "A short video of the biggest bottleneck and the first part of the fix."),
+            ("First automation", "One fixed price", "Agreed before we start. Half up front, half when it's live."),
+            ("How long", "30 days", "For the first fix, from start to live."),
+            ("Managed AI employees", "$1,250 a month + GST", "Then $750 a month for each extra one. Month to month."),
+            ("Common first jobs", "Quotes, inbox, reports", "Quote follow up, the shared inbox, tenders and the Monday report."),
+            ("Tools", "Copilot, Claude and Gemini", "Chosen to fit the systems you already pay for."),
+            ("Who owns it", "You do", "Accounts are in your business's name from day one."),
+            ("Where", "Adelaide, in person", "Remote work for businesses anywhere in Australia."),
+        ],
+    },
     "it-consulting-adelaide.html": {
         "title": "IT consulting in Adelaide: key facts",
         "intro": "Essetech provides IT consulting Adelaide businesses use for reviews, planning and vendor advice. It is run by its founder, Jonathon Battifuoco, from Brooklyn Park, SA.",

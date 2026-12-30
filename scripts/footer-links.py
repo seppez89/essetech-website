@@ -29,6 +29,7 @@ LINKS = [
     ("/meta-google-ads-adelaide", "Meta and Google Ads"),
     ("/aeo-chatgpt-visibility-adelaide", "ChatGPT Visibility Adelaide"),
     ("/show-up-in-chatgpt.html", "Show Up in ChatGPT"),
+    ("/ai-automation-adelaide.html", "AI Automation Adelaide"),
     ("/ai-consultant-adelaide.html", "AI Consultant"),
     ("/microsoft-copilot-consultant-adelaide.html", "Microsoft Copilot Setup"),
     ("/microsoft-365-support-adelaide.html", "Microsoft 365 Support"),

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Adelaide | Examples and Prices | Essetech</title>
+    <meta name="description" content="AI automation for Adelaide businesses: quote follow up, shared inboxes, tenders and weekly reports. Set up and run by a local IT firm. Prices published.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Essetech">
+    <meta name="geo.region" content="AU-SA">
+    <meta name="geo.placename" content="Adelaide">
+    <link rel="canonical" href="https://www.essetech.com.au/ai-automation-adelaide.html">
+    <meta property="og:title" content="AI Automation Adelaide | Examples and Prices | Essetech">
+    <meta property="og:description" content="AI automation for Adelaide businesses: quote follow up, shared inboxes, tenders and weekly reports. Set up and run by a local IT firm. Prices published.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.essetech.com.au/ai-automation-adelaide.html">
+    <meta property="og:image" content="https://www.essetech.com.au/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:site_name" content="Essetech">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Automation Adelaide | Examples and Prices | Essetech">
+    <meta name="twitter:description" content="AI automation for Adelaide businesses: quote follow up, shared inboxes, tenders and weekly reports. Set up and run by a local IT firm. Prices published.">
+    <meta name="twitter:image" content="https://www.essetech.com.au/og-image.png">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"@id":"https://www.essetech.com.au/#business","name":"Essetech"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI Automation Adelaide","url":"https://www.essetech.com.au/ai-automation-adelaide.html","provider":{"@type":"LocalBusiness","@id":"https://www.essetech.com.au/#business","name":"Essetech","url":"https://www.essetech.com.au/"},"areaServed":[{"@type":"City","name":"Adelaide"},{"@type":"Country","name":"Australia"}],"description":"AI automation for Adelaide businesses: quote follow up, shared inbox sorting, tender reading, weekly reporting and staff questions, set up and run by an IT and cybersecurity firm in Brooklyn Park.","serviceType":["AI automation","Business process automation","Managed AI employees"],"offers":{"@type":"Offer","priceCurrency":"AUD","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"AUD","minPrice":1250,"valueAddedTaxIncluded":false,"description":"Managed AI employees are $1,250 a month + GST, then $750 a month for each extra one. The first fix is a fixed price agreed before work starts. The first teardown is free.","unitText":"per month"}}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AI automation?","acceptedAnswer":{"@type":"Answer","text":"AI automation is software that does the first pass of a repeated job, including the parts that need reading or writing. Examples are sorting a shared inbox, drafting quote follow ups and pulling the key dates out of a tender. A person checks the result."}},{"@type":"Question","name":"How much does AI automation cost in Adelaide?","acceptedAnswer":{"@type":"Answer","text":"At Essetech the first teardown is free and the first fix is one fixed price, agreed before work starts. Managed AI employees are $1,250 a month + GST, then $750 a month for each extra one. A Microsoft Copilot or Claude rollout starts from $2,500 + GST."}},{"@type":"Question","name":"How long does it take to set up?","acceptedAnswer":{"@type":"Answer","text":"The free teardown shows you the first part of the fix. The fix itself runs over 30 days. A Copilot or Claude rollout typically runs 4 to 6 weeks."}},{"@type":"Question","name":"Which job should we automate first?","acceptedAnswer":{"@type":"Answer","text":"Pick one that happens most days, has a clear right answer and costs you money when it is late. Quote follow up, the shared inbox and the weekly report are common places to start."}},{"@type":"Question","name":"Will it work with the software we already use?","acceptedAnswer":{"@type":"Answer","text":"We start with the systems you already pay for, including Microsoft 365. Whether another system can connect depends on its API, export options, permissions and licence. We confirm that during scoping, before we promise it."}},{"@type":"Question","name":"Is our business data safe?","acceptedAnswer":{"@type":"Answer","text":"Every AI employee gets its own account, only the access its job needs, a spending limit and an off switch. We also review the AI provider's plan, access and retention settings before connecting company information."}},{"@type":"Question","name":"Who owns the automation if we stop working with you?","acceptedAnswer":{"@type":"Answer","text":"You do. The accounts are in your business's name from day one and you keep everything we build."}},{"@type":"Question","name":"Do you only work in Adelaide?","acceptedAnswer":{"@type":"Answer","text":"No. We work in person across the Adelaide metro area from our base in Brooklyn Park, and remotely with businesses anywhere in Australia."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.essetech.com.au/"},{"@type":"ListItem","position":2,"name":"AI Automation Adelaide","item":"https://www.essetech.com.au/ai-automation-adelaide.html"}]}</script>
+
+    <link rel="stylesheet" href="/tailwind.css?v=2">
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        *{font-family:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif}
+        h1,h2{font-family:'Space Grotesk','Space Grotesk Fallback','Inter','Inter Fallback',system-ui,sans-serif;letter-spacing:-.02em;font-synthesis-weight:none}
+        h1,h2,h3{text-wrap:balance}
+        .gradient-text{background:linear-gradient(135deg,#f4633f 0%,#E84425 50%,#f89075 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .btn-shimmer{position:relative;overflow:hidden;transition:all .3s ease;box-shadow:0 4px 20px rgba(232,68,37,0.3)}
+        .btn-shimmer::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left .5s ease}
+        .btn-shimmer:hover::before{left:100%}
+        .btn-shimmer:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(232,68,37,0.45)}
+        .header-scrolled{background:rgba(17,26,51,0.95)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 4px 30px rgba(0,0,0,0.2)}
+        .faq-item{transition:all .3s ease;border:1px solid rgba(184,196,225,0.3)}
+        .faq-item:hover{border-color:rgba(78,106,175,0.4);box-shadow:0 4px 20px rgba(78,106,175,0.08)}
+        .faq-item.active{border-color:rgba(232,68,37,0.3);box-shadow:0 4px 30px rgba(232,68,37,0.08)}
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),padding .3s ease}
+        .faq-answer.open{max-height:500px;padding-top:12px;padding-bottom:4px}
+        .faq-icon{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+        .faq-icon.rotated{transform:rotate(135deg)}
+        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+        .mobile-menu.open{transform:translateX(0)}
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.22,1,.36,1)}
+        .visible{opacity:1!important;transform:none!important}
+        .service-card{transition:all .4s ease}
+        .table-wrap{overflow-x:auto}
+        .compare-table td,.compare-table th{vertical-align:top}
+        .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(78,106,175,0.12)}
+        /* ===== animated-bg shared ===== */
+    .hero-mesh{position:relative;overflow:hidden}
+    .hero-mesh::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 180deg at 50% 50%,#111a33 0deg,#1e2b50 50deg,#2e4070 110deg,#E84425 175deg,#3e5590 235deg,#4E6AAF 295deg,#111a33 360deg);animation:meshRotate 16s linear infinite;opacity:0.5;will-change:transform}
+    @keyframes meshRotate{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.18)}100%{transform:rotate(360deg) scale(1)}}
+    .orb{position:absolute;border-radius:50%;filter:blur(70px);animation:orbFloat 7s ease-in-out infinite;pointer-events:none;will-change:transform,opacity}
+    .orb-1{width:460px;height:460px;background:rgba(232,68,37,0.34);top:8%;right:-6%;animation-delay:0s}
+    .orb-2{width:360px;height:360px;background:rgba(78,106,175,0.38);bottom:8%;left:-6%;animation-delay:-3s}
+    .orb-3{width:300px;height:300px;background:rgba(244,99,63,0.26);top:48%;left:38%;animation-delay:-5s}
+    .orb-4{width:280px;height:280px;background:rgba(78,106,175,0.3);top:22%;right:28%;animation-delay:-6.5s}
+    .orb-5{width:240px;height:240px;background:rgba(232,68,37,0.24);bottom:16%;right:10%;animation-delay:-2s}
+    @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);opacity:.82}50%{transform:translate(24px,-62px) scale(1.16);opacity:1}}
+    .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .particle{position:absolute;width:3px;height:3px;background:rgba(255,255,255,0.5);border-radius:50%;animation:particleRise linear infinite;box-shadow:0 0 6px rgba(255,255,255,0.45)}
+    @keyframes particleRise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20vh) scale(1);opacity:0}}
+    .hero-mesh>.relative{z-index:1}
+</style>
+    <script defer src="/site.js"></script>
+</head>
+<body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-navy-900 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="https://www.essetech.com.au/" class="flex items-center gap-3 group">
+                    <img src="essetech-logo-160.webp" width="160" height="160" alt="Essetech IT Consulting Adelaide" class="h-12 w-auto transition-transform duration-300 group-hover:scale-105 brightness-0 invert">
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="https://www.essetech.com.au/" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Home</a>
+                    <a href="https://www.essetech.com.au/#services" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Services</a>
+                    <a href="https://www.essetech.com.au/#who-we-help" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Who We Help</a>
+                    <a href="https://www.essetech.com.au/#faq" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">FAQ</a>
+                    <a href="/contact.html?service=ai#contactForm" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Contact</a>
+                    <a href="/pricing-adelaide.html" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Pricing</a>
+                    <a href="/kits/" class="text-sm font-medium text-white/70 hover:text-white transition-all duration-300">Kits</a>
+                    <a href="/contact.html?service=ai#contactForm" class="btn-shimmer inline-flex items-center gap-2 bg-fire-500 text-white px-6 py-2.5 rounded-full text-sm font-semibold">
+                        Book Free IT Audit
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </nav>
+                <button id="menuToggle" class="md:hidden text-white p-2" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-navy-900/95 backdrop-blur-xl shadow-2xl z-50 p-8 pt-24 md:hidden">
+            <button id="menuClose" aria-label="Close menu" class="absolute top-6 right-6 text-white/80 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            <nav class="flex flex-col gap-6">
+                <a href="https://www.essetech.com.au/" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Home</a>
+                <a href="https://www.essetech.com.au/#services" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Services</a>
+                <a href="/contact.html?service=ai#contactForm" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Contact</a>
+                <a href="/pricing-adelaide.html" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Pricing</a>
+                <a href="/kits/" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Kits</a>
+                <a href="/contact.html?service=ai#contactForm" class="mobile-link btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-6 py-3 rounded-full text-base font-semibold mt-4">Book Free IT Audit</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <!-- HERO -->
+    <section class="hero-mesh bg-navy-900 pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 opacity-40"></div>
+        <div class="absolute top-1/3 left-0 w-96 h-96 bg-navy-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-fire-500/10 rounded-full blur-3xl"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+        <div class="particles" id="particles"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 mb-8">
+                    <span class="w-2 h-2 bg-fire-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-white/80 font-medium">Based in Brooklyn Park, Adelaide</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[1.05] tracking-tight">AI automation <span class="gradient-text">in Adelaide</span></h1>
+                <p class="mt-7 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">AI automation takes a repeated office job, such as chasing old quotes, sorting the shared inbox or writing the Monday report, and does the first pass every day. Your team checks the result. Essetech sets it up for Adelaide businesses and keeps it running.</p>
+                <p class="mt-6 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">It starts with a free teardown: a short video of the biggest bottleneck we can see and the first part of the fix. The first job is one fixed price, agreed before we start. AI employees are then $1,250 a month + GST, month to month.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="/contact.html?service=ai#contactForm" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">Request a Free Teardown <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+                    <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/5 transition-all duration-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> 0404 311 791</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-to-automate" class="py-20 md:py-28 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">What gets automated <span class="text-fire-500">first</span></h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">Five jobs we set up, what starts each one and what stays with your people.</p>
+            </div>
+            <div class="table-wrap bg-white rounded-2xl shadow-sm border border-gray-100 reveal">
+                <table class="compare-table w-full">
+                    <thead><tr class="bg-navy-50"><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">Job</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">What starts it</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">What the AI does</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">What your team does</th></tr></thead>
+                    <tbody>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Quote follow up</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">A quote nobody has answered</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Drafts the next message and follows up on a schedule</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Takes the warm replies and wins the job</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Shared inbox</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">A new email</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Sorts it, drafts a reply in your tone and flags what needs a person</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Approves what goes to customers</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Tenders and long specs</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">A new tender pack</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Pulls out the scope, dates, risks and questions to ask</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Checks it against the documents and sets the price</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Monday report</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">The start of the week</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Pulls your numbers into one page: work won, work owed and jobs at risk</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Reads it and decides who to call</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Staff questions</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Someone asks how a job is done</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Answers from your own prices, policies and past jobs, with sources</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Keeps the source documents up to date</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-8 text-center text-gray-600 leading-relaxed reveal">We run these as <a href="/managed-ai-employees-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">managed AI employees</a>. Builders can read more about <a href="/ai-for-construction-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI consulting for construction</a>.</p>
+        </div>
+    </section>
+
+    <section id="ai-or-automation" class="py-20 md:py-28 bg-navy-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">Do you need AI, or just <span class="text-fire-500">automation?</span></h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">Sometimes the answer is not AI. If software you already pay for can do the job, we'll tell you.</p>
+            </div>
+            <div class="table-wrap bg-white rounded-2xl shadow-sm border border-gray-100 reveal">
+                <table class="compare-table w-full">
+                    <thead><tr class="bg-navy-50"><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">The job</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">What to use</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">Why</th></tr></thead>
+                    <tbody>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">The same steps every time, such as a reminder when an invoice is overdue</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Plain automation</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Your accounting or job software may already do it. It is cheaper and does exactly the same thing each time.</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Reading something messy, such as emails, PDFs or tender documents</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">AI, with a person checking</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Fixed rules can't read a letter. AI can, but it can also be wrong, so someone signs off.</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">A decision that carries risk, such as pricing, contracts, safety or hiring</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">A person</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">AI can gather the information. The decision stays with your people.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-20 md:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">How your first automation <span class="text-fire-500">gets built</span></h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">You see part of the fix before you pay for anything.</p>
+            </div>
+            <ol class="space-y-4 reveal">
+                <li class="flex items-start gap-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-full bg-fire-500 text-white font-bold flex items-center justify-center">1</span>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-lg">Free teardown</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">We look at your business from the outside and send a short video of the biggest bottleneck, with the first part of the fix already built. No meeting needed.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-full bg-fire-500 text-white font-bold flex items-center justify-center">2</span>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-lg">The 30 day fix</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">One bottleneck, one fixed price agreed before we start. Half up front, half when it's live and working.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-full bg-fire-500 text-white font-bold flex items-center justify-center">3</span>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-lg">Make it safe</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">Business accounts, access rules and a written AI use policy, so client and company data stays where it should. See <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">secure AI enablement</a>.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                    <span class="flex-shrink-0 w-10 h-10 rounded-full bg-fire-500 text-white font-bold flex items-center justify-center">4</span>
+                    <div>
+                        <h3 class="font-bold text-navy-900 text-lg">Run it every month</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">We check the work, keep it secure and report what it did. Month to month, with no lock in.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="prices" class="py-20 md:py-28 bg-navy-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">AI automation prices <span class="text-fire-500">in Adelaide</span></h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">All prices are in Australian dollars and exclude GST.</p>
+            </div>
+            <div class="table-wrap bg-white rounded-2xl shadow-sm border border-gray-100 reveal">
+                <table class="compare-table w-full">
+                    <thead><tr class="bg-navy-50"><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">Service</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">Price</th><th scope="col" class="px-5 py-4 text-left text-sm font-bold text-navy-900">Good for</th></tr></thead>
+                    <tbody>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Free teardown</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Free</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Seeing the problem and part of the fix first</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">The 30 day fix</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">One fixed price, agreed before we start</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Your first automation</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Managed AI employees</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">$1,250 a month + GST, then $750 a month for each extra one</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Jobs that need doing every day</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Fractional AI operator</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">From $2,200 a month + GST for 2 days</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Businesses with several AI jobs to run</td></tr>
+                        <tr class="border-t border-gray-100"><th scope="row" class="px-5 py-4 text-left text-sm font-semibold text-navy-900">Microsoft Copilot or Claude rollout</th><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">From $2,500 + GST</td><td class="px-5 py-4 text-sm text-gray-600 leading-relaxed">Giving the whole office AI, safely</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-8 text-center text-gray-600 leading-relaxed reveal">These match our <a href="/pricing-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">full price list</a>. To work out whether it pays, try the free <a href="/kits/free/ai-agent-roi-calculator/" class="font-semibold text-fire-500 hover:text-fire-600">AI agent ROI calculator</a>.</p>
+        </div>
+    </section>
+
+    <section id="security" class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy-900 leading-tight">Run by an IT firm, <span class="text-fire-500">not a prompt coach</span></h2>
+                    <p class="mt-6 text-gray-600 leading-relaxed text-lg">An automation that reads your email and opens your files is a security question first. Essetech is an IT and cybersecurity business, so we set it up the way we'd set up a new staff member, with tighter limits.</p>
+                    <p class="mt-4 text-gray-600 leading-relaxed">Jonathon Battifuoco, the founder, runs the AI work himself. If you want advice before you choose anything, start with our <a href="/ai-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI consultant in Adelaide</a> page.</p>
+                </div>
+                <div class="reveal">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-navy-900 text-lg">Every AI employee gets:</h3>
+                        <ul class="mt-5 space-y-4">
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">Its own account, never a shared login</span></li>
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">Only the access its job needs, reviewed each month</span></li>
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">A spending limit, so there are no surprise bills</span></li>
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">A record of what it did, which you can read</span></li>
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">A person's sign off on anything sent to customers, until you decide otherwise</span></li>
+                            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-fire-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-700 leading-relaxed">An off switch you can use yourself</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 md:py-28 bg-navy-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900">AI automation Adelaide: <span class="text-fire-500">FAQs</span></h2>
+                <p class="mt-4 text-gray-600">What Adelaide businesses should know before they automate a job.</p>
+            </div>
+            <div class="space-y-4 reveal">
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">What is AI automation?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        AI automation is software that does the first pass of a repeated job, including the parts that need reading or writing. Examples are sorting a shared inbox, drafting quote follow ups and pulling the key dates out of a tender. A person checks the result.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">How much does AI automation cost in Adelaide?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        At Essetech the first teardown is free and the first fix is one fixed price, agreed before work starts. Managed AI employees are $1,250 a month + GST, then $750 a month for each extra one. A Microsoft Copilot or Claude rollout starts from $2,500 + GST.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">How long does it take to set up?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        The free teardown shows you the first part of the fix. The fix itself runs over 30 days. A Copilot or Claude rollout typically runs 4 to 6 weeks.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">Which job should we automate first?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        Pick one that happens most days, has a clear right answer and costs you money when it is late. Quote follow up, the shared inbox and the weekly report are common places to start.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">Will it work with the software we already use?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        We start with the systems you already pay for, including Microsoft 365. Whether another system can connect depends on its API, export options, permissions and licence. We confirm that during scoping, before we promise it.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">Is our business data safe?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        Every AI employee gets its own account, only the access its job needs, a spending limit and an off switch. We also review the AI provider's plan, access and retention settings before connecting company information.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">Who owns the automation if we stop working with you?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        You do. The accounts are in your business's name from day one and you keep everything we build.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl p-6">
+                    <button class="faq-toggle flex items-center justify-between w-full text-left">
+                        <span class="font-semibold text-navy-900 pr-4">Do you only work in Adelaide?</span>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 bg-navy-50 rounded-full flex items-center justify-center text-navy-500 font-bold text-xl leading-none">+</span>
+                    </button>
+                    <div class="faq-answer text-gray-600 text-sm leading-relaxed">
+                        No. We work in person across the Adelaide metro area from our base in Brooklyn Park, and remotely with businesses anywhere in Australia.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="py-20 md:py-28 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-fire-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-navy-500/10 rounded-full blur-3xl"></div>
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white">See the fix before you pay for it</h2>
+            <p class="mt-6 text-lg text-white/70 leading-relaxed">Tell us your business and website. We'll send a short video showing the biggest bottleneck we can see and the first part of the fix.</p>
+            <p class="mt-4 text-white/70 leading-relaxed">Call <a href="tel:0404311791" class="font-semibold text-white hover:text-fire-400">0404 311 791</a> or email <a href="mailto:support@essetech.com.au" class="font-semibold text-white hover:text-fire-400">support@essetech.com.au</a>.</p>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/contact.html?service=ai#contactForm" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-8 py-4 rounded-full text-base font-bold">Request a Free Teardown <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+                <a href="tel:0404311791" class="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-white/5 transition-all duration-300">Call 0404 311 791</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-navy-900 text-center mb-10">Related services</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="/managed-ai-employees-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">Managed AI Employees</div>
+                    <div class="text-xs text-gray-500 mt-1">AI employees, run by your IT team</div>
+                </a>
+                <a href="/ai-consultant-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">AI Consultant</div>
+                    <div class="text-xs text-gray-500 mt-1">Find, build and run the right AI</div>
+                </a>
+                <a href="/fractional-ai-operator-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">Fractional AI Operator</div>
+                    <div class="text-xs text-gray-500 mt-1">A part-time AI lead in your business</div>
+                </a>
+                <a href="/microsoft-copilot-consultant-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">Microsoft Copilot Setup</div>
+                    <div class="text-xs text-gray-500 mt-1">Licences, permissions and training</div>
+                </a>
+                <a href="/it-consulting-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">IT Consulting</div>
+                    <div class="text-xs text-gray-500 mt-1">Reviews, planning and advice</div>
+                </a>
+                <a href="/pricing-adelaide.html" class="bg-white rounded-xl p-5 text-center border border-gray-100 hover:border-navy-200 hover:shadow-md transition-all duration-300">
+                    <div class="font-semibold text-navy-900 text-sm">Pricing</div>
+                    <div class="text-xs text-gray-500 mt-1">Every price, published</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-white" aria-labelledby="related-reading">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="related-reading" class="text-lg font-bold text-navy-900">Related reading</h2>
+            <ul class="mt-4 space-y-2 text-sm">
+                <li><a href="/ai-consultant-adelaide.html" class="font-semibold text-fire-600 hover:underline">AI consultant in Adelaide</a></li>
+                <li><a href="/ai-automation-consultant-australia.html" class="font-semibold text-fire-600 hover:underline">AI automation outside Adelaide</a></li>
+                <li><a href="/ai-email-assistant-for-builders-adelaide.html" class="font-semibold text-fire-600 hover:underline">AI email assistant for builders</a></li>
+                <li><a href="/it-for-trades-adelaide.html" class="font-semibold text-fire-600 hover:underline">IT and AI help for trades</a></li>
+                <li><a href="/blog/ai-for-accounting-firms.html" class="font-semibold text-fire-600 hover:underline">AI for accounting firms</a></li>
+            </ul>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-900 py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4"><img src="essetech-logo-160.webp" width="160" height="160" alt="Essetech IT Consulting Adelaide" class="h-10 w-auto brightness-0 invert"></div>
+                    <p class="text-white/60 text-sm leading-relaxed max-w-sm">Adelaide-based IT support and managed services. We make technology seamless, secure, and invisible &mdash; so you can focus on what matters most.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/adelaide-managed-it-services.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Managed IT Services</a></li>
+                        <li><a href="/fractional-it-manager-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Fractional IT Manager</a></li>
+                        <li><a href="/adelaide-it-support.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">IT Support</a></li>
+                        <li><a href="/cybersecurity-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Cybersecurity</a></li>
+                        <li><a href="/cloud-solutions-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Cloud Solutions</a></li>
+                        <li><a href="/secure-ai-enablement-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Secure AI Enablement</a></li>
+                        <li><a href="/web-design-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Web Design</a></li><li><a href="/remote-it-support-australia.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Remote IT Support (Australia)</a></li><li><a href="/fractional-it-manager-australia.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Fractional IT Manager (Australia)</a></li><li><a href="/ai-automation-consultant-australia.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Automation Consultant (Australia)</a></li><li><a href="/secure-ai-copilot-rollout-australia.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Secure AI Rollout (Australia)</a></li><li><a href="/how-remote-delivery-works.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Remote IT &amp; AI Across Australia</a></li>
+                        <li><a href="/pricing-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Pricing</a></li><li><a href="/case-studies/deidentified-network-remediation/" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Case Study</a></li>
+                    </ul>
+                </div>
+                <!-- SPECIALIST LINKS START (scripts/footer-links.py) --><div><h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Specialist help</h3><ul class="space-y-3"><li><a href="/ai-for-construction-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI for Construction</a></li><li><a href="/ai-email-assistant-for-builders-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Email Assistant for Builders</a></li><li><a href="/managed-ai-employees-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Managed AI Employees</a></li><li><a href="/fractional-ai-operator-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Fractional AI Operator</a></li><li><a href="/custom-ai-models-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Custom AI Models</a></li><li><a href="/ad-agency-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Ad Agency Adelaide</a></li><li><a href="/ai-video-ads-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Video Ads Adelaide</a></li><li><a href="/social-media-ads-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Social Media Ads Adelaide</a></li><li><a href="/meta-google-ads-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Meta and Google Ads</a></li><li><a href="/aeo-chatgpt-visibility-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">ChatGPT Visibility Adelaide</a></li><li><a href="/show-up-in-chatgpt.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Show Up in ChatGPT</a></li><li><a href="/ai-automation-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Automation Adelaide</a></li><li><a href="/ai-consultant-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Consultant</a></li><li><a href="/microsoft-copilot-consultant-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Microsoft Copilot Setup</a></li><li><a href="/microsoft-365-support-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Microsoft 365 Support</a></li><li><a href="/essential-eight-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Essential Eight</a></li><li><a href="/disp-cyber-support-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">DISP Cyber Support</a></li><li><a href="/asd-essentials-microsoft-365-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">ASD Essentials</a></li><li><a href="/iso-42001-ai-governance-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">ISO 42001 AI Governance</a></li><li><a href="/automated-decision-transparency-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Automated Decision Transparency</a></li><li><a href="/cyber-insurance-readiness-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Cyber Insurance Readiness</a></li><li><a href="/aml-tranche-2-it-setup-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AML Tranche 2 IT Setup</a></li><li><a href="/microsoft-365-licence-and-sharepoint-audit-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">M365 Licence and SharePoint Audit</a></li><li><a href="/dmarc-email-security-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">DMARC Email Security</a></li><li><a href="/government-defence-ict-security-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Government and Defence ICT</a></li><li><a href="/didg-quality-security-grant-cyber-uplift-sa.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">DIDG Security Grant</a></li><li><a href="/it-consulting-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">IT Consulting</a></li><li><a href="/it-for-trades-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">IT for Trades</a></li><li><a href="/it-for-medical-clinics-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">IT for Medical Clinics</a></li><li><a href="/it-for-not-for-profits-adelaide.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">IT for Not-for-Profits</a></li><li><a href="/real-estate-website-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Real Estate Websites</a></li><li><a href="/cafe-website-adelaide" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Cafe and Hospitality Websites</a></li><li><a href="/kits/" class="text-sm text-white/60 hover:text-fire-400 transition-colors">AI Kits and Templates</a></li><li><a href="/kits/free/" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Free Tools and Guides</a></li><li><a href="https://tradeautomations.com.au/" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Free Playbooks for Tradies</a></li></ul></div><!-- SPECIALIST LINKS END -->
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Contact</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/about.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">About Essetech</a></li>
+                        <li><a href="/contact.html" class="text-sm text-white/60 hover:text-fire-400 transition-colors">Contact us</a></li>
+                        <li><a href="mailto:support@essetech.com.au" class="text-sm text-white/60 hover:text-fire-400 transition-colors">support@essetech.com.au</a></li>
+                        <li><a href="tel:0404311791" class="text-sm text-white/60 hover:text-fire-400 transition-colors">0404 311 791</a></li>
+                        <li><span class="text-sm text-white/60">Adelaide, SA</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/60">&copy; 2026 Essetech. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="/privacy.html" class="text-xs text-white/60 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms.html" class="text-xs text-white/60 hover:text-white transition-colors">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Header scroll
+    const header=document.getElementById('header');
+    window.addEventListener('scroll',()=>header.classList.toggle('header-scrolled',window.scrollY>50));
+
+    // Mobile menu
+    const menuToggle=document.getElementById('menuToggle'),menuClose=document.getElementById('menuClose'),mobileMenu=document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click',()=>mobileMenu.classList.add('open'));
+    menuClose.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+    document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+    // Scroll reveal
+    const revealObserver=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}
+        });
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+    // FAQ toggles
+    document.querySelectorAll('.faq-toggle').forEach(toggle=>{
+        toggle.addEventListener('click',()=>{
+            const answer=toggle.nextElementSibling;
+            const icon=toggle.querySelector('.faq-icon');
+            const item=toggle.parentElement;
+            const isOpen=answer.classList.contains('open');
+            document.querySelectorAll('.faq-answer').forEach(a=>a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i=>i.classList.remove('rotated'));
+            document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
+            if(!isOpen){answer.classList.add('open');icon.classList.add('rotated');item.classList.add('active')}
+        });
+    });
+    </script>
+    <script>
+    (function(){
+        var c=document.getElementById('particles');
+        if(!c)return;
+        var palette=['255,255,255','255,255,255','244,99,63','112,136,195','232,68,37'];
+        for(var i=0;i<60;i++){
+            var p=document.createElement('div');
+            p.className='particle';
+            var col=palette[Math.floor(Math.random()*palette.length)];
+            var op=(0.4+Math.random()*0.45).toFixed(2);
+            var size=(1.5+Math.random()*3.5).toFixed(1);
+            p.style.left=Math.random()*100+'%';
+            p.style.animationDuration=(7+Math.random()*11)+'s';
+            p.style.animationDelay=(-Math.random()*20)+'s';
+            p.style.width=p.style.height=size+'px';
+            p.style.background='rgba('+col+','+op+')';
+            p.style.boxShadow='0 0 '+(5+Math.random()*7).toFixed(0)+'px rgba('+col+','+op+')';
+            c.appendChild(p);
+        }
+    })();
+    </script>
+</body>
+</html>
