@@ -736,6 +736,89 @@ PAGES.append({
 })
 
 
+# ---- AI automation ---------------------------------------------------------
+PAGES.append({
+    "file": "ai-automation-adelaide.html",
+    "crumb": "AI Automation Adelaide",
+    "title": "AI Automation Adelaide | Examples and Prices | Essetech",
+    "description": "AI automation for Adelaide businesses: quote follow up, shared inboxes, tenders and weekly reports. Set up and run by a local IT firm. Prices published.",
+    "contact_url": "/contact.html?service=ai#contactForm",
+    "service": {
+        "name": "AI Automation Adelaide",
+        "type": ["AI automation", "Business process automation", "Managed AI employees"],
+        "description": "AI automation for Adelaide businesses: quote follow up, shared inbox sorting, tender reading, weekly reporting and staff questions, set up and run by an IT and cybersecurity firm in Brooklyn Park.",
+        "offer": {"minPrice": 1250, "unit": "per month", "description": "Managed AI employees are $1,250 a month + GST, then $750 a month for each extra one. The first fix is a fixed price agreed before work starts. The first teardown is free."},
+    },
+    "body": lambda: "".join([
+        hero("Based in Brooklyn Park, Adelaide",
+             'AI automation <span class="gradient-text">in Adelaide</span>',
+             ["AI automation takes a repeated office job, such as chasing old quotes, sorting the shared inbox or writing the Monday report, and does the first pass every day. Your team checks the result. Essetech sets it up for Adelaide businesses and keeps it running.",
+              "It starts with a free teardown: a short video of the biggest bottleneck we can see and the first part of the fix. The first job is one fixed price, agreed before we start. AI employees are then $1,250 a month + GST, month to month."],
+             "Request a Free Teardown"),
+        table("what-to-automate", 'What gets automated <span class="text-fire-500">first</span>',
+              "Five jobs we set up, what starts each one and what stays with your people.",
+              ["Job", "What starts it", "What the AI does", "What your team does"],
+              [["Quote follow up", "A quote nobody has answered", "Drafts the next message and follows up on a schedule", "Takes the warm replies and wins the job"],
+               ["Shared inbox", "A new email", "Sorts it, drafts a reply in your tone and flags what needs a person", "Approves what goes to customers"],
+               ["Tenders and long specs", "A new tender pack", "Pulls out the scope, dates, risks and questions to ask", "Checks it against the documents and sets the price"],
+               ["Monday report", "The start of the week", "Pulls your numbers into one page: work won, work owed and jobs at risk", "Reads it and decides who to call"],
+               ["Staff questions", "Someone asks how a job is done", "Answers from your own prices, policies and past jobs, with sources", "Keeps the source documents up to date"]],
+              'We run these as <a href="/managed-ai-employees-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">managed AI employees</a>. Builders can read more about <a href="/ai-for-construction-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI consulting for construction</a>.'),
+        table("ai-or-automation", 'Do you need AI, or just <span class="text-fire-500">automation?</span>',
+              "Sometimes the answer is not AI. If software you already pay for can do the job, we'll tell you.",
+              ["The job", "What to use", "Why"],
+              [["The same steps every time, such as a reminder when an invoice is overdue", "Plain automation", "Your accounting or job software may already do it. It is cheaper and does exactly the same thing each time."],
+               ["Reading something messy, such as emails, PDFs or tender documents", "AI, with a person checking", "Fixed rules can't read a letter. AI can, but it can also be wrong, so someone signs off."],
+               ["A decision that carries risk, such as pricing, contracts, safety or hiring", "A person", "AI can gather the information. The decision stays with your people."]],
+              tint=True),
+        steps("how-it-works", 'How your first automation <span class="text-fire-500">gets built</span>',
+              "You see part of the fix before you pay for anything.",
+              [("Free teardown", "We look at your business from the outside and send a short video of the biggest bottleneck, with the first part of the fix already built. No meeting needed."),
+               ("The 30 day fix", "One bottleneck, one fixed price agreed before we start. Half up front, half when it's live and working."),
+               ("Make it safe", 'Business accounts, access rules and a written AI use policy, so client and company data stays where it should. See <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">secure AI enablement</a>.'),
+               ("Run it every month", "We check the work, keep it secure and report what it did. Month to month, with no lock in.")]),
+        table("prices", 'AI automation prices <span class="text-fire-500">in Adelaide</span>',
+              "All prices are in Australian dollars and exclude GST.",
+              ["Service", "Price", "Good for"],
+              [["Free teardown", "Free", "Seeing the problem and part of the fix first"],
+               ["The 30 day fix", "One fixed price, agreed before we start", "Your first automation"],
+               ["Managed AI employees", "$1,250 a month + GST, then $750 a month for each extra one", "Jobs that need doing every day"],
+               ["Fractional AI operator", "From $2,200 a month + GST for 2 days", "Businesses with several AI jobs to run"],
+               ["Microsoft Copilot or Claude rollout", "From $2,500 + GST", "Giving the whole office AI, safely"]],
+              'These match our <a href="/pricing-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">full price list</a>. To work out whether it pays, try the free <a href="/kits/free/ai-agent-roi-calculator/" class="font-semibold text-fire-500 hover:text-fire-600">AI agent ROI calculator</a>.', tint=True),
+        split("security", 'Run by an IT firm, <span class="text-fire-500">not a prompt coach</span>',
+              ["An automation that reads your email and opens your files is a security question first. Essetech is an IT and cybersecurity business, so we set it up the way we'd set up a new staff member, with tighter limits.",
+               'Jonathon Battifuoco, the founder, runs the AI work himself. If you want advice before you choose anything, start with our <a href="/ai-consultant-adelaide.html" class="font-semibold text-fire-500 hover:text-fire-600">AI consultant in Adelaide</a> page.'],
+              "Every AI employee gets:",
+              ["Its own account, never a shared login",
+               "Only the access its job needs, reviewed each month",
+               "A spending limit, so there are no surprise bills",
+               "A record of what it did, which you can read",
+               "A person's sign off on anything sent to customers, until you decide otherwise",
+               "An off switch you can use yourself"]),
+    ]),
+    "faq_title": 'AI automation Adelaide: <span class="text-fire-500">FAQs</span>',
+    "faq_intro": "What Adelaide businesses should know before they automate a job.",
+    "faq": [
+        ("What is AI automation?", "AI automation is software that does the first pass of a repeated job, including the parts that need reading or writing. Examples are sorting a shared inbox, drafting quote follow ups and pulling the key dates out of a tender. A person checks the result."),
+        ("How much does AI automation cost in Adelaide?", "At Essetech the first teardown is free and the first fix is one fixed price, agreed before work starts. Managed AI employees are $1,250 a month + GST, then $750 a month for each extra one. A Microsoft Copilot or Claude rollout starts from $2,500 + GST."),
+        ("How long does it take to set up?", "The free teardown shows you the first part of the fix. The fix itself runs over 30 days. A Copilot or Claude rollout typically runs 4 to 6 weeks."),
+        ("Which job should we automate first?", "Pick one that happens most days, has a clear right answer and costs you money when it is late. Quote follow up, the shared inbox and the weekly report are common places to start."),
+        ("Will it work with the software we already use?", "We start with the systems you already pay for, including Microsoft 365. Whether another system can connect depends on its API, export options, permissions and licence. We confirm that during scoping, before we promise it."),
+        ("Is our business data safe?", "Every AI employee gets its own account, only the access its job needs, a spending limit and an off switch. We also review the AI provider's plan, access and retention settings before connecting company information."),
+        ("Who owns the automation if we stop working with you?", "You do. The accounts are in your business's name from day one and you keep everything we build."),
+        ("Do you only work in Adelaide?", WHERE),
+    ],
+    "cta": ("See the fix before you pay for it", "Tell us your business and website. We'll send a short video showing the biggest bottleneck we can see and the first part of the fix.", "Request a Free Teardown"),
+    "explore": pick("employees", "ai", "operator", "copilot", "consulting", "pricing"),
+    "related": [("/ai-consultant-adelaide.html", "AI consultant in Adelaide"),
+                ("/ai-automation-consultant-australia.html", "AI automation outside Adelaide"),
+                ("/ai-email-assistant-for-builders-adelaide.html", "AI email assistant for builders"),
+                ("/it-for-trades-adelaide.html", "IT and AI help for trades"),
+                ("/blog/ai-for-accounting-firms.html", "AI for accounting firms")],
+})
+
+
 # ------------------------------------------------------------------- build
 
 
@@ -779,7 +862,8 @@ PAGES.append({
                ("Monthly care", "Agree ongoing care for the build: keeping connections working, handling changes and helping the team use it. The build and recurring cost are stated separately in the quote.")], tint=True),
         prose("sample", 'See what a <span class="text-fire-500">scoped proposal</span> looks like',
               ['Our <a href="/scope/automation-sample-x7k2/" class="font-semibold text-fire-600 underline">sample builder automation proposal</a> shows how a workflow can be broken into a process map, staged builds and ongoing care. It is a sample proposal, not a completed client project or a promise of results.',
-               'For a broader rollout of business AI, see <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-600 underline">secure AI enablement</a> or <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-600 underline">Microsoft Copilot setup</a>.']),
+               'For a broader rollout of business AI, see <a href="/secure-ai-enablement-adelaide.html" class="font-semibold text-fire-600 underline">secure AI enablement</a> or <a href="/microsoft-copilot-consultant-adelaide.html" class="font-semibold text-fire-600 underline">Microsoft Copilot setup</a>.',
+               'Run a smaller crew on the tools? Essetech also publishes Trade Automations, a free site for Australian tradies. Its <a href="https://tradeautomations.com.au/ai-for-tradies" rel="noopener" class="font-semibold text-fire-600 underline">guide to AI for tradies</a> covers what works today, what it costs and six prompts to copy.']),
         split("controls", 'Your team keeps <span class="text-fire-500">the decisions</span>',
               ["AI drafts and organises information. Your estimator or project manager checks it against the drawings, specifications and contract before relying on it.",
                "We agree who can access each source, what can go into the chosen AI service and which steps need a person's approval. Client accounts belong to you from the start."],
@@ -1213,7 +1297,7 @@ def head(page):
     ld = "\n".join('    <script type="application/ld+json">%s</script>' % json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in blocks)
     title, desc = attr(page["title"]), attr(page["description"])
     return f'''<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-AU" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1244,10 +1328,9 @@ def head(page):
 
 
 NATIONAL_FILE = "ai-automation-consultant-australia.html"
-NATIONAL_TITLE = "AI Automation Consultant Australia: Workflows & AI Setup"
+NATIONAL_TITLE = "AI Automation Consultant Australia | Essetech"
 NATIONAL_DESCRIPTION = (
-    "Essetech automates quotes, follow-ups and reports remotely across Australia from Adelaide. "
-    "Written scope before build. AI employees are $1,250 a month + GST."
+    "AI automation consultant for Australian businesses, based in Adelaide. We automate quotes, follow-ups and reports, with a written scope and price."
 )
 NATIONAL_OFFER = (
     "Managed AI employees: $1,250 a month + GST, then $750 a month for each extra one. "
@@ -1372,7 +1455,7 @@ def set_attr(content, pattern, value):
 def apply_national_seo(content):
     """Title, description and one @graph for the Australia automation page only."""
     title, description = NATIONAL_TITLE, NATIONAL_DESCRIPTION
-    if not 55 <= len(title) <= 62 or not 145 <= len(description) <= 158:
+    if len(title) > 62 or not 120 <= len(description) <= 158:
         raise SystemExit("national page: title %d or description %d outside the target length" % (len(title), len(description)))
     faqs = visible_faqs(content)
     content = set_attr(content, r"(<title>)(.*?)(</title>)", title)

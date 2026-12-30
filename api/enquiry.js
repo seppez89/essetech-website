@@ -35,6 +35,7 @@ const SERVICES = {
   ai: 'AI Enablement / AI Implementation',
   managed: 'Managed IT Services',
   support: 'IT Support',
+  fractional: 'Fractional IT Manager',
   web: 'Web Design',
   other: 'Not sure / Other',
 };
