@@ -1,0 +1,142 @@
+/* Homepage motion below the hero. Everything plays by itself when it comes on screen; nothing is tied to scroll position. */
+
+/* Headlines: words rise in one after another */
+html.js .hm-h .hm-w{display:inline-block;opacity:0;translate:0 .55em;rotate:4deg;transform-origin:0 100%}
+html.js .hm-h.hm-go .hm-w{opacity:1;translate:none;rotate:none;transition:opacity .5s ease calc(var(--n)*70ms),translate .8s cubic-bezier(.2,1.3,.35,1) calc(var(--n)*70ms),rotate .8s cubic-bezier(.2,1.3,.35,1) calc(var(--n)*70ms)}
+
+/* The ball */
+.hm-ball{position:absolute;left:-13px;top:-26px;width:26px;height:26px;z-index:6;pointer-events:none;opacity:0;will-change:transform}
+.hm-ball i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffd9c4 0,#ff8a62 26%,#ef5330 58%,#b5300f 100%);box-shadow:0 0 22px rgba(239,83,48,.55);transform-origin:50% 100%}
+.hm-ball i::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.75);border-color:rgba(255,255,255,.8) transparent transparent transparent;scale:.86}
+.hm-ring{position:absolute;z-index:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:20px;border:3px solid #ef5330;pointer-events:none;animation:hmRing .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes hmRing{from{opacity:.9;scale:1}to{opacity:0;scale:1.9}}
+#howSteps,.tiles,.stats{position:relative}
+@media (min-width:768px){#howSteps{padding-top:64px}#howSteps .step-line{top:95px}}
+
+/* Services: a small working scene on each card */
+.mini{--p:#1b2750;position:relative;isolation:isolate;height:184px;margin:-6px -4px 24px;border-radius:18px;overflow:hidden;container-type:inline-size;background:radial-gradient(70% 90% at 80% 0%,rgba(110,140,230,.35),transparent 70%),linear-gradient(160deg,#22315f,#101938);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -20px 40px rgba(0,0,0,.18)}
+.mini-it{background:radial-gradient(70% 90% at 15% 0%,rgba(255,214,150,.65),transparent 70%),linear-gradient(160deg,#ff8a5c,#e84425)}
+.mini-web{background:radial-gradient(70% 90% at 80% 0%,#fff,transparent 70%),linear-gradient(160deg,#cfe3fb,#8fb8ee)}
+/* letters go in, sorted jobs come out */
+.mb-belt{position:absolute;left:0;right:0;bottom:38px;height:12px;border-radius:0;background:repeating-linear-gradient(90deg,#4c5f9c 0 22px,#3b4c86 22px 44px);box-shadow:0 7px 0 #0a1026;animation:hmBelt 1s linear infinite}
+@keyframes hmBelt{to{background-position-x:44px}}
+.mb-let{position:absolute;left:0;bottom:50px;width:58px;height:42px;animation:hmLet 6s linear infinite;animation-delay:calc(var(--i)*-2s)}
+@keyframes hmLet{from{transform:translateX(-70px)}to{transform:translateX(calc(100cqw + 10px))}}
+.mb-let b,.mb-let u{position:absolute;inset:0;border-radius:8px;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.mb-let b::before{content:'';position:absolute;left:50%;top:-9px;width:38px;height:38px;translate:-50% -50%;rotate:45deg;border-right:3px solid #c5cbe0;border-bottom:3px solid #c5cbe0;border-radius:4px;margin-top:9px}
+.mb-let b{overflow:hidden}
+.mb-let u{background:#22b573;display:grid;place-items:center;color:#fff;opacity:0;animation:hmSwap 6s linear infinite;animation-delay:inherit}
+.mb-let u svg{width:24px;height:24px}
+@keyframes hmSwap{0%,49.9%{opacity:0;scale:.7}50%{opacity:1;scale:1.25}54%,100%{opacity:1;scale:1}}
+.mb-gate{position:absolute;left:50%;bottom:38px;width:88px;height:104px;margin-left:-44px;border-radius:20px 20px 6px 6px;background:linear-gradient(170deg,#ff7a4f,#e03a1b);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 14px 26px -8px rgba(232,68,37,.8);z-index:2;animation:hmGate 2s cubic-bezier(.3,1.5,.5,1) infinite}
+.mb-gate::before,.mb-gate::after{content:'';position:absolute;top:30px;width:12px;height:18px;border-radius:8px;background:#fff;animation:hmBlink 4s infinite}
+.mb-gate::before{left:24px}.mb-gate::after{right:24px}
+.mb-gate i{position:absolute;left:50%;bottom:24px;width:22px;height:9px;margin-left:-11px;border-radius:0 0 14px 14px;background:#fff}
+@keyframes hmGate{0%,42%,100%{transform:none}50%{transform:scale(1.09,.92)}60%{transform:scale(.96,1.05)}}
+@keyframes hmBlink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+/* a fault shows up and gets fixed */
+.mi-screen{position:absolute;left:50%;top:22px;width:min(78%,270px);height:112px;translate:-50% 0;border-radius:16px;background:#111a36;box-shadow:inset 0 0 0 5px #fff,0 16px 26px -12px rgba(90,20,0,.7);overflow:hidden}
+.mini-it::after{content:'';position:absolute;left:50%;top:134px;width:70px;height:24px;margin-left:-35px;background:#fff;clip-path:polygon(22% 0,78% 0,86% 72%,100% 72%,100% 100%,0 100%,0 72%,14% 72%);opacity:.95}
+.mi-screen svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:hmBeat 2.4s linear infinite}
+@keyframes hmBeat{to{transform:translateX(-50%)}}
+.mi-screen path{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;animation:hmLine 6s linear infinite}
+@keyframes hmLine{0%,8%{stroke:#ff5b45}8%,48%{stroke:#ff5b45}52%,100%{stroke:#36d98f}}
+.mi-tag{position:absolute;z-index:2;left:50%;bottom:14px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;color:#fff;background:#c4230f;box-shadow:0 10px 20px -8px rgba(80,10,0,.8);animation:hmBad 6s linear infinite}
+.mi-tag.ok{background:#118a55;animation-name:hmOk}
+@keyframes hmBad{0%{transform:translate(-50%,40px) scale(.7);opacity:0}5%{transform:translate(-50%,-4px) scale(1.06);opacity:1}8%,46%{transform:translate(-50%,0);opacity:1}50%,100%{transform:translate(-50%,0) scale(.6);opacity:0}}
+@keyframes hmOk{0%,49%{transform:translate(-50%,0) scale(.6);opacity:0}54%{transform:translate(-50%,-6px) scale(1.12);opacity:1}58%,94%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,30px);opacity:0}}
+/* a website builds itself and gets a customer */
+.mw-win{position:absolute;left:50%;top:22px;width:min(80%,280px);height:190px;translate:-50% 0;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 20px 34px -14px rgba(20,50,110,.6);overflow:hidden}
+.mw-win>i{position:absolute;border-radius:7px;animation:7s cubic-bezier(.2,1.3,.35,1) infinite both}
+.mw-bar{inset:0 0 auto 0;height:22px;border-radius:0!important;background:#22315f}
+.mw-bar::before{content:'';position:absolute;left:10px;top:8px;width:6px;height:6px;border-radius:50%;background:#ff7a4f;box-shadow:10px 0 #ffc94d,20px 0 #36d98f}
+.mw-a{left:16px;top:38px;width:40%;height:16px;background:#22315f;animation-name:hmL!important}
+.mw-b{left:16px;top:62px;width:32%;height:9px;background:#c3cde2;animation-name:hmL2!important}
+.mw-c{right:16px;top:38px;width:42%;height:92px;background:linear-gradient(150deg,#ffc94d,#ff7a4f 60%,#e84425);animation-name:hmR!important}
+.mw-d{left:16px;top:88px;width:34%;height:26px;border-radius:99px!important;background:#e84425;animation-name:hmBtn!important}
+@keyframes hmL{0%{transform:translateX(-170%)}10%,94%{transform:none}100%{transform:translateX(-170%)}}
+@keyframes hmL2{0%,6%{transform:translateX(-190%)}16%,94%{transform:none}100%{transform:translateX(-190%)}}
+@keyframes hmR{0%,10%{transform:translateX(130%)}22%,94%{transform:none}100%{transform:translateX(130%)}}
+@keyframes hmBtn{0%,20%{transform:scale(0)}28%,50%{transform:none}53%{transform:scale(.84)}57%,94%{transform:none}100%{transform:scale(0)}}
+.mw-cur{position:absolute;z-index:3;left:50%;top:50%;width:24px;height:24px;animation:hmCur 7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes hmCur{0%,28%{transform:translate(110px,90px)}48%,60%{transform:translate(-62px,34px)}53%{transform:translate(-62px,34px) scale(.8)}80%,100%{transform:translate(110px,90px)}}
+.mw-toast{position:absolute;z-index:4;right:16px;top:12px;padding:11px 15px;border-radius:14px;font-size:13px;font-weight:800;line-height:1;color:#fff;background:#118a55;box-shadow:0 12px 22px -8px rgba(0,60,40,.7);animation:hmToast 7s cubic-bezier(.2,1.3,.35,1) infinite}
+@keyframes hmToast{0%,55%{transform:translateY(-70px)}63%,92%{transform:none}100%{transform:translateY(-70px)}}
+
+/* Links and facts arrive in a quick run */
+html.js .hm-run>*{opacity:0;translate:0 18px;scale:.92}
+html.js .hm-run.hm-go>*{opacity:1;translate:none;scale:none;transition:opacity .45s ease calc(var(--n)*45ms),translate .7s cubic-bezier(.2,1.4,.35,1) calc(var(--n)*45ms),scale .7s cubic-bezier(.2,1.4,.35,1) calc(var(--n)*45ms),transform .3s ease,color .3s ease,border-color .3s ease}
+
+/* AI workforce: a light keeps passing down the jobs once they are active */
+.wf-row{position:relative;overflow:hidden}
+.wf-row::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,138,98,.28) 50%,transparent 70%);transform:translateX(-110%);animation:hmSweep 5.6s cubic-bezier(.4,0,.3,1) calc(3.4s + var(--i)*.7s) infinite}
+@keyframes hmSweep{0%{transform:translateX(-110%)}22%,100%{transform:translateX(110%)}}
+
+/* Adelaide town */
+.town{position:relative;height:clamp(500px,46vw,660px);margin:0 0 30px;border-radius:32px;overflow:hidden;background:radial-gradient(60% 60% at 50% 60%,#fff8ea 0%,transparent 75%),linear-gradient(180deg,#9fcdf6 0%,#d3e9fb 45%,#fdeed2 100%);box-shadow:inset 0 0 0 1px rgba(13,21,48,.06),0 40px 60px -40px rgba(13,21,48,.5)}
+.town canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}
+.town canvas:active{cursor:grabbing}
+.town.ready canvas{opacity:1}
+.town.nogl{display:none}
+.town-tag{position:absolute;left:0;top:0;z-index:2;max-width:min(270px,76vw);width:max-content;padding:13px 17px;border-radius:16px;background:#0b1226;color:#fff;font-size:15px;font-weight:700;line-height:1.35;pointer-events:none;opacity:0;scale:.7;transform-origin:50% 100%;transition:opacity .25s ease,scale .5s cubic-bezier(.2,1.5,.35,1);box-shadow:0 18px 30px -14px rgba(11,18,38,.7)}
+.town-tag.on{opacity:1;scale:1}
+.town-tag::after{content:'';position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;rotate:45deg;border-radius:3px;background:inherit}
+.town-nav{position:absolute;left:0;right:0;bottom:18px;z-index:3;display:flex;justify-content:center;gap:8px;padding:0 16px}
+.town-nav button{padding:13px 18px;border-radius:999px;border:0;background:#fff;color:#0b1226;font:inherit;font-size:14.5px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 #d8cdb6,0 14px 22px -12px rgba(13,21,48,.5);transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.town-nav button:hover{transform:translateY(-2px)}
+.town-nav button[aria-pressed=true]{background:#c93a1c;color:#fff;box-shadow:0 4px 0 #8f240d,0 14px 22px -12px rgba(232,68,37,.8)}
+.town-nav button:focus-visible{outline:3px solid #0b1226;outline-offset:3px}
+@media (max-width:767px){
+  .town{height:520px;margin-left:-4px;margin-right:-4px;border-radius:26px}
+  .town-nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 16px 8px;bottom:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 90%,transparent)}
+  .town-nav::-webkit-scrollbar{display:none}
+}
+
+/* Kits: the pictures float */
+.kx img{animation:hmFloat 4.6s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.9s)}
+@keyframes hmFloat{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:0 -9px;rotate:1.6deg}}
+@media (max-width:1023px){.kx{overflow-y:hidden}}
+
+/* Stars fill, team steps in */
+html.js .tq .stars svg{scale:0;rotate:-90deg}
+html.js .tq.in .stars svg{scale:1;rotate:0deg;transition:scale .5s cubic-bezier(.2,1.7,.35,1),rotate .5s ease;transition-delay:calc(var(--d,0s) + .5s + var(--n,0)*.09s)}
+html.js .tm .tm-stage img{opacity:0;transform:translateY(46px) scale(.94);transform-origin:50% 100%}
+html.js .tm.in .tm-stage img{opacity:1;transform:none;transition:opacity .5s ease calc(var(--d,0s) + .3s),transform 1s cubic-bezier(.2,1.3,.35,1) calc(var(--d,0s) + .3s),translate .7s cubic-bezier(.22,1,.36,1)}
+.tm-stage::before{animation:hmGlow 5s ease-in-out infinite}
+@keyframes hmGlow{0%,100%{opacity:.75}50%{opacity:1.0;transform:scale(1.07)}}
+.tm-live i{animation:wfPulse 2.2s ease-in-out infinite}
+
+/* Final call: orange surf */
+.sec-fire{padding-bottom:300px!important}
+.surf{position:absolute!important;left:0;right:0;bottom:-1px;height:250px;pointer-events:none;overflow:hidden}
+.surf .wv{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:hmWave var(--s) linear infinite}
+.surf .wv svg{display:block;width:100%;height:100%}
+@keyframes hmWave{to{transform:translateX(-50%)}}
+.surf .up{position:absolute;inset:0 0 -14px;animation:hmSwell var(--u) ease-in-out infinite alternate}
+@keyframes hmSwell{from{transform:translateY(12px)}to{transform:translateY(-10px)}}
+.rider{position:absolute;left:0;bottom:116px;width:124px;animation:hmRide 15s linear infinite}
+@keyframes hmRide{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 60px))}}
+.rider svg{display:block;width:100%;overflow:visible;animation:hmRock 2.5s ease-in-out infinite}
+@keyframes hmRock{0%,100%{transform:translateY(12px) rotate(9deg)}50%{transform:translateY(-20px) rotate(-11deg)}}
+.rider u{position:absolute;left:2px;bottom:6px;width:9px;height:9px;border-radius:50%;background:#ffe3d3;animation:hmSpray .9s ease-out infinite;animation-delay:calc(var(--i)*-.13s)}
+@keyframes hmSpray{from{transform:none;opacity:1}to{transform:translate(calc(-30px - var(--i)*9px),calc(-34px + var(--i)*7px)) scale(.3);opacity:0}}
+@media (max-width:767px){.sec-fire{padding-bottom:230px!important}.surf{height:190px}.surf .wv{width:400%}.rider{width:92px;bottom:86px;animation-duration:9s}}
+
+/* FAQ rows slide in, contact icons ring */
+html.js .faq-list.hm-run>*{translate:46px 0;scale:1}
+html.js .faq-list.hm-run.hm-go>*{translate:none}
+.reach .ico svg{animation:hmBell 4.5s ease-in-out infinite;transform-origin:50% 30%}
+.reach-row:nth-child(2) .ico svg{animation-delay:.4s}.reach-row:nth-child(3) .ico svg{animation-delay:.8s}
+@keyframes hmBell{0%,78%,100%{rotate:0deg}82%{rotate:16deg}86%{rotate:-13deg}90%{rotate:9deg}94%{rotate:-5deg}}
+
+/* Loops only run while their section is on screen */
+.hm-off,.hm-off *,.hm-off *::before,.hm-off *::after,html.tab-hidden .sec *,html.tab-hidden .sec *::before,html.tab-hidden .sec *::after{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .hm-h .hm-w,html.js .hm-run>*,html.js .tq .stars svg,html.js .tm .tm-stage img{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important;transform:none!important}
+  html.js .tm .tm-stage img{translate:-50% 0!important}
+  .hm-ball,.mi-tag:not(.ok),.mw-cur{display:none}
+  .mb-let{transform:translateX(calc(var(--i)*38cqw + 14px))}.mb-let u{opacity:0}.mb-let:nth-of-type(3) u{opacity:1}
+  .mi-tag{transform:translate(-50%,0)}.mi-screen path{stroke:#36d98f}.rider{left:44%}
+  .town-tag{transition:none}
+}
