@@ -5,12 +5,22 @@
 
   document.documentElement.classList.add('hm');
   // ---- 3D scenes: each loads only when it is nearly on screen
+  // the first scroll sits right under the hero, so it waits until the hero has loaded and the page is quiet
+  const fx = document.querySelector('.fx'), fxs = fx && fx.querySelector('.fx-stage');
+  if (fx) {
+    const btn = fx.querySelector('.fx-flip'), word = btn.querySelector('span'); let asked = false;
+    const state = ok => { fx.classList.toggle('fx-sorted', ok); word.textContent = ok ? 'Break it again' : 'Fix it now'; };
+    const load = () => { if (asked) return; asked = true; import('/motion/sorted.js?v=3').then(m => { if (!reduce) state(false); const t = window.__sorted = m.mount(fxs, { still: reduce, onState: state }); btn.addEventListener('click', t.flip); fx.classList.add('fx-on'); }).catch(() => fxs.classList.add('nogl')); };
+    const soon = () => (window.requestIdleCallback || setTimeout)(load, { timeout: 1500 });
+    ['scroll', 'touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, load, { once: true, passive: true }));
+    if (document.readyState === 'complete') setTimeout(soon, 2500); else addEventListener('load', () => setTimeout(soon, 2500));
+  }
   const near = (el, fn, name) => { if (el) new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect(); fn().then(t => { window['__' + name] = t; }).catch(() => el.classList.add('nogl')); }, { rootMargin: '900px' }).observe(el); };
   const centre = b => { const nav = b && b.parentNode; if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
   const town = document.querySelector('.town'), crew = document.querySelector('.crew'), wave = document.querySelector('.wave');
-  near(town, () => import('/motion/town.js?v=2').then(m => m.mount(town, { still: reduce, onSite(i) { $$('.who-grid .who').forEach((c, n) => c.classList.toggle('lit', n === i - 1)); centre($$('[data-site]', town)[i - 1]); } })), 'town');
-  near(crew, () => import('/motion/crew.js?v=2').then(m => m.mount(crew, { still: reduce, onJob(i) { $$('.wf-row').forEach((c, n) => c.classList.toggle('on', n === i - 1)); centre($$('[data-job]', crew)[i - 1]); } })), 'crew');
-  near(wave, () => import('/motion/wave.js?v=2').then(m => m.mount(wave, { still: reduce })), 'wave');
+  near(town, () => import('/motion/town.js?v=3').then(m => m.mount(town, { still: reduce, onSite(i) { $$('.who-grid .who').forEach((c, n) => c.classList.toggle('lit', n === i - 1)); centre($$('[data-site]', town)[i - 1]); } })), 'town');
+  near(crew, () => import('/motion/crew.js?v=3').then(m => m.mount(crew, { still: reduce, onJob(i) { $$('.wf-row').forEach((c, n) => c.classList.toggle('on', n === i - 1)); centre($$('[data-job]', crew)[i - 1]); } })), 'crew');
+  near(wave, () => import('/motion/wave.js?v=3').then(m => m.mount(wave, { still: reduce })), 'wave');
   if (reduce || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
   // ---- headlines: split plain text into words, keep the coloured part whole
@@ -75,8 +85,8 @@
 
   // ---- moving light: round the edge of the main panels, and behind the dark bands
   const add = (el, cls, html) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); d.innerHTML = html; el.prepend(d); return d; };
-  $$('.feat,.wf,.chat,.form-card').forEach(el => add(el, 'hm-beam', '<i></i>'));
-  $$('.sec-navy,.feat').forEach(el => add(el, 'hm-aur', '<i></i><i></i><i></i>'));
+  $$('.fx-card,.wf,.chat,.form-card').forEach(el => add(el, 'hm-beam', '<i></i>'));
+  $$('.sec-navy').forEach(el => add(el, 'hm-aur', '<i></i><i></i><i></i>'));
 
   // ---- panels swing up, tiles follow
   const pin = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pin.unobserve(e.target); e.target.classList.add(e.target.matches('.card.rv') ? 'hm-in' : 'hm-tile'); } }), { rootMargin: '0px 0px -8% 0px' });
