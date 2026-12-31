@@ -5,10 +5,9 @@ import {
   BoxGeometry, CylinderGeometry, SphereGeometry, ConeGeometry, IcosahedronGeometry, TorusGeometry, TubeGeometry,
   PlaneGeometry, ShapeGeometry, Shape, Path, Curve, CurvePath, LineCurve3, QuadraticBezierCurve3, Vector3, Matrix4,
   Color, DirectionalLight, HemisphereLight, TextureLoader, SRGBColorSpace, NeutralToneMapping, PCFShadowMap,
-  BufferAttribute, DoubleSide, Raycaster, Vector2, ShaderMaterial, AdditiveBlending
+  BufferAttribute, BufferGeometry, Points, DoubleSide, Raycaster, Vector2, ShaderMaterial, AdditiveBlending
 } from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Kit, ease, back, clamp, noGpu } from './stage.js';
 
 const C = {
   navy: '#22315f', ink: '#16203f', orange: '#ef5330', coral: '#ff8a62', cream: '#fff6e6', white: '#ffffff', sand: '#ecd9b8',
@@ -16,25 +15,6 @@ const C = {
   tree: '#4f9a4e', tree2: '#6bb257', trunk: '#8a5f41', green: '#22b573', red: '#f0392b', stone: '#d9d2c4', yellow: '#ffc94d', water: '#5cb8e6'
 };
 
-// ---------- helpers ----------
-function paint(geo, color) {
-  const g = geo.index ? geo.toNonIndexed() : geo;
-  g.deleteAttribute('uv');
-  const c = new Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
-  g.setAttribute('color', new BufferAttribute(a, 3));
-  return g;
-}
-class Kit {
-  constructor() { this.parts = []; }
-  add(geo, color, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0) {
-    const g = paint(geo, color);
-    if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry);
-    g.translate(x, y, z); this.parts.push(g); return this;
-  }
-  box(w, h, d, color, x, y, z, r = .08, ry = 0) { return this.add(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), color, x, y + h / 2, z, ry); }
-  mesh(mat) { const m = new Mesh(mergeGeometries(this.parts), mat); m.castShadow = m.receiveShadow = true; return m; }
-}
 function windows(k, w, h, d, y0, rows, cols, color = C.glass) {
   const rh = h / rows, cw = w / cols, cd = d / cols;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -44,10 +24,6 @@ function windows(k, w, h, d, y0, rows, cols, color = C.glass) {
     k.box(.06, rh * .56, cd * .62, col, w / 2 + .01, y, z, .02).box(.06, rh * .56, cd * .62, col, -w / 2 - .01, y, z, .02);
   }
 }
-const ease = t => 1 - Math.pow(1 - t, 3);
-const back = t => { const c = 1.9; return t <= 0 ? 0 : t >= 1 ? 1 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
 function roundRect(hx, hz, r) {
   const p = new CurvePath(), v = (x, z) => new Vector3(x, 0, z);
   p.add(new LineCurve3(v(-hx + r, hz), v(hx - r, hz))); p.add(new QuadraticBezierCurve3(v(hx - r, hz), v(hx, hz), v(hx, hz - r)));
@@ -61,21 +37,24 @@ function rrShape(S, hx, hz, r) {
   s.quadraticCurveTo(hx, hz, hx - r, hz); s.lineTo(-hx + r, hz); s.quadraticCurveTo(-hx, hz, -hx, hz - r); s.lineTo(-hx, -hz + r); s.quadraticCurveTo(-hx, -hz, -hx + r, -hz); return s;
 }
 
+const SS = 'float ss(float a,float b,float v){float k=clamp((v-a)/(b-a),0.,1.);return k*k*(3.-2.*k);}';
 export function mount(stage, opts = {}) {
   let still = !!opts.still; const small = innerWidth < 768;
   const canvas = stage.querySelector('canvas'), bubble = stage.querySelector('.town-tag'), chips = [...stage.querySelectorAll('[data-site]')];
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   // no graphics chip: show a finished still picture instead of a slow animation
-  { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|software|basic render/i.test(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '')) still = true; }
+  if (noGpu(renderer)) still = true;
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
-  const scene = new Scene(), cam = new PerspectiveCamera(28, 1, 1, 160);
-  scene.add(new HemisphereLight('#dcecff', '#d8c49c', 1.45));
+  let W = 0, H = 0; const scene = new Scene(), cam = new PerspectiveCamera(28, 1, 1, 160);
+  const sky = new HemisphereLight('#dcecff', '#d8c49c', 1.45); scene.add(sky);
   const sun = new DirectionalLight('#fff0d6', 2.5); sun.position.set(-16, 26, 14); sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 4, far: 62 });
   sun.shadow.mapSize.setScalar(small ? 1024 : 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04; sun.shadow.radius = 5; scene.add(sun);
   const mat = new MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0 });
+  // at night the painted window colours light up
+  const lit = { value: 0 }; mat.onBeforeCompile = s => { s.uniforms.lit = lit; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float lit;').replace('#include <emissivemap_fragment>', 'float yw=step(.8,vColor.r)*step(.4,vColor.g)*step(vColor.b,.2),bw=step(vColor.r,.45)*step(.3,vColor.g)*step(.7,vColor.b);totalEmissiveRadiance+=lit*(vec3(1.,.62,.2)*yw*1.5+vec3(1.,.6,.26)*bw*.95);'); };
   const plain = (color, o = {}) => new MeshStandardMaterial({ color, roughness: .6, ...o });
 
   // ---------- island ----------
@@ -144,7 +123,7 @@ export function mount(stage, opts = {}) {
   const dome = new Mesh(new SphereGeometry(2.55, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2 + .05), new ShaderMaterial({
     transparent: true, depthWrite: false, side: DoubleSide, uniforms: { t: { value: 0 }, hit: { value: 0 }, at: { value: new Vector3(0, 1, 0) } },
     vertexShader: 'varying vec3 n;varying vec3 v;varying vec3 p;void main(){p=normalize(position);n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
-    fragmentShader: 'uniform float t,hit;uniform vec3 at;varying vec3 n,v,p;void main(){float f=pow(1.-abs(dot(n,v)),2.2);float d=acos(clamp(dot(p,at),-1.,1.));float r=exp(-pow((d-(1.-hit)*2.2)*7.,2.))*hit;float s=.05*smoothstep(.94,1.,sin(p.y*16.-t*2.));gl_FragColor=vec4(mix(vec3(.2,.5,1.),vec3(1.,.42,.2),r),clamp(f*.85+.17+r*.8+s,0.,.92));}'
+    fragmentShader: SS + 'uniform float t,hit;uniform vec3 at;varying vec3 n,v,p;void main(){float f=pow(1.-abs(dot(n,v)),2.2);float d=acos(clamp(dot(p,at),-1.,1.));float r=exp(-pow((d-(1.-hit)*2.2)*7.,2.))*hit;float s=.05*ss(.94,1.,sin(p.y*16.-t*2.));gl_FragColor=vec4(mix(vec3(.2,.5,1.),vec3(1.,.42,.2),r),clamp(f*.85+.17+r*.8+s,0.,.92));}'
   })); vault.add(dome); dome.renderOrder = 3;
   const foes = [0, 1, 2].map(i => { const m = new Mesh(new IcosahedronGeometry(.23, 0), plain(C.red, { flatShading: true, emissive: C.red, emissiveIntensity: .25 })); m.castShadow = true; vault.add(m); return { m, t0: i * -.62, dir: new Vector3(), out: new Vector3(), hit: false, n: i }; });
   const aim = f => { const a = f.n * 2.399 + .5; f.n += 3; f.dir.set(Math.cos(a), .75 + (f.n % 4) * .14, Math.abs(Math.sin(a)) * 1.1 - .1).normalize(); f.out.set(f.dir.x * 1.2 + f.dir.z * .8, 1.1, f.dir.z * 1.2 - f.dir.x * .8).normalize(); f.hit = false; }; foes.forEach(aim);
@@ -164,6 +143,31 @@ export function mount(stage, opts = {}) {
   const tram = new Group(); for (const x of [-1.35, 1.35]) { const k = new Kit(); k.box(2.55, .85, .8, C.red, x, .12, 0, .16).box(2.3, .34, .84, C.glass2, x, .46, 0, .05); tram.add(k.mesh(mat)); } scene.add(tram);
   const clouds = [[-9, 9.5, -7, 1], [7, 11, -9, 1.2], [1, 10, 5, .7]].map(([x, y, z, s], i) => { const k = new Kit(); [[0, 0, 0, 1], [1, -.1, .1, .75], [-1, -.12, 0, .7], [.4, .4, -.1, .7]].forEach(([a, b, c, r]) => k.add(new IcosahedronGeometry(r, 3), C.white, a, b, c)); const m = k.mesh(new MeshStandardMaterial({ color: '#fff', roughness: 1, emissive: '#fff', emissiveIntensity: .55 })); m.receiveShadow = false; m.position.set(x, y, z); m.scale.setScalar(s); scene.add(m); return [m, x, i]; });
 
+  // hot air balloon with the real mark, street lamps, headlights, fireworks
+  const bal = new Group(); { const k = new Kit(); for (let i = 0; i < 12; i++) { const g = new SphereGeometry(1.25, 5, 22, i / 12 * Math.PI * 2, Math.PI / 6 + .001, 0, Math.PI * .8); g.scale(1, 1.12, 1); k.add(g, i % 2 ? C.orange : C.cream); } k.add(new CylinderGeometry(.74, .42, .5, 24, 1, true), C.orange, 0, -1.24, 0); k.box(.5, .36, .5, C.trunk, 0, -2.2, 0, .06); for (const [x, z] of [[.2, .2], [-.2, .2], [.2, -.2], [-.2, -.2]]) k.add(new CylinderGeometry(.012, .012, .5, 5), C.ink, x, -1.62, z); const m = k.mesh(new MeshStandardMaterial({ vertexColors: true, roughness: .6, side: DoubleSide, emissive: '#ff7a3a', emissiveIntensity: 0 })); bal.add(m); bal.m = m.material; scene.add(bal); }
+  logo('/essetech-mark.png', .95, 1.28, 0, .1, 1.3, 0, bal); logo('/essetech-mark.png', .95, 1.28, 0, .1, -1.3, Math.PI, bal);
+  const glowTex = c => new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { c: { value: new Color(c) }, lit }, vertexShader: 'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform float lit;varying vec2 v;void main(){gl_FragColor=vec4(c,lit*.85*pow(max(0.,1.-length(v)),1.8));}' });
+  const lampM = glowTex('#ffb45e'), posts = new Kit(), heads = new MeshStandardMaterial({ color: '#fff3d6', emissive: '#ffc268', emissiveIntensity: 0 });
+  for (let i = 0; i < 14; i++) { loop.getPointAt((i + .5) / 14, P); loop.getTangentAt((i + .5) / 14, T); const x = P.x + T.z * 1.15, z = P.z - T.x * 1.15; posts.add(new CylinderGeometry(.03, .04, 1.1, 6), C.ink, x, .55, z); const h = new Mesh(new SphereGeometry(.11, 10, 8), heads); h.position.set(x, 1.14, z); const g = new Mesh(new PlaneGeometry(3.4, 3.4), lampM); g.rotation.x = -Math.PI / 2; g.position.set(x, .06, z); scene.add(h, g); }
+  scene.add(posts.mesh(mat));
+  [van, ...cars.map(c => c[0])].forEach((m, i) => { const b = new Mesh(new PlaneGeometry(2.6, 1.3), glowTex('#ffe2a0')); b.rotation.x = -Math.PI / 2; b.position.set(i ? 1.7 : 1.9, .05, 0); m.add(b); });
+  const FN = small ? 700 : 1500, fp = new Float32Array(FN * 3), fc = new Float32Array(FN * 3), fv = new Float32Array(FN * 3), fl = new Float32Array(FN), fg = new BufferGeometry();
+  fg.setAttribute('position', new BufferAttribute(fp, 3)); fg.setAttribute('color', new BufferAttribute(fc, 3)); fg.setAttribute('life', new BufferAttribute(fl, 1));
+  const fire = new Points(fg, new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { px: { value: 1 } }, vertexShader: SS + 'attribute vec3 color;attribute float life;uniform float px;varying vec4 c;void main(){c=vec4(color,ss(0.,.5,life));vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=life>0.?px*(.35+life*.65)/-m.z:0.;}', fragmentShader: SS + 'varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(c.rgb,vec3(1.),ss(.45,0.,d)*.7),c.a*pow(max(0.,1.-d),1.2));}' })); fire.frustumCulled = false; scene.add(fire);
+  const FC = ['#ff7a3a', '#ffd166', '#7fb8ff', '#ff6f9c', '#7deab8', '#c9a0ff'].map(c => new Color(c)); let fi = 0, boom = 0;
+  function burst() { const x = (Math.random() - .5) * 22, y = 6.5 + Math.random() * 3.2, z = -3 - Math.random() * 7, c = FC[Math.random() * 6 | 0], c2 = FC[Math.random() * 6 | 0], v = 4.6 + Math.random() * 2.6, n = small ? 90 : 170; for (let i = 0; i < n; i++) { const j = fi = (fi + 1) % FN, u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = Math.sqrt(1 - u * u), w = v * (i % 3 ? 1 : .55), k = i % 3 ? c : c2; fp.set([x, y, z], j * 3); fv.set([Math.cos(a) * r * w, u * w, Math.sin(a) * r * w], j * 3); fc.set([k.r, k.g, k.b], j * 3); fl[j] = 1.1 + Math.random() * .7; } }
+  const DAY = { s: new Color('#fff0d6'), n: new Color('#8ea6ff'), h: new Color('#dcecff'), hn: new Color('#5a6cd0') }; let night = 0, dusk = 0, laps = 0;
+  function atmosphere(dt, t) {
+    // night falls on the way round the tour; the wide shot at the end gets the fireworks, then dawn
+    const dark = cur ? cur > 2 : laps > 0 && hold < 7.5; dusk = clamp(dusk + (dark ? dt : -dt) / 2.4); night = dusk * dusk * (3 - 2 * dusk); lit.value = night;
+    sun.intensity = 2.5 - night * 1.45; sun.color.lerpColors(DAY.s, DAY.n, night); sky.intensity = 1.45 - night * .5; sky.color.lerpColors(DAY.h, DAY.hn, night); heads.emissiveIntensity = night * 3;
+    stage.style.setProperty('--night', night.toFixed(3));
+    const q = t * .11; bal.position.set(Math.sin(q) * 11, 9.2 + Math.sin(t * .5) * .5, -1 + Math.cos(q) * 6); bal.rotation.y = t * .12; bal.m.emissiveIntensity = night * (.35 + .15 * Math.sin(t * 5)); bal.scale.setScalar(ease(clamp((t - 1.4) / 1.2)) * .95 + .001);
+    boom -= dt; if (night > .7 && !cur && boom <= 0) { burst(); if (Math.random() < .4) burst(); boom = .35 + Math.random() * .6; }
+    for (let i = 0; i < FN; i++) if (fl[i] > 0) { fl[i] -= dt * .85; const d = Math.exp(-dt * 1.7); fv[i * 3] *= d; fv[i * 3 + 1] = fv[i * 3 + 1] * d - dt * 1.9; fv[i * 3 + 2] *= d; for (let k = 0; k < 3; k++) fp[i * 3 + k] += fv[i * 3 + k] * dt; }
+    for (const n of ['position', 'color', 'life']) fg.attributes[n].needsUpdate = true; fire.material.uniforms.px.value = H * 1.7 * Math.min(dpr, 1.5);
+  }
+
   // ---------- camera tour ----------
   const V = (x, y, z) => new Vector3(x, y, z);
   const VIEW = [ // target, distance, turn, tilt, bubble anchor
@@ -179,7 +183,6 @@ export function mount(stage, opts = {}) {
   function go(i, byUser) { cur = i; hold = 0; spinTo = 0; if (byUser) user = 14; chips.forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.site === i))); bubble.classList.remove('on'); if (i) { bubble.textContent = chips.find(c => +c.dataset.site === i).dataset.say; setTimeout(() => cur === i && bubble.classList.add('on'), still ? 0 : 900); } opts.onSite && opts.onSite(i, byUser); if (still) { snap(); draw(); } }
   let spinTo = 0; const snap = () => { const v = VIEW[cur]; now.t.copy(v.t); now.d = v.d; now.a = v.a; now.e = v.e; };
 
-  let W = 0, H = 0;
   function size() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (still) draw(); }
   function camera(dt, T) {
     const v = VIEW[cur], k = 1 - Math.exp(-dt * 1.9);
@@ -194,7 +197,7 @@ export function mount(stage, opts = {}) {
   let T0 = 0, vs = .9, wait = 0, fixed = 0, broke = true, towerT = 0, hit = 0;
   const STOP = .115, put = (m, s, lane) => { s = ((s % 1) + 1) % 1; loop.getPointAt(s, P); loop.getTangentAt(s, T); m.position.set(P.x - T.z * lane, .02, P.z + T.x * lane); m.rotation.y = Math.atan2(-T.z, T.x); };
   function step(dt) {
-    T0 += dt; const t = T0;
+    T0 += dt; const t = T0; atmosphere(dt, t);
     rise.forEach(([g, d]) => { const q = back(clamp((t - d * 1.5) / .9)); g.scale.set(.6 + .4 * clamp(q), Math.max(q, .001), .6 + .4 * clamp(q)); });
     if (t < 3.6) trees(t);
     // van: does laps, stops at the busy office and clears the alert
@@ -226,11 +229,11 @@ export function mount(stage, opts = {}) {
     const raw = (n - last) / 1000; last = n; acc += raw; if (small && acc < 1 / 45) return; const dt = Math.min(acc, .05); acc = 0;
     // can't keep up: fewer pixels, then fixed shadows, then a still picture
     if (++seen > 12 && raw < 1) { slow = slow * .92 + raw * .08; if (seen > 40 && slow > .03) { seen = 0; slow = .016; if (++level === 1) { dpr = Math.min(dpr, 1); resize(); } else if (level === 2) { dpr = .8; resize(); renderer.shadowMap.autoUpdate = T0 < 4; } else { freeze(); return; } } }
-    hold += dt; user = Math.max(0, user - dt); if (!drag && !user && hold > (cur ? 5.2 : 4.6)) go(cur >= 5 ? 0 : cur + 1);
+    hold += dt; user = Math.max(0, user - dt); if (!drag && !user && hold > (cur ? 5.2 : laps ? 11 : 4.6)) { if (cur >= 5) laps++; go(cur >= 5 ? 0 : cur + 1); }
     step(dt); camera(dt, T0); draw();
   }
   const resize = () => { renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); };
-  function settle() { for (let i = 0; i < 120; i++) step(.05); trees(9); snap(); }
+  function settle() { T0 = 0; for (let i = 0; i < 120; i++) step(.05); trees(9); snap(); }
   function freeze() { run = false; cancelAnimationFrame(raf); still = true; settle(); renderer.shadowMap.needsUpdate = true; draw(); }
   const play = on => { if (still) { if (on) draw(); return; } if (on === run) return; run = on; if (on) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf); };
   let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; play(vis && !document.hidden); }, { rootMargin: '60px' }).observe(stage);
@@ -246,9 +249,9 @@ export function mount(stage, opts = {}) {
     ray.setFromCamera(new Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
     const o = ray.ray.origin, d = ray.ray.direction, k = (1.4 - o.y) / d.y, x = o.x + d.x * k, z = o.z + d.z * k; let b = null, bd = 3.2; near.forEach(n => { const q = Math.hypot(n[0] - x, n[1] - z); if (q < bd) { bd = q; b = n[2]; } }); go(b && b !== cur ? b : 0, true);
   });
-  chips.forEach(c => c.addEventListener('click', () => go(+c.dataset.site === cur ? 0 : +c.dataset.site, true)));
+  chips.forEach(c => c.addEventListener('click', () => go(+c.dataset.site === cur && user ? 0 : +c.dataset.site, true)));
 
   if (still) settle();
   size(); if (!still) { step(0); trees(0); } stage.classList.add('ready');
-  return { go, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr, slow, cur, T0, level, still }) };
+  return { go, night: () => { laps = 1; go(0); hold = 0; dusk = .6; }, info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr, slow, cur, T0, level, still }) };
 }

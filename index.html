@@ -660,9 +660,9 @@
         .mobile-sub-link:hover,.mobile-sub-link:active{background:rgba(232,68,37,0.1);color:#fff}
         .mobile-sub-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,rgba(78,106,175,0.22),rgba(232,68,37,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:rgba(255,255,255,0.85)}
     </style>
-    <link rel="stylesheet" href="/home-motion.css?v=1">
+    <link rel="stylesheet" href="/home-motion.css?v=2">
     <script>document.documentElement.classList.add('js')</script>
-    <script defer src="/home-motion.js?v=1"></script>
+    <script defer src="/home-motion.js?v=2"></script>
     <script defer src="/site.js"></script>
     <script>try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('essetech-intro')){sessionStorage.setItem('essetech-intro','1');document.documentElement.classList.add('intro')}}catch(e){}</script>
     <script defer src="/screens.js?v=2"></script>
@@ -982,6 +982,11 @@
                 </div>
             </div>
         </div>
+        <div class="crew" role="group" aria-label="Moving 3D model of four AI employees at work">
+            <canvas aria-hidden="true"></canvas>
+            <div class="town-tag" aria-hidden="true"></div>
+            <div class="town-nav"><button type="button" data-job="1" data-say="Chases every quote until there's an answer." aria-pressed="false">Follow-ups</button><button type="button" data-job="2" data-say="Reads the whole tender and marks what matters." aria-pressed="false">Tender reader</button><button type="button" data-job="3" data-say="Every email lands in the right tray." aria-pressed="false">Inbox sorter</button><button type="button" data-job="4" data-say="Your numbers, ready before you sit down." aria-pressed="false">Monday report</button></div>
+        </div>
     </section>
 
     <!-- ===== HOW IT WORKS ===== -->
@@ -1025,6 +1030,8 @@
             </div>
         </div>
     </section>
+
+    <div class="ribbons" aria-hidden="true"><div class="rb rb-a"><div class="rb-t"><span>Managed IT</span><i></i><span>AI employees</span><i></i><span>Cybersecurity</span><i></i><span>Microsoft 365</span><i></i><span>Websites</span><i></i><span>Cloud</span><i></i><span>Copilot setup</span><i></i><span>Managed IT</span><i></i><span>AI employees</span><i></i><span>Cybersecurity</span><i></i><span>Microsoft 365</span><i></i><span>Websites</span><i></i><span>Cloud</span><i></i><span>Copilot setup</span><i></i><span>Managed IT</span><i></i><span>AI employees</span><i></i><span>Cybersecurity</span><i></i><span>Microsoft 365</span><i></i><span>Websites</span><i></i><span>Cloud</span><i></i><span>Copilot setup</span><i></i><span>Managed IT</span><i></i><span>AI employees</span><i></i><span>Cybersecurity</span><i></i><span>Microsoft 365</span><i></i><span>Websites</span><i></i><span>Cloud</span><i></i><span>Copilot setup</span><i></i></div></div><div class="rb rb-b"><div class="rb-t"><span>Copilot setup</span><i></i><span>Cloud</span><i></i><span>Websites</span><i></i><span>Microsoft 365</span><i></i><span>Cybersecurity</span><i></i><span>AI employees</span><i></i><span>Managed IT</span><i></i><span>Copilot setup</span><i></i><span>Cloud</span><i></i><span>Websites</span><i></i><span>Microsoft 365</span><i></i><span>Cybersecurity</span><i></i><span>AI employees</span><i></i><span>Managed IT</span><i></i><span>Copilot setup</span><i></i><span>Cloud</span><i></i><span>Websites</span><i></i><span>Microsoft 365</span><i></i><span>Cybersecurity</span><i></i><span>AI employees</span><i></i><span>Managed IT</span><i></i><span>Copilot setup</span><i></i><span>Cloud</span><i></i><span>Websites</span><i></i><span>Microsoft 365</span><i></i><span>Cybersecurity</span><i></i><span>AI employees</span><i></i><span>Managed IT</span><i></i></div></div></div>
 
     <!-- ===== AI ASSISTANT TOOL (MCP) ===== -->
     <section id="ai-tools" class="sec sec-navy" style="--px:10%;--py:15%;--qx:100%;--qy:85%">
@@ -1273,7 +1280,8 @@
     </section>
 
     <!-- ===== FINAL CTA ===== -->
-    <section class="sec sec-fire">
+    <section class="sec sec-fire" id="ride">
+        <div class="wave" aria-hidden="true"><canvas></canvas></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rv" data-view>
                 <h2 class="h2x">Ready to put AI to work<br>&mdash; and stop worrying about IT?</h2>
