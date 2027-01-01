@@ -37,6 +37,9 @@ const SERVICES = {
   support: 'IT Support',
   fractional: 'Fractional IT Manager',
   web: 'Web Design',
+  security: 'Cyber security',
+  cloud: 'Cloud and Microsoft 365',
+  automation: 'AI and automation',
   other: 'Not sure / Other',
 };
 
@@ -109,6 +112,7 @@ module.exports = async function handler(req, res) {
     .map(([k, v]) => [k, v.trim().slice(0, 5000)]);
   const get = (k) => (fields.find(([key]) => key === k) || [])[1] || '';
 
+  // Last name is optional: a first name on its own is enough.
   const who = get('name') || [get('firstName'), get('lastName')].filter(Boolean).join(' ');
   const phone = get('phone');
   const email = get('email');

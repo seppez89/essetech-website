@@ -42,7 +42,7 @@
         form.appendChild(input);
       });
       var service = form.querySelector('[name="service"]');
-      if (service && ['ai', 'support', 'managed', 'web', 'other'].indexOf(params.get('service')) !== -1) service.value = params.get('service');
+      if (service && ['ai', 'support', 'managed', 'web', 'other', 'security', 'cloud', 'automation', 'fractional'].indexOf(params.get('service')) !== -1) service.value = params.get('service');
       if (params.get('topic') === 'transition') {
         var transitionMessage = form.querySelector('[name="message"]');
         if (transitionMessage) transitionMessage.placeholder = 'Tell us your staff and site count, core systems, current renewal or notice dates and what needs to improve. Please do not include passwords or confidential records.';

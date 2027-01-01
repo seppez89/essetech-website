@@ -668,6 +668,16 @@
     <script defer src="/screens.js?v=2"></script>
     <script defer src="/hero-corridor.js?v=3"></script>
     <script defer src="/typewriter.js?v=2"></script>
+    <style>
+        /* Enquiry fixes, Jan 2027: mobile homepage call to action on the first screen */
+        .hd-mobile-cta{display:none}
+        @media (max-width:767px){
+            .hd-mobile-cta{order:2;display:flex;flex-direction:column;gap:10px;width:calc(100% - 32px);max-width:420px;margin:18px auto 0;position:relative;z-index:5}
+            .hd-mobile-cta .hd-btn{width:100%}
+            .hd-trio{order:3}
+            .hd-card{order:4}
+        }
+    </style>
 </head>
 <body class="bg-white text-gray-800 antialiased overflow-x-hidden">
     <div class="intro-ov" id="intro" aria-hidden="true">
@@ -820,6 +830,7 @@
                 <a href="/pricing-adelaide.html" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Pricing</a>
                 <a href="/kits/" class="mobile-link text-lg font-medium text-white/90 hover:text-fire-400 transition-colors">Kits</a>
                 <a href="#contact" class="mobile-link btn-shimmer inline-flex items-center justify-center gap-2 bg-fire-500 text-white px-6 py-3 rounded-full text-base font-semibold mt-4">Talk to Essetech</a>
+                <a href="tel:0404311791" class="mobile-link inline-flex items-center justify-center gap-2 border border-white/25 text-white px-6 py-3 rounded-full text-base font-semibold mt-1">Call 0404 311 791</a>
             </nav>
         </div>
     </header>
@@ -856,6 +867,17 @@
                 <span class="hd-slot"><span class="hd-boring">BORING</span><i class="hd-strike"></i><span class="hd-stamp">AUTOMATED<svg fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span></span>
                 <span class="hd-stuff">STUFF</span>
             </p>
+
+            <!-- Mobile only: a way to act on the first screen -->
+            <div class="hd-mobile-cta">
+                <a href="#contact" class="btn-shimmer hd-btn hd-btn-fire">Book a free IT check
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="tel:0404311791" class="hd-btn hd-btn-ghost">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.2 1.06a11.04 11.04 0 005.516 5.516l1.06-2.2a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Call 0404 311 791
+                </a>
+            </div>
 
             <div class="hd-trio">
                 <div class="hd-halo hd-layer" aria-hidden="true"></div>
@@ -1349,7 +1371,7 @@
             <div class="contact-grid">
                 <div class="rv" data-view>
                     <span class="eyebrow">Get in Touch</span>
-                    <h2 class="h2x">Let's talk about <span class="gradient-text">AI &amp; your IT</span></h2>
+                    <h2 class="h2x">Tell us <span class="gradient-text">what you need</span></h2>
                     <p class="lede">Whether you're ready to bring AI into the business, need full managed services, or just want a reliable IT partner to call when things go wrong &mdash; we're here.</p>
                     <div class="reach">
                         <div class="reach-row"><div class="ico ico-navy"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div><div class="reach-k">Email</div><a href="mailto:support@essetech.com.au" class="reach-v">support@essetech.com.au</a></div></div>
@@ -1362,7 +1384,7 @@
                 <div class="rv" data-view style="--d:.12s">
                     <div class="card form-card">
                         <h3 class="h3x">Book a free consultation</h3>
-                        <p class="body">Fill in your details and we'll get back to you within one business day.</p>
+                        <p class="body">We reply within one business day. The first conversation is free.</p>
                         <form id="contactForm" action="/api/enquiry" method="POST" class="form-stack">
                             <input type="hidden" name="_subject" value="New enquiry from essetech.com.au">
                             <input type="hidden" name="_captcha" value="false">
@@ -1370,16 +1392,16 @@
                             <input type="text" name="_honey" style="display:none">
                             <div class="grid sm:grid-cols-2 gap-5">
                                 <div><label for="firstName" class="fld">First name</label><input type="text" id="firstName" name="firstName" required class="inp" placeholder="John"></div>
-                                <div><label for="lastName" class="fld">Last name</label><input type="text" id="lastName" name="lastName" required class="inp" placeholder="Smith"></div>
+                                <div><label for="lastName" class="fld">Last name (optional)</label><input type="text" id="lastName" name="lastName" class="inp" placeholder="Smith"></div>
                             </div>
                             <div><label for="email" class="fld">Email</label><input type="email" id="email" name="email" required class="inp" placeholder="john@company.com.au"></div>
                             <div><label for="phone" class="fld">Phone</label><input type="tel" id="phone" name="phone" class="inp" placeholder="04XX XXX XXX"></div>
                             <div><label for="business" class="fld">Business name (optional)</label><input id="business" name="business" autocomplete="organization" class="inp" placeholder="Your business or organisation"></div>
                             <div><label for="businessLocation" class="fld">Business location (optional)</label><input id="businessLocation" name="businessLocation" class="inp" placeholder="City, state, or teams across multiple locations"></div>
-                            <div><label for="service" class="fld">What are you interested in?</label><select id="service" name="service" class="inp"><option value="">Select a service...</option><option value="ai">AI Enablement / AI Implementation</option><option value="managed">Managed IT Services</option><option value="support">IT Support</option><option value="web">Web Design</option><option value="other">Not sure / Other</option></select></div>
+                            <div><label for="service" class="fld">What are you interested in?</label><select id="service" name="service" class="inp"><option value="">Select a service...</option><option value="ai">AI Enablement / AI Implementation</option><option value="managed">Managed IT Services</option><option value="support">IT Support</option><option value="web">Web Design</option><option value="security">Cyber security</option><option value="cloud">Cloud and Microsoft 365</option><option value="automation">AI and automation</option><option value="other">Not sure / Other</option></select></div>
                             <div><label for="message" class="fld">Message</label><textarea id="message" name="message" rows="4" class="inp" placeholder="Tell us about your business and what you need help with..."></textarea></div>
                             <button type="submit" class="btn btn-fire">Send Message <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></button>
-                            <p class="fine">We'll respond within one business day. No spam, ever. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+                            <p class="fine">We reply within one business day. The first conversation is free. No spam, ever. See our <a href="/privacy.html">Privacy Policy</a>.</p>
                         </form>
                     </div>
                 </div>
