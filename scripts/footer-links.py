@@ -50,6 +50,7 @@ LINKS = [
     ("/it-for-not-for-profits-adelaide.html", "IT for Not-for-Profits"),
     ("/real-estate-website-adelaide", "Real Estate Websites"),
     ("/cafe-website-adelaide", "Cafe and Hospitality Websites"),
+    ("/app-development/", "App Development"),
     ("/kits/", "AI Kits and Templates"),
     ("/kits/free/", "Free Tools and Guides"),
     ("https://tradeautomations.com.au/", "Free Playbooks for Tradies"),

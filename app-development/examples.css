@@ -1,0 +1,113 @@
+/* Moving example apps, used on /app-development/ and on the homepage. Markup: scripts/app_examples.py.
+   Each screen loops by itself. content-visibility stops the loops while a tile is off screen. */
+@property --xn{syntax:"<integer>";inherits:true;initial-value:0}
+.xas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) clamp(18px,2vw,28px);outline-offset:8px}
+.xa{margin:0;min-width:0}
+.xa h3,.xa h4{font:700 clamp(1.3rem,1.7vw,1.5rem)/1.18 "Space Grotesk","Space Grotesk Fallback",Inter,sans-serif;letter-spacing:-.02em;color:#111a33;margin:20px 0 8px}
+.xa>p{margin:0;color:#3c4560;font-size:1rem;line-height:1.6}
+.xt{--e:cubic-bezier(.2,.8,.2,1);background:var(--t);height:344px;border-radius:28px;overflow:hidden;position:relative;display:grid;justify-items:center;align-items:start;padding-top:36px;perspective:1100px;content-visibility:auto;contain-intrinsic-size:auto 344px;font-family:Inter,"Inter Fallback",system-ui,sans-serif}
+.xp{width:236px;height:480px;border-radius:38px;background:#0b0f1d;padding:8px;box-shadow:0 0 0 1.5px #3b4360,0 34px 60px -14px rgba(17,26,51,.5);animation:xsway 8s ease-in-out infinite alternate;flex:none}
+.xa:nth-child(even) .xp{animation-delay:-5s}.xa:nth-child(3n) .xp{animation-delay:-2.5s}
+@keyframes xsway{from{transform:rotateY(-13deg) rotateX(5deg) rotate(-1.5deg)}to{transform:rotateY(11deg) rotateX(1deg) rotate(1.5deg) translateY(-7px)}}
+.xs{position:relative;height:100%;border-radius:31px;overflow:hidden;background:#f3f4f8;color:#111a33;font-size:11.5px;line-height:1.35}
+.xs small{display:block;font-size:1em;font-weight:600}
+.xsb{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:9px 20px 0;color:#fff;font-weight:700;font-size:10px}
+.xsb em{width:62px;height:18px;border-radius:99px;background:#000}
+.xh{background:var(--x);color:#fff;padding:36px 16px 14px;border-radius:0 0 20px 20px}.xh small{opacity:.95}
+.xh b{font:700 19px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.xb{padding:11px 12px;display:grid;gap:7px}
+.xr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:8px 10px;font-weight:600;box-shadow:0 1px 5px rgba(17,26,51,.07)}
+.xk{width:17px;height:17px;border-radius:50%;border:1.5px solid #c6cad6;flex:none;position:relative}
+.xk svg{position:absolute;inset:-1.5px;width:17px;height:17px;border-radius:50%;background:#1c8a4b;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:xpop 9s infinite both;animation-delay:calc(var(--i,0)*.55s)}
+@keyframes xpop{0%,9%{transform:scale(0)}13%{transform:scale(1.25)}15%,90%{transform:scale(1)}94%,100%{transform:scale(0)}}
+.xsw{display:grid}.xsw span{grid-area:1/1;border-radius:11px;padding:9px 10px;font-weight:700;text-align:center}
+.xsw .a{background:#ffe7ae;color:#5b3c00;animation:xoff 9s infinite both}.xsw .b{background:#1c8a4b;color:#fff;animation:xon 9s infinite both}
+@keyframes xoff{0%,54%{opacity:1;transform:none}58%,97%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes xon{0%,55%{opacity:0;transform:scale(.9)}60%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+/* stock count */
+.xcam{position:absolute;inset:0;background:linear-gradient(#2a3452,#1a2340);padding:38px 14px 0}
+.xn{display:flex;align-items:baseline;gap:7px;color:#fff;margin-bottom:6px}.xn b{font:700 34px/1 "Space Grotesk",Inter,sans-serif;animation:xcount 9s infinite both;counter-reset:xn var(--xn)}.xn b:after{content:counter(xn)}
+@keyframes xcount{0%,8%{--xn:0}58%,94%{--xn:9}95%,100%{--xn:0}}
+.xsh{display:flex;align-items:flex-end;gap:5%;height:64px;padding:0 4px;border-bottom:6px solid #55618a;margin-bottom:4px}
+.xsh u{width:var(--w);height:42px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.22) 0 22%,transparent 22%),var(--c);position:relative;text-decoration:none}
+.xsh u:nth-child(2){height:50px}.xsh u:nth-child(3n){height:36px}
+.xsh u:after{content:"";position:absolute;inset:-5px;border:2.5px solid #7dffb0;border-radius:8px;animation:xbox 9s infinite both;animation-delay:calc(var(--i)*.5s)}
+@keyframes xbox{0%,7%{opacity:0;transform:scale(1.35)}11%,48%{opacity:1;transform:none}54%,100%{opacity:0;transform:none}}
+.xline{position:absolute;left:0;right:0;top:78px;height:44px;background:linear-gradient(transparent,rgba(125,255,176,.34));border-bottom:2px solid #7dffb0;animation:xscan 9s linear infinite both}
+@keyframes xscan{0%,5%{transform:translateY(0);opacity:0}8%{opacity:1}54%{transform:translateY(190px);opacity:1}58%,100%{transform:translateY(190px);opacity:0}}
+/* training */
+.xbar{height:6px;border-radius:9px;background:rgba(255,255,255,.35);margin-top:10px;overflow:hidden}.xbar i{display:block;height:100%;background:#fff;border-radius:9px;transform-origin:0 50%;animation:xfill 9s infinite both}
+@keyframes xfill{0%,26%{transform:scaleX(.42)}36%,94%{transform:scaleX(.6)}100%{transform:scaleX(.42)}}
+.xq{margin:2px 2px 0;font-weight:700}.xo{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:11px;padding:8px 10px;font-weight:600;box-shadow:0 1px 5px rgba(17,26,51,.07)}
+.xo .xk{border-color:transparent}.xo .xk svg{animation-delay:1.3s}.xo.ok{animation:xright 9s infinite both}
+@keyframes xright{0%,22%{background:#fff;box-shadow:0 1px 5px rgba(17,26,51,.07)}27%,94%{background:#d9f5e4;box-shadow:0 0 0 2px #1c8a4b}100%{background:#fff}}
+.xdone,.xok{background:#1c8a4b;color:#fff;border-radius:11px;padding:9px 10px;font-weight:700;text-align:center;animation:xon 9s infinite both;animation-delay:-1.4s}
+/* orders */
+.xcard{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:13px;padding:11px;box-shadow:0 1px 5px rgba(17,26,51,.07)}.xcard small{color:#4a5270}
+.xbtn{background:var(--x);color:#fff;border-radius:11px;padding:10px;text-align:center;font-weight:700;animation:xtap 9s infinite both}
+@keyframes xtap{0%,30%{transform:none}33%{transform:scale(.93)}37%,100%{transform:none}}
+.xpts{background:#fff;border-radius:13px;padding:10px;font-weight:700}.xpts div{display:flex;gap:4px;margin-top:7px}.xpts i{flex:1;height:10px;border-radius:9px;background:#e3e5ec;position:relative;overflow:hidden}
+.xpts i:nth-child(-n+8):after{content:"";position:absolute;inset:0;background:#ffb400;animation:xpop 9s infinite both;animation-delay:calc(var(--i)*.14s)}
+.xpop{position:absolute;left:9px;right:9px;top:33px;z-index:4;background:#fff;border-radius:15px;padding:11px 13px;box-shadow:0 14px 30px rgba(17,26,51,.34);animation:xdrop 9s infinite both}.xpop small{color:#4a5270;font-weight:500}
+@keyframes xdrop{0%,42%{transform:translateY(-130px)}47%,86%{transform:none}92%,100%{transform:translateY(-130px)}}
+/* approvals */
+.xdoc{background:#fff;border-radius:13px;padding:12px;box-shadow:0 1px 5px rgba(17,26,51,.07)}.xdoc p{height:6px;border-radius:9px;background:#e3e5ec;margin:8px 0 0}
+.xdoc svg{display:block;width:100%;height:58px;margin-top:8px;border-top:1px dashed #c6cad6}.xdoc path{fill:none;stroke:#1f3f9e;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;animation:xsign 9s infinite both}
+@keyframes xsign{0%,12%{stroke-dashoffset:1}44%,94%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+/* quotes */
+.xr.p{animation:xrow 9s infinite both;animation-delay:calc(var(--i)*.7s)}
+@keyframes xrow{0%,6%{opacity:0;transform:translateX(26px)}11%,84%{opacity:1;transform:none}88%,100%{opacity:0;transform:none}}
+.xtot{display:flex;justify-content:space-between;align-items:baseline;padding:5px 4px;font-weight:700}.xtot b{font:700 23px/1 "Space Grotesk",Inter,sans-serif}.xtot b:after{content:"$0";animation:xsumt 9s steps(1) infinite both}
+@keyframes xsumt{0%{content:"$0"}9%{content:"$2,150"}17%{content:"$3,990"}25%{content:"$4,860"}88%,100%{content:"$4,860"}}
+@media(max-width:900px){
+ /* one row you swipe */
+ .xas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(50% - 50vw);padding:4px max(16px,calc(50vw - 50%)) 18px;scroll-padding-left:max(20px,5vw);scrollbar-width:thin;scrollbar-color:#9aa1b5 transparent}
+ .xa{flex:0 0 min(80vw,320px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){
+ .xt *,.xt *:after{animation:none!important}.xsw .a,.xline,.xpop{display:none}.xn b{--xn:9}.xtot b:after{content:"$4,860"}
+}
+
+/* Homepage: apps panel, above the services cards */
+.ahm{--ink:#111a33}
+.ahm-p{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:#ffc93c;color:#111a33;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);box-shadow:0 10px 0 -1px #e0a91c,0 44px 64px -34px rgba(90,60,0,.55)}
+.ahm-p:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 60%,#ffe49b 0 17%,transparent 17.2%),radial-gradient(circle at 78% 60%,#ffdb7d 0 30%,transparent 30.2%),radial-gradient(circle at 78% 60%,#ffd25a 0 45%,transparent 45.2%)}
+.ahm-t{padding:clamp(30px,4.6vw,60px)}
+.ahm-t .k{margin:0 0 14px;font:700 1.06rem/1.3 "Space Grotesk",Inter,sans-serif}
+.ahm-t h2{margin:0;font:700 clamp(2.15rem,4.6vw,3.6rem)/1 "Space Grotesk","Space Grotesk Fallback",Inter,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.ahm-t .l{margin:18px 0 26px;font-size:1.1rem;line-height:1.55;color:#1d2540;max-width:33em}
+.ahm-a{list-style:none;margin:0 0 28px;padding:0;border-top:2px solid #111a33}
+.ahm-a li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(17,26,51,.28)}
+.ahm-a img.i{width:60px;height:60px;border-radius:15px}
+.ahm-a b{display:block;font:700 1.24rem/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}.ahm-a span{display:block;font-size:.98rem;line-height:1.45;margin-top:3px}
+.ahm-a a{display:block;transition:transform .25s}.ahm-a a:hover{transform:translateY(-3px)}.ahm-a a img{height:48px;width:auto;display:block}
+.ahm-c{display:flex;flex-wrap:wrap;gap:12px}
+.ahm-c .ln{color:#111a33;box-shadow:inset 0 0 0 2px #111a33}.ahm-c .ln:hover{background:rgba(17,26,51,.08)}
+.ahm-s{position:relative;min-height:560px;perspective:1400px}
+.ahm-s div{position:absolute;width:236px;aspect-ratio:300/632;border-radius:39px;padding:8px;background:#0b0f1d;box-shadow:0 0 0 1.5px #3b4360,0 44px 70px -18px rgba(60,36,0,.6);left:50%;top:50%}
+.ahm-s img{width:100%;height:100%;object-fit:cover;border-radius:32px;display:block}
+.ahm-s .b{margin:-274px 0 0 -12px;animation:ahmb 9s ease-in-out infinite alternate}
+.ahm-s .f{margin:-222px 0 0 -212px;animation:ahmf 9s ease-in-out infinite alternate}
+@keyframes ahmf{from{transform:rotateY(16deg) rotateX(4deg) rotate(-6deg)}to{transform:rotateY(4deg) rotateX(1deg) rotate(-3deg) translateY(-14px)}}
+@keyframes ahmb{from{transform:rotateY(-20deg) rotateX(5deg) rotate(7deg)}to{transform:rotateY(-8deg) rotateX(1deg) rotate(4deg) translateY(12px)}}
+.ahm-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 30px;margin:clamp(44px,5vw,64px) 0 26px}
+.ahm-h h3{margin:0;font:700 clamp(1.6rem,3vw,2.3rem)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;color:#0b1226}.ahm-h p{margin:0;color:#4b5468}
+/* the fourth service card */
+@media(min-width:768px){#services .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#services .svc .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}}
+@media(min-width:768px) and (max-width:1023px){#services .svc .ticks{grid-template-columns:minmax(0,1fr)}}
+.mini-app{background:radial-gradient(70% 90% at 80% 0%,#fff3cd,transparent 70%),linear-gradient(160deg,#ffd76a,#f6b21a)}
+.mini-app .ma-p{position:absolute;left:50%;top:22px;width:150px;height:300px;margin-left:-75px;border-radius:26px;background:#0b0f1d;padding:6px;box-shadow:0 22px 34px -12px rgba(70,44,0,.6);transform:rotate(-4deg)}
+.mini-app .ma-s{height:100%;border-radius:20px;background:#fff;overflow:hidden;padding:26px 12px 0;position:relative}
+.mini-app .ma-s:before{content:"";position:absolute;left:50%;top:7px;width:44px;height:12px;margin-left:-22px;border-radius:9px;background:#0b0f1d}
+.mini-app .ma-i{display:block;width:44px;height:44px;border-radius:12px;background:linear-gradient(150deg,#ff8a5c,#e0421f);float:left;margin-right:9px}
+.mini-app .ma-l{display:block;height:8px;border-radius:9px;background:#111a33;overflow:hidden;margin-top:5px}.mini-app .ma-l+.ma-l{background:#cfd4e2;width:38px}
+.mini-app .ma-g{position:absolute;left:12px;right:12px;top:84px;height:30px;border-radius:99px;background:#0a6cff;color:#fff;font:800 12px/30px Inter,sans-serif;text-align:center;overflow:hidden}
+.mini-app .ma-g i{position:absolute;inset:0;background:#0850c4;transform-origin:0 50%;animation:mafill 7s ease-in-out infinite both}.mini-app .ma-g b{position:absolute;inset:0;font-weight:800}
+.mini-app .ma-g .x1{animation:maa 7s infinite both}.mini-app .ma-g .x2{animation:mab 7s infinite both}
+@keyframes mafill{0%,18%{transform:scaleX(0);opacity:1}48%{transform:scaleX(1);opacity:1}52%,100%{transform:scaleX(1);opacity:0}}
+@keyframes maa{0%,48%{opacity:1}52%,97%{opacity:0}100%{opacity:1}}@keyframes mab{0%,48%{opacity:0}52%,96%{opacity:1}100%{opacity:0}}
+.mini-app .ma-n{position:absolute;z-index:2;right:7%;top:20px;padding:10px 14px;border-radius:13px;background:#118a55;color:#fff;font:800 13px/1 Inter,sans-serif;box-shadow:0 12px 22px -8px rgba(0,60,40,.7);animation:man 7s cubic-bezier(.2,1.3,.35,1) infinite both}
+@keyframes man{0%,54%{opacity:0;transform:translateY(14px) scale(.85)}60%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@media(max-width:1023px){.ahm-p{grid-template-columns:minmax(0,1fr)}.ahm-t{padding-bottom:0}.ahm-s{min-height:470px}.ahm-s div{width:200px;border-radius:33px}.ahm-s img{border-radius:26px}.ahm-s .b{margin:-206px 0 0 -14px}.ahm-s .f{margin:-170px 0 0 -184px}}
+@media(max-width:640px){.ahm-p{border-radius:26px}.ahm-a li{grid-template-columns:60px minmax(0,1fr)}.ahm-a a{grid-column:2;margin-top:8px;justify-self:start}.ahm-s{min-height:380px}.ahm-s div{width:168px;border-radius:28px;padding:6px}.ahm-s img{border-radius:22px}.ahm-s .b{margin:-166px 0 0 -8px}.ahm-s .f{margin:-134px 0 0 -158px}}
+@media(prefers-reduced-motion:reduce){.ahm-s div,.mini-app *{animation:none!important}.ahm-s .f{transform:rotate(-5deg)}.ahm-s .b{transform:rotate(6deg)}.mini-app .ma-g .x1{opacity:0}.mini-app .ma-g i{opacity:0}}

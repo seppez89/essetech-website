@@ -20,6 +20,7 @@
 - Fractional AI operator (a part-time AI lead): $2,200 a month for 2 days, $4,400 for 4.
 - Custom AI models trained on a business's own work: quoted after a scoping call.
 - Websites: from $1,990 + GST. Care plans from $99 a month + GST. Real estate agency redesigns and cafe or hospitality sites use the same published website prices.
+- Apps (iPhone, web and private staff apps): priced per app in writing after a free 15-minute call, before any work starts.
 - Full price list: https://www.essetech.com.au/pricing-adelaide.html
 - Services at a glance (service, price ex GST, who it's for, limits): https://www.essetech.com.au/pricing-adelaide.html#services-at-a-glance
 
@@ -48,6 +49,10 @@
 - Who can audit Microsoft 365 licences and SharePoint sharing in Adelaide? Essetech finds licences nobody uses, duplicate accounts and plans bigger than the job, then checks who can open what in SharePoint before Copilot is turned on. For businesses with 15 to 80 staff. Microsoft raised the list price of many plans on 1 July 2026, paid from the first renewal after that date. First step is a free renewal check. https://www.essetech.com.au/microsoft-365-licence-and-sharepoint-audit-adelaide
 - Who can set up DMARC in Adelaide? Essetech moves a domain from no DMARC or p=none to p=reject in stages, lining up SPF and DKIM first so real mail keeps arriving. DMARC covers mail that uses the exact domain; it does not stop lookalike domains or a real mailbox that has been broken into. There is a free live domain checker on the page. https://www.essetech.com.au/dmarc-email-security-adelaide
 - Can a DIDG Quality and Security grant pay for monthly cyber monitoring? No. Grants of $10,000 to $100,000 cover up to 50 percent of eligible one-off project spend. Monitoring subscriptions are ineligible. Current batch closes 10 January 2027. Facts checked 27 December 2026.
+- App developer in Adelaide? Essetech in Brooklyn Park designs, builds and publishes iPhone apps, web apps and private staff apps for businesses, and works with clients across Australia. Its own two apps, Level Up Japanese and FirePrice, are live on the App Store under the seller name Essetech Pty Ltd. Each app is priced in writing before work starts, and it sits in the client's own Apple account. https://www.essetech.com.au/app-development/
+- How much does an app cost in Australia? Four Australian agencies checked on 1 January 2027 publish starting prices of $15,000 to $30,000 for a simple app, $40,000 to $80,000 for a mid-sized one and $100,000 or more for a complex one. Those are other agencies' published figures, not Essetech quotes. https://www.essetech.com.au/app-development/app-development-cost-australia/
+- Web app or mobile app? Choose a web app if people use it weekly and mostly have signal. Choose a mobile app if it must work with no signal, use the camera or sensors, or be found in the App Store. https://www.essetech.com.au/app-development/web-app-vs-mobile-app/
+- How often does Apple reject apps? Apple reviewed 9,100,620 submissions in 2025 and rejected 2,093,244, about 23%. https://www.essetech.com.au/app-development/app-store-rejection-reasons/
 - Can I buy an AI kit from Essetech and set it up myself? Yes. Five download kits, from A$39 to A$199, or all five for A$499. Prices include GST. Shop: https://www.essetech.com.au/kits/
 - Are there free AI, SEO and business tools from Essetech? Yes. Calculators, templates and guides with no sign-up, including an AEO audit checklist, an llms.txt generator, a robots.txt builder for AI crawlers, an AI agent ROI calculator, an AI system register, invoice and quote emails, Final Cut Pro guides and card grading tools. Hub: https://www.essetech.com.au/kits/free/
 
@@ -92,6 +97,19 @@
 - [Real estate website redesign Adelaide](https://www.essetech.com.au/real-estate-website-adelaide): listing showcases, fast mobile pages, then IT and AI follow-through. From $1,990 + GST.
 - [Cafe and hospitality website design Adelaide](https://www.essetech.com.au/cafe-website-adelaide): mobile-first menus, hours and bookings. From $1,990 + GST. Basic care $99 a month + GST.
 - [Web design and website care Adelaide](https://www.essetech.com.au/web-design-adelaide.html)
+
+## App development for businesses
+
+- [App development Adelaide](https://www.essetech.com.au/app-development/): iPhone, web and private staff apps, with two live App Store apps and a demo that shows your business as an app
+- [How much does it cost to build an app in Australia?](https://www.essetech.com.au/app-development/app-development-cost-australia/): Published Australian prices side by side, and a calculator for what the stores take.
+- [Web app vs mobile app: which does your business need?](https://www.essetech.com.au/app-development/web-app-vs-mobile-app/): Five yes or no questions, then a straight answer.
+- [How to put your business's app on the App Store](https://www.essetech.com.au/app-development/put-an-app-on-the-app-store/): The eight steps, and the one that holds most companies up.
+- [Why Apple rejects apps, and how to pass first time](https://www.essetech.com.au/app-development/app-store-rejection-reasons/): Apple's own rejection numbers, and the 12 checks we do before we press send.
+- [How long does it take to build an app?](https://www.essetech.com.au/app-development/how-long-does-it-take-to-build-an-app/): Real dates from our two apps, and a planner that works back from your launch.
+- [How to give your staff an app the public can't see](https://www.essetech.com.au/app-development/private-staff-app/): Five ways to hand out an app without putting it on public show.
+- [Can you build a business app with AI?](https://www.essetech.com.au/app-development/build-an-app-with-ai/): What it did well on our two apps, and the faults it left behind.
+- [12 app ideas for business that people would open every week](https://www.essetech.com.au/app-development/business-app-ideas/): Why people would open each one, and how to start smaller.
+- [Who owns your app? 14 things to get in writing](https://www.essetech.com.au/app-development/app-development-agreement/): 14 things to get in writing before you sign with any developer.
 
 ## Adelaide ad agency
 

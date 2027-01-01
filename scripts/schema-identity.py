@@ -59,7 +59,7 @@ DESCRIPTION = (
 KNOWS = [
     "IT support", "Managed IT services", "Cybersecurity", "ACSC Essential Eight", "Microsoft 365",
     "Microsoft Copilot", "Claude", "AI automation", "AI use policy", "Cloud migration",
-    "Fractional IT management", "Monthly IT manager", "AI consulting", "Web design",
+    "Fractional IT management", "Monthly IT manager", "AI consulting", "Web design", "App development",
     "Ad agency", "Google Ads", "Meta ads", "AI video ads", "ChatGPT visibility",
 ]
 
