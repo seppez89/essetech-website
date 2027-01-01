@@ -436,6 +436,421 @@
       "source": "/cafe-website-adelaide/",
       "destination": "/cafe-website-adelaide",
       "permanent": true
+    },
+    {
+      "source": "/adelaide-managed-it-services.html/",
+      "destination": "/adelaide-managed-it-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/adelaide-it-support.html/",
+      "destination": "/adelaide-it-support.html",
+      "permanent": true
+    },
+    {
+      "source": "/cybersecurity-adelaide.html/",
+      "destination": "/cybersecurity-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/cloud-solutions-adelaide.html/",
+      "destination": "/cloud-solutions-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/secure-ai-enablement-adelaide.html/",
+      "destination": "/secure-ai-enablement-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/fractional-it-manager-adelaide.html/",
+      "destination": "/fractional-it-manager-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/pricing-adelaide.html/",
+      "destination": "/pricing-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/remote-it-support-australia.html/",
+      "destination": "/remote-it-support-australia.html",
+      "permanent": true
+    },
+    {
+      "source": "/fractional-it-manager-australia.html/",
+      "destination": "/fractional-it-manager-australia.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-automation-consultant-australia.html/",
+      "destination": "/ai-automation-consultant-australia.html",
+      "permanent": true
+    },
+    {
+      "source": "/secure-ai-copilot-rollout-australia.html/",
+      "destination": "/secure-ai-copilot-rollout-australia.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-remote-delivery-works.html/",
+      "destination": "/how-remote-delivery-works.html",
+      "permanent": true
+    },
+    {
+      "source": "/web-design-adelaide.html/",
+      "destination": "/web-design-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-for-accounting-firms.html/",
+      "destination": "/blog/ai-for-accounting-firms.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/it-support-cost-adelaide-2027.html/",
+      "destination": "/blog/it-support-cost-adelaide-2027.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fractional-it-manager-vs-msp.html/",
+      "destination": "/blog/fractional-it-manager-vs-msp.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fractional-it-manager-cost-australia.html/",
+      "destination": "/blog/fractional-it-manager-cost-australia.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/can-remote-it-support-replace-an-on-site-tech.html/",
+      "destination": "/blog/can-remote-it-support-replace-an-on-site-tech.html",
+      "permanent": true
+    },
+    {
+      "source": "/about.html/",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html/",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html/",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html/",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/it-for-trades-adelaide.html/",
+      "destination": "/it-for-trades-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/it-for-medical-clinics-adelaide.html/",
+      "destination": "/it-for-medical-clinics-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/it-for-not-for-profits-adelaide.html/",
+      "destination": "/it-for-not-for-profits-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/fractional-ai-operator-adelaide.html/",
+      "destination": "/fractional-ai-operator-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/custom-ai-models-adelaide.html/",
+      "destination": "/custom-ai-models-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/show-up-in-chatgpt.html/",
+      "destination": "/show-up-in-chatgpt.html",
+      "permanent": true
+    },
+    {
+      "source": "/managed-ai-employees-adelaide.html/",
+      "destination": "/managed-ai-employees-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-consultant-adelaide.html/",
+      "destination": "/ai-consultant-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-capability-pilot-alternative-sa.html/",
+      "destination": "/ai-capability-pilot-alternative-sa.html",
+      "permanent": true
+    },
+    {
+      "source": "/microsoft-copilot-consultant-adelaide.html/",
+      "destination": "/microsoft-copilot-consultant-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/microsoft-365-support-adelaide.html/",
+      "destination": "/microsoft-365-support-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/essential-eight-adelaide.html/",
+      "destination": "/essential-eight-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/it-consulting-adelaide.html/",
+      "destination": "/it-consulting-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-automation-adelaide.html/",
+      "destination": "/ai-automation-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-for-construction-adelaide.html/",
+      "destination": "/ai-for-construction-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-choose-it-support-adelaide.html/",
+      "destination": "/how-to-choose-it-support-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-email-assistant-for-builders-adelaide.html/",
+      "destination": "/ai-email-assistant-for-builders-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/disp-cyber-support-adelaide.html/",
+      "destination": "/disp-cyber-support-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/asd-essentials-microsoft-365-adelaide.html/",
+      "destination": "/asd-essentials-microsoft-365-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/iso-42001-ai-governance-adelaide.html/",
+      "destination": "/iso-42001-ai-governance-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/government-defence-ict-security-adelaide.html/",
+      "destination": "/government-defence-ict-security-adelaide.html",
+      "permanent": true
+    },
+    {
+      "source": "/didg-quality-security-grant-cyber-uplift-sa.html/",
+      "destination": "/didg-quality-security-grant-cyber-uplift-sa.html",
+      "permanent": true
+    },
+    {
+      "source": "/app-development",
+      "destination": "/app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/app-development-cost-australia",
+      "destination": "/app-development/app-development-cost-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/web-app-vs-mobile-app",
+      "destination": "/app-development/web-app-vs-mobile-app/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/put-an-app-on-the-app-store",
+      "destination": "/app-development/put-an-app-on-the-app-store/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/app-store-rejection-reasons",
+      "destination": "/app-development/app-store-rejection-reasons/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/how-long-does-it-take-to-build-an-app",
+      "destination": "/app-development/how-long-does-it-take-to-build-an-app/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/private-staff-app",
+      "destination": "/app-development/private-staff-app/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/build-an-app-with-ai",
+      "destination": "/app-development/build-an-app-with-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/business-app-ideas",
+      "destination": "/app-development/business-app-ideas/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/app-development-agreement",
+      "destination": "/app-development/app-development-agreement/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese",
+      "destination": "/level-up-japanese/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/how-much-japanese-do-i-need-to-visit-japan",
+      "destination": "/level-up-japanese/how-much-japanese-do-i-need-to-visit-japan/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/how-to-order-food-in-japanese",
+      "destination": "/level-up-japanese/how-to-order-food-in-japanese/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/konbini-japanese-phrases",
+      "destination": "/level-up-japanese/konbini-japanese-phrases/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/how-long-does-it-take-to-learn-hiragana",
+      "destination": "/level-up-japanese/how-long-does-it-take-to-learn-hiragana/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/hiragana-or-katakana-first",
+      "destination": "/level-up-japanese/hiragana-or-katakana-first/",
+      "permanent": true
+    },
+    {
+      "source": "/level-up-japanese/how-to-read-a-japanese-menu",
+      "destination": "/level-up-japanese/how-to-read-a-japanese-menu/",
+      "permanent": true
+    },
+    {
+      "source": "/kits",
+      "destination": "/kits/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/ai-office-team-starter-kit",
+      "destination": "/kits/ai-office-team-starter-kit/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/claude-seo-aeo-skills-pack",
+      "destination": "/kits/claude-seo-aeo-skills-pack/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/fcp-ai-rough-cut-kit",
+      "destination": "/kits/fcp-ai-rough-cut-kit/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/au-privacy-act-adm-kit",
+      "destination": "/kits/au-privacy-act-adm-kit/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/hef-grading-pop-report-playbook",
+      "destination": "/kits/hef-grading-pop-report-playbook/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free",
+      "destination": "/kits/free/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/card-grading-profit-calculator-australia",
+      "destination": "/kits/free/card-grading-profit-calculator-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/llms-txt-generator",
+      "destination": "/kits/free/llms-txt-generator/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/aeo-audit-checklist",
+      "destination": "/kits/free/aeo-audit-checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/claude-final-cut-pro",
+      "destination": "/kits/free/claude-final-cut-pro/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/ai-system-register-template",
+      "destination": "/kits/free/ai-system-register-template/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/ai-agent-roi-calculator",
+      "destination": "/kits/free/ai-agent-roi-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/overdue-invoice-reminder-email",
+      "destination": "/kits/free/overdue-invoice-reminder-email/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/quote-follow-up-email",
+      "destination": "/kits/free/quote-follow-up-email/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/remove-silence-final-cut-pro",
+      "destination": "/kits/free/remove-silence-final-cut-pro/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/claude-code-seo-skills",
+      "destination": "/kits/free/claude-code-seo-skills/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/robots-txt-for-ai-crawlers",
+      "destination": "/kits/free/robots-txt-for-ai-crawlers/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/ai-agent-instructions-template",
+      "destination": "/kits/free/ai-agent-instructions-template/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/app-1-7-privacy-policy-wording",
+      "destination": "/kits/free/app-1-7-privacy-policy-wording/",
+      "permanent": true
+    },
+    {
+      "source": "/kits/free/is-a-psa-9-worth-it",
+      "destination": "/kits/free/is-a-psa-9-worth-it/",
+      "permanent": true
     }
   ],
   "rewrites": [
