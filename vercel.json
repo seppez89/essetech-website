@@ -851,6 +851,11 @@
       "source": "/kits/free/is-a-psa-9-worth-it",
       "destination": "/kits/free/is-a-psa-9-worth-it/",
       "permanent": true
+    },
+    {
+      "source": "/first-scene/",
+      "destination": "/first-scene",
+      "permanent": true
     }
   ],
   "rewrites": [
