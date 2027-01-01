@@ -163,13 +163,15 @@ def hub():
     chips = "".join(f'<button type="button" class="chip" data-kind="{k}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (k, t) in enumerate(kinds))
     cols = "".join(f'<button type="button" data-col="{c}" aria-pressed="false" aria-label="{n}"><i style="--c:{c}"></i></button>' for n, c in [("Red", "#c8281e"), ("Blue", "#1f5bd8"), ("Green", "#14884a"), ("Purple", "#8a3ffc"), ("Navy", "#1b2b57")])
 
+    LU_ID = SITE + "/level-up-japanese/#app"  # same app as on its own page (scripts/levelup_pages.py)
+
     def app(name, aid, link, cat, desc):
-        return {"@type": "MobileApplication", "@id": f"{url}#{aid}", "name": name, "operatingSystem": "iOS", "applicationCategory": cat, "url": link, "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@id": BUSINESS}, "publisher": {"@id": BUSINESS}}
+        return {"@type": "MobileApplication", "@id": aid if "#" in aid else f"{url}#{aid}", "name": name, "operatingSystem": "iOS", "applicationCategory": cat, "url": link, "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@id": BUSINESS}, "publisher": {"@id": BUSINESS}}
 
     graph = [
-        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"], "inLanguage": "en-AU", "datePublished": PUBLISHED, "dateModified": UPDATED, "author": {"@id": PERSON}, "publisher": {"@id": BUSINESS}, "about": {"@id": url + "#service"}, "breadcrumb": {"@id": url + "#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630}, "mentions": [{"@id": url + "#levelup"}, {"@id": url + "#fireprice"}]},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"], "inLanguage": "en-AU", "datePublished": PUBLISHED, "dateModified": UPDATED, "author": {"@id": PERSON}, "publisher": {"@id": BUSINESS}, "about": {"@id": url + "#service"}, "breadcrumb": {"@id": url + "#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630}, "mentions": [{"@id": LU_ID}, {"@id": url + "#fireprice"}]},
         {"@type": "Service", "@id": url + "#service", "name": "App development for businesses", "serviceType": "Mobile and web app development", "url": url, "image": img, "description": p["answer"][0], "provider": {"@id": BUSINESS}, "areaServed": [{"@type": "City", "name": "Adelaide", "containedInPlace": {"@type": "State", "name": "South Australia"}}, {"@type": "Country", "name": "Australia"}]},
-        app("Level Up Japanese", "levelup", LEVELUP, "EducationalApplication", "An iPhone app that teaches Japanese through 17 train stations. Works with no signal. Made and published by Essetech."),
+        app("Level Up Japanese", LU_ID, LEVELUP, "EducationalApplication", "An iPhone app that teaches Japanese through 17 train stations. Works with no signal. Made and published by Essetech."),
         app("FirePrice: Card Price Tracker", "fireprice", FIREPRICE, "ReferenceApplication", "An iPhone app that looks up, scans and tracks trading card prices in Australian dollars. Made and published by Essetech for High End Fire, a card shop in Adelaide."),
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "App development", "item": url}]},
         faq_schema(url, p["faqs"]),
@@ -203,7 +205,7 @@ def hub():
 <article class="pcard sun up"><div class="tx"><div class="hd3"><img src="{BASE}img/levelup-icon.webp" width="68" height="68" alt="" loading="lazy"><div><h3>Level Up Japanese</h3><p>Learning app for iPhone</p></div></div>
 <p>Teaches Japanese as a train ride through 17 stations, from your first five letters to a real conversation.</p>
 <ul><li>Works with no signal</li><li>Checks your speaking on the phone itself</li><li>Widgets, reminders and streaks that bring people back</li><li>Paid plan sold through Apple</li></ul>
-<p class="same">The same parts make staff training, inductions or a members' app.</p>{badge(LEVELUP, 'Level Up Japanese')}</div>
+<p class="same">The same parts make staff training, inductions or a members' app. <a href="/level-up-japanese/" style="text-decoration:underline;text-underline-offset:3px">See the Level Up Japanese page</a></p>{badge(LEVELUP, 'Level Up Japanese')}</div>
 <div class="pics">{shot('levelup-write', 'Level Up Japanese: tracing a Japanese letter with a finger')}{shot('levelup-phrases', 'Level Up Japanese: a phrasebook that works with no signal')}{shot('levelup-home', 'Level Up Japanese: the lesson map at Shinjuku station')}</div></article>
 <article class="pcard coal up"><div class="tx"><div class="hd3"><img src="{BASE}img/fireprice-icon.webp" width="68" height="68" alt="" loading="lazy"><div><h3>FirePrice</h3><p>Scanning and price app for iPhone</p></div></div>
 <p>Made for High End Fire, our sister business and a card shop in Adelaide. It looks up, scans and tracks trading cards in Australian dollars.</p>

@@ -407,6 +407,50 @@
     <priority>0.8</priority>
   </url>
   <!-- APPS END -->
+  <!-- LEVEL UP JAPANESE START -->
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/how-much-japanese-do-i-need-to-visit-japan/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/how-to-order-food-in-japanese/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/konbini-japanese-phrases/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/how-long-does-it-take-to-learn-hiragana/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/hiragana-or-katakana-first/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.essetech.com.au/level-up-japanese/how-to-read-a-japanese-menu/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- LEVEL UP JAPANESE END -->
   <!-- KITS START (digital-kits/publish.mjs) -->
   <url>
     <loc>https://www.essetech.com.au/kits/</loc>

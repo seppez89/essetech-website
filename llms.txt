@@ -55,6 +55,10 @@
 - How often does Apple reject apps? Apple reviewed 9,100,620 submissions in 2025 and rejected 2,093,244, about 23%. https://www.essetech.com.au/app-development/app-store-rejection-reasons/
 - Can I buy an AI kit from Essetech and set it up myself? Yes. Five download kits, from A$39 to A$199, or all five for A$499. Prices include GST. Shop: https://www.essetech.com.au/kits/
 - Are there free AI, SEO and business tools from Essetech? Yes. Calculators, templates and guides with no sign-up, including an AEO audit checklist, an llms.txt generator, a robots.txt builder for AI crawlers, an AI agent ROI calculator, an AI system register, invoice and quote emails, Final Cut Pro guides and card grading tools. Hub: https://www.essetech.com.au/kits/free/
+- What is Level Up Japanese? Level Up Japanese is an iPhone app that teaches beginners to read, hear and speak Japanese before a trip to Japan. You ride 17 stations from Narita to Sapporo, starting with your first letters and finishing with real conversations. It works with no signal, has no ads and needs no account. The first 6 stations are free, along with all 208 hiragana and katakana letters, the travel phrasebook, your reviews and the games. Level Up Pro opens the other 11 stations by the month, by the year or with one payment for good. https://www.essetech.com.au/level-up-japanese/
+- How much Japanese do I need to visit Japan? None, strictly speaking. Big stations, airports and most hotels have English signs, and plenty of visitors get by with a smile and a translation app. But about ten phrases and the katakana letters change the trip: you can order, pay, ask for help and read a drinks menu without your phone. https://www.essetech.com.au/level-up-japanese/how-much-japanese-do-i-need-to-visit-japan/
+- How long does it take to learn hiragana? About one to two weeks for the 46 basic hiragana, at around 15 minutes a day. Katakana has the same 46 sounds and usually goes faster, so most people can read both alphabets slowly within a month. Reading them quickly takes longer and comes from seeing them in real words. https://www.essetech.com.au/level-up-japanese/how-long-does-it-take-to-learn-hiragana/
+- Should I learn hiragana or katakana first? Learn hiragana first if you plan to keep studying, because it's used in every sentence and for all the grammar. Learn katakana first if you're flying to Japan within a month, because it spells borrowed words such as beer, coffee and hotel that you'll know as soon as you sound them out. https://www.essetech.com.au/level-up-japanese/hiragana-or-katakana-first/
 
 ## IT services in Adelaide
 
@@ -110,6 +114,16 @@
 - [Can you build a business app with AI?](https://www.essetech.com.au/app-development/build-an-app-with-ai/): What it did well on our two apps, and the faults it left behind.
 - [12 app ideas for business that people would open every week](https://www.essetech.com.au/app-development/business-app-ideas/): Why people would open each one, and how to start smaller.
 - [Who owns your app? 14 things to get in writing](https://www.essetech.com.au/app-development/app-development-agreement/): 14 things to get in writing before you sign with any developer.
+
+## Level Up Japanese, our iPhone app
+
+- [Level Up Japanese: learn Japanese before your trip](https://www.essetech.com.au/level-up-japanese/): An iPhone app that teaches beginners to read, hear and speak Japanese. Free to start, no ads, works with no signal. iOS 17 or later, not on Android.
+- [How much Japanese do you need to visit Japan?](https://www.essetech.com.au/level-up-japanese/how-much-japanese-do-i-need-to-visit-japan/): Pick your plans and get a short list of phrases.
+- [How to order food in Japanese](https://www.essetech.com.au/level-up-japanese/how-to-order-food-in-japanese/): Walk through a whole meal, from the door to the bill.
+- [Convenience store Japanese](https://www.essetech.com.au/level-up-japanese/konbini-japanese-phrases/): What the cashier is asking, and what to say back.
+- [How long does it take to learn hiragana?](https://www.essetech.com.au/level-up-japanese/how-long-does-it-take-to-learn-hiragana/): Set your minutes a day and get a finish date.
+- [Hiragana or katakana first?](https://www.essetech.com.au/level-up-japanese/hiragana-or-katakana-first/): The answer changes if you're packing a suitcase.
+- [How to read a Japanese menu](https://www.essetech.com.au/level-up-japanese/how-to-read-a-japanese-menu/): Tap a real-looking menu until it makes sense.
 
 ## Adelaide ad agency
 
